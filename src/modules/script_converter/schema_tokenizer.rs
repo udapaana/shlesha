@@ -1,7 +1,7 @@
 //! Tokenizer for schemas loaded at run time: the counterpart of the generated converters.
 
 use super::spellings::Spellings;
-use crate::modules::hub::{AbugidaToken, AlphabetToken, HubFormat, HubToken};
+use crate::modules::hub::{AbugidaToken, AlphabetToken, HubFormat, HubToken, UnknownText};
 use crate::modules::registry::Schema;
 use rustc_hash::FxHashMap;
 
@@ -49,7 +49,7 @@ impl SchemaTokenizer {
                 tokens.push(self.tokens[index].clone());
                 length
             } else {
-                tokens.push(unknown(character.to_string(), self.is_alphabet));
+                tokens.push(unknown(character.into(), self.is_alphabet));
                 character.len_utf8()
             };
             rest = &rest[length..];
@@ -63,7 +63,7 @@ impl SchemaTokenizer {
     }
 }
 
-fn unknown(text: String, is_alphabet: bool) -> HubToken {
+fn unknown(text: UnknownText, is_alphabet: bool) -> HubToken {
     if is_alphabet {
         HubToken::Alphabet(AlphabetToken::Unknown(text))
     } else {
@@ -78,5 +78,5 @@ fn token(name: &str, spelling: &str, is_alphabet: bool) -> HubToken {
     } else {
         name.parse().map(HubToken::Abugida)
     };
-    token.unwrap_or_else(|_| unknown(spelling.to_string(), is_alphabet))
+    token.unwrap_or_else(|_| unknown(spelling.into(), is_alphabet))
 }

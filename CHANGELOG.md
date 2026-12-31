@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   no longer prepared anew for each call: they are nearly as fast as the built-in ones.
 - `Shlesha::new()` no longer sets up the compiler of run-time schemas, nor its cache directory.
   That happens at the first `add_runtime_schema`.
+- **Breaking, Rust API: `AbugidaToken::Unknown` and `AlphabetToken::Unknown`** hold an
+  `UnknownText` in place of a `String`. It keeps up to 22 bytes in the token itself, so that text
+  foreign to the source script converts about three times as fast. Build it with
+  `Unknown("x".into())`; use it as a `&str`, or call `to_string()` for a `String`. It is written
+  by `serde` as before. The Python and WASM interfaces do not change.
 
 ### Removed
 - **Breaking, Rust API: the profile-guided optimizer.** It replaced words from a table without
