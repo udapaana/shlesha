@@ -4,9 +4,10 @@
 #[derive(Default)]
 pub struct {{struct_name}};
 
-// Pre-compiled AhoCorasick matcher for ultra-fast pattern matching
-static {{uppercase script_name}}_MATCHER: Lazy<AhoCorasick> = Lazy::new(|| {
-    let patterns = vec![
+// All spellings of the schema, for longest-match tokenization: "dh" before "d" and "h" in Roman,
+// precomposed characters in Indic scripts
+static {{uppercase script_name}}_SPELLINGS: Lazy<Spellings> = Lazy::new(|| {
+    Spellings::new([
         {{#each mappings}}
         {{#each entries}}
         {{#each all_inputs}}
@@ -14,20 +15,11 @@ static {{uppercase script_name}}_MATCHER: Lazy<AhoCorasick> = Lazy::new(|| {
         {{/each}}
         {{/each}}
         {{/each}}
-    ];
-    // All scripts need leftmost-longest matching for proper multi-character tokenization
-    // This handles cases like "dh" vs "d"+"h" in Roman and precomposed chars in Indic
-    AhoCorasick::builder()
-        .match_kind(aho_corasick::MatchKind::LeftmostLongest)
-        // Matches are only sought at the current position, see string_to_tokens_impl
-        .start_kind(aho_corasick::StartKind::Anchored)
-        .build(patterns)
-        .unwrap()
+    ])
 });
 
-// Pattern to token lookup table (same order as patterns above)
-static {{uppercase script_name}}_TOKENS: Lazy<Vec<{{#if is_alphabet}}AlphabetToken{{else}}AbugidaToken{{/if}}>> = Lazy::new(|| {
-    vec![
+// The token of each spelling, in the same order
+static {{uppercase script_name}}_TOKENS: &[{{#if is_alphabet}}AlphabetToken{{else}}AbugidaToken{{/if}}] = &[
         {{#each mappings}}
         {{#each entries}}
         {{#each all_inputs}}
@@ -35,8 +27,7 @@ static {{uppercase script_name}}_TOKENS: Lazy<Vec<{{#if is_alphabet}}AlphabetTok
         {{/each}}
         {{/each}}
         {{/each}}
-    ]
-});
+];
 
 impl {{struct_name}} {
     pub fn new() -> Self {
@@ -61,31 +52,37 @@ impl {{struct_name}} {
         }
     }
     
-    // Convert token to preferred string representation
+    // Preferred spelling of a token, if this schema maps it
     #[allow(unreachable_patterns)]
-    pub fn token_to_string(&self, token: &{{#if is_alphabet}}AlphabetToken{{else}}AbugidaToken{{/if}}) -> String {
+    fn token_text(token: &{{#if is_alphabet}}AlphabetToken{{else}}AbugidaToken{{/if}}) -> Option<&'static str> {
         match token {
             {{#each mappings}}
             // {{category}} mappings
             {{#each entries}}
-            {{#if @root.is_alphabet}}AlphabetToken{{else}}AbugidaToken{{/if}}::{{token}} => "{{escape preferred}}".to_string(),
+            {{#if @root.is_alphabet}}AlphabetToken{{else}}AbugidaToken{{/if}}::{{token}} => Some("{{escape preferred}}"),
             {{/each}}
             {{/each}}
-            {{#unless is_alphabet}}
-            AbugidaToken::Unknown(c) => c.to_string(),
-            _ => {
-                // Token not mapped in this schema - preserve as string representation
-                format!("[{}]", token)
-            }
-            {{/unless}}
-            {{#if is_alphabet}}
-            AlphabetToken::Unknown(c) => c.to_string(),
-            _ => {
-                // Token not mapped in this schema - preserve as string representation
-                format!("[{}]", token)
-            }
-            {{/if}}
+            _ => None,
         }
+    }
+
+    // Append a token. One not mapped in this schema is preserved as its name in brackets.
+    fn push_token(result: &mut String, token: &{{#if is_alphabet}}AlphabetToken{{else}}AbugidaToken{{/if}}) {
+        use std::fmt::Write;
+        if let Some(text) = Self::token_text(token) {
+            result.push_str(text);
+        } else if let {{#if is_alphabet}}AlphabetToken{{else}}AbugidaToken{{/if}}::Unknown(text) = token {
+            result.push_str(text);
+        } else {
+            let _ = write!(result, "[{}]", token);
+        }
+    }
+
+    // Convert token to preferred string representation
+    pub fn token_to_string(&self, token: &{{#if is_alphabet}}AlphabetToken{{else}}AbugidaToken{{/if}}) -> String {
+        let mut result = String::new();
+        Self::push_token(&mut result, token);
+        result
     }
 }
 
@@ -110,7 +107,8 @@ impl crate::modules::script_converter::TokenConverter for {{struct_name}} {
 
 impl {{struct_name}} {
     fn string_to_tokens_impl(&self, input: &str) -> HubTokenSequence {
-        let mut tokens = Vec::new();
+        // An Indic letter takes three bytes
+        let mut tokens = Vec::with_capacity(input.len(){{#unless is_alphabet}} / 3{{/unless}} + 1);
         let mut pos = 0;
         let mut brackets = BracketedNames::new(input);
         
@@ -136,13 +134,10 @@ impl {{struct_name}} {
                 continue;
             }
             
-            // Look for a pattern at the current position only. An unanchored search would scan
-            // ahead from every unknown character, in time quadratic in the length of the text.
-            let here = aho_corasick::Input::new(remaining).anchored(aho_corasick::Anchored::Yes);
-            if let Ok(Some(mat)) = {{uppercase script_name}}_MATCHER.try_find(here) {
-                let token = {{uppercase script_name}}_TOKENS[mat.pattern().as_usize()].clone();
+            if let Some((index, length)) = {{uppercase script_name}}_SPELLINGS.longest_at_start(remaining) {
+                let token = {{uppercase script_name}}_TOKENS[index].clone();
                 tokens.push(HubToken::{{#if is_alphabet}}Alphabet{{else}}Abugida{{/if}}(token));
-                pos += mat.end();
+                pos += length;
                 continue;
             }
             
@@ -163,156 +158,14 @@ impl {{struct_name}} {
     }
     
     fn tokens_to_string_impl(&self, tokens: &HubTokenSequence) -> String {
-        {{#if is_alphabet}}
-        // Roman script (explicit vowels)
-        let mut result = String::new();
-        let mut i = 0;
-        
-        while i < tokens.len() {
-            match &tokens[i] {
-                HubToken::Alphabet(alphabet_token) => {
-                    match alphabet_token {
-                        AlphabetToken::Unknown(ch) => {
-                            result.push_str(ch);
-                        }
-                        _ => {
-                            result.push_str(&self.token_to_string(alphabet_token));
-                        }
-                    }
-                }
-                HubToken::Abugida(_) => {
-                    result.push('?'); // Cross-token-type conversion not supported
-                }
+        // Most tokens are written with one letter, of up to three bytes in Indic scripts
+        let mut result = String::with_capacity(tokens.len() * {{#if is_alphabet}}2{{else}}3{{/if}});
+        for token in tokens {
+            match token {
+                HubToken::{{#if is_alphabet}}Alphabet{{else}}Abugida{{/if}}(token) => Self::push_token(&mut result, token),
+                _ => result.push('?'), // Cross-token-type conversion not supported
             }
-            i += 1;
         }
-        
         result
-        {{else}}
-        // Indic script (implicit 'a' vowels)
-        let mut result = String::new();
-        let mut i = 0;
-        
-        while i < tokens.len() {
-            match &tokens[i] {
-                HubToken::Abugida(abugida_token) => {
-                    match abugida_token {
-                        // Independent vowels - output directly
-                        AbugidaToken::VowelA | AbugidaToken::VowelAa | AbugidaToken::VowelI |
-                        AbugidaToken::VowelIi | AbugidaToken::VowelU | AbugidaToken::VowelUu |
-                        AbugidaToken::VowelR | AbugidaToken::VowelRr |
-                        AbugidaToken::VowelL | AbugidaToken::VowelLl |
-                        AbugidaToken::VowelE | AbugidaToken::VowelAi | AbugidaToken::VowelO | 
-                        AbugidaToken::VowelAu => {
-                            result.push_str(&self.token_to_string(abugida_token));
-                        }
-                        
-                        // Consonants (including extended) - check what follows
-                        AbugidaToken::ConsonantK | AbugidaToken::ConsonantKh | AbugidaToken::ConsonantG |
-                        AbugidaToken::ConsonantGh | AbugidaToken::ConsonantNg | AbugidaToken::ConsonantC |
-                        AbugidaToken::ConsonantCh | AbugidaToken::ConsonantJ | AbugidaToken::ConsonantJh |
-                        AbugidaToken::ConsonantNy | AbugidaToken::ConsonantT | AbugidaToken::ConsonantTh |
-                        AbugidaToken::ConsonantD | AbugidaToken::ConsonantDh | AbugidaToken::ConsonantN |
-                        AbugidaToken::ConsonantTt | AbugidaToken::ConsonantTth | AbugidaToken::ConsonantDd |
-                        AbugidaToken::ConsonantDdh | AbugidaToken::ConsonantNn | AbugidaToken::ConsonantP |
-                        AbugidaToken::ConsonantPh | AbugidaToken::ConsonantB | AbugidaToken::ConsonantBh |
-                        AbugidaToken::ConsonantM | AbugidaToken::ConsonantY | AbugidaToken::ConsonantR |
-                        AbugidaToken::ConsonantL | AbugidaToken::ConsonantV | AbugidaToken::ConsonantLl |
-                        AbugidaToken::ConsonantSh | AbugidaToken::ConsonantSs | AbugidaToken::ConsonantS |
-                        AbugidaToken::ConsonantH | AbugidaToken::ConsonantQa | AbugidaToken::ConsonantZa |
-                        AbugidaToken::ConsonantFa | AbugidaToken::ConsonantGha | AbugidaToken::ConsonantKha |
-                        AbugidaToken::ConsonantRra | AbugidaToken::ConsonantRrha | AbugidaToken::ConsonantYa => {
-                            // Output the consonant
-                            result.push_str(&self.token_to_string(abugida_token));
-                            
-                            // Check if this consonant needs a virama before the next token
-                            let needs_virama = if i + 1 < tokens.len() {
-                                match &tokens[i + 1] {
-                                    HubToken::Abugida(next_token) => {
-                                        match next_token {
-                                            // Vowel signs - no virama needed (consonant takes vowel)
-                                            AbugidaToken::VowelSignAa | AbugidaToken::VowelSignI |
-                                            AbugidaToken::VowelSignIi | AbugidaToken::VowelSignU |
-                                            AbugidaToken::VowelSignUu | AbugidaToken::VowelSignR |
-                                            AbugidaToken::VowelSignRr | AbugidaToken::VowelSignL |
-                                            AbugidaToken::VowelSignLl | AbugidaToken::VowelSignE |
-                                            AbugidaToken::VowelSignAi | AbugidaToken::VowelSignO |
-                                            AbugidaToken::VowelSignAu => false,
-                                            
-                                            // Virama already present - no additional virama needed
-                                            AbugidaToken::MarkVirama => false,
-                                            
-                                            // Another consonant - let explicit viramas handle cluster formation
-                                            AbugidaToken::ConsonantK | AbugidaToken::ConsonantKh | 
-                                            AbugidaToken::ConsonantG | AbugidaToken::ConsonantGh | 
-                                            AbugidaToken::ConsonantNg | AbugidaToken::ConsonantC |
-                                            AbugidaToken::ConsonantCh | AbugidaToken::ConsonantJ | 
-                                            AbugidaToken::ConsonantJh | AbugidaToken::ConsonantNy | 
-                                            AbugidaToken::ConsonantT | AbugidaToken::ConsonantTh |
-                                            AbugidaToken::ConsonantD | AbugidaToken::ConsonantDh | 
-                                            AbugidaToken::ConsonantN | AbugidaToken::ConsonantTt | 
-                                            AbugidaToken::ConsonantTth | AbugidaToken::ConsonantDd |
-                                            AbugidaToken::ConsonantDdh | AbugidaToken::ConsonantNn | 
-                                            AbugidaToken::ConsonantP | AbugidaToken::ConsonantPh | 
-                                            AbugidaToken::ConsonantB | AbugidaToken::ConsonantBh |
-                                            AbugidaToken::ConsonantM | AbugidaToken::ConsonantY | 
-                                            AbugidaToken::ConsonantR | AbugidaToken::ConsonantL | 
-                                            AbugidaToken::ConsonantV | AbugidaToken::ConsonantLl |
-                                            AbugidaToken::ConsonantSh | AbugidaToken::ConsonantSs | 
-                                            AbugidaToken::ConsonantS | AbugidaToken::ConsonantH => {
-                                                // Don't auto-add viramas - rely on explicit virama tokens from source
-                                                false
-                                            }
-                                            
-                                            // Default: no virama (end of word, marks, etc.)
-                                            _ => false,
-                                        }
-                                    }
-                                    _ => false,
-                                }
-                            } else {
-                                false // End of sequence, keep implicit 'a'
-                            };
-                            
-                            if needs_virama {
-                                // Add virama
-                                result.push_str(&self.token_to_string(&AbugidaToken::MarkVirama));
-                            }
-                        }
-                        
-                        // Vowel signs - output directly
-                        AbugidaToken::VowelSignAa | AbugidaToken::VowelSignI | AbugidaToken::VowelSignIi |
-                        AbugidaToken::VowelSignU | AbugidaToken::VowelSignUu | AbugidaToken::VowelSignR |
-                        AbugidaToken::VowelSignRr | AbugidaToken::VowelSignL |
-                        AbugidaToken::VowelSignLl | AbugidaToken::VowelSignE | AbugidaToken::VowelSignAi |
-                        AbugidaToken::VowelSignO | AbugidaToken::VowelSignAu => {
-                            result.push_str(&self.token_to_string(abugida_token));
-                        }
-                        
-                        // Unknown characters - pass through unchanged
-                        AbugidaToken::Unknown(ch) => {
-                            result.push_str(ch);
-                        }
-                        
-                        // Virama - output explicit virama tokens directly
-                        AbugidaToken::MarkVirama => {
-                            result.push_str(&self.token_to_string(abugida_token));
-                        }
-                        
-                        // Other tokens (marks, digits, etc.) - output directly
-                        _ => {
-                            result.push_str(&self.token_to_string(abugida_token));
-                        }
-                    }
-                }
-                HubToken::Alphabet(_) => {
-                    result.push('?'); // Cross-token-type conversion not supported
-                }
-            }
-            i += 1;
-        }
-        
-        result
-        {{/if}}
     }
 }

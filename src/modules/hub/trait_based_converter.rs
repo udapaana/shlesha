@@ -7,8 +7,8 @@ pub struct TraitBasedConverter;
 impl TraitBasedConverter {
     /// Convert abugida tokens to alphabet tokens using state machine approach
     pub fn abugida_to_alphabet(tokens: &HubTokenSequence) -> Result<HubTokenSequence, HubError> {
-        // Pre-allocate with estimated capacity
-        let mut result = Vec::with_capacity(tokens.len());
+        // Pre-allocate for the worst case: each consonant has an inherent 'a'
+        let mut result = Vec::with_capacity(tokens.len() * 2);
 
         let mut i = 0;
         while i < tokens.len() {

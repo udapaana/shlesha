@@ -545,10 +545,19 @@ pub fn register_token_converters_with_aliases() -> Vec<(Box<dyn crate::modules::
 
     let script_helpers = format!(
         r#"
+/// The name in lowercase, borrowed when it already is
+fn lowercase(script: &str) -> std::borrow::Cow<'_, str> {{
+    if script.bytes().all(|byte| byte.is_ascii() && !byte.is_ascii_uppercase()) {{
+        script.into()
+    }} else {{
+        script.to_lowercase().into()
+    }}
+}}
+
 /// Check if a script is an Indic/Brahmic script
 pub fn is_indic_script(script: &str) -> bool {{
     matches!(
-        script.to_lowercase().as_str(),
+        lowercase(script).as_ref(),
         {}
     )
 }}
@@ -556,7 +565,7 @@ pub fn is_indic_script(script: &str) -> bool {{
 /// Check if a script is a Roman script
 pub fn is_roman_script(script: &str) -> bool {{
     matches!(
-        script.to_lowercase().as_str(),
+        lowercase(script).as_ref(),
         {}
     )
 }}

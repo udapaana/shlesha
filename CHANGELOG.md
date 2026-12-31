@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **Speed**: conversion takes about half the time, with the same output. Tokens are written
+  without a string for each, and spellings are found in a small table made from the schema.
+- **Schemas loaded at run time** are compiled into the same kind of table when first used, and
+  no longer prepared anew for each call: they are nearly as fast as the built-in ones.
+- `Shlesha::new()` no longer sets up the compiler of run-time schemas, nor its cache directory.
+  That happens at the first `add_runtime_schema`.
+
 ### Removed
 - **Breaking, Rust API: the profile-guided optimizer.** It replaced words from a table without
   regard to what followed, so with a table loaded योगी gave `yogaī` instead of `yogī`, and it was
