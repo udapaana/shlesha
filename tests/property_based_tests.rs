@@ -323,7 +323,9 @@ fn prop_ascii_preservation(ascii_chars: String, script1: String, script2: String
     true
 }
 
-/// Property: Concatenation should work for Roman scripts
+/// Property: Concatenation should work for Roman scripts, across a space. Without one, the end of
+/// a text and the start of the next can be one letter: SLP1 "e" and "1" are long e and a digit,
+/// but "e1" is short e.
 #[quickcheck]
 fn prop_concatenation_consistency(text1: String, text2: String) -> bool {
     // Limit length to avoid excessive test times
@@ -334,7 +336,7 @@ fn prop_concatenation_consistency(text1: String, text2: String) -> bool {
         return true;
     }
 
-    let combined = format!("{}{}", text1, text2);
+    let combined = format!("{} {}", text1, text2);
     let shlesha = Shlesha::new();
 
     // Test Roman-to-Roman conversions
@@ -351,7 +353,7 @@ fn prop_concatenation_consistency(text1: String, text2: String) -> bool {
             shlesha.transliterate(&text1, source, target),
             shlesha.transliterate(&text2, source, target),
         ) {
-            let parts_combined = format!("{}{}", part1_result, part2_result);
+            let parts_combined = format!("{} {}", part1_result, part2_result);
 
             if combined_result != parts_combined {
                 eprintln!(
