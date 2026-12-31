@@ -188,6 +188,39 @@ fn detach_accents<'a>(input: &'a str, scheme: &dyn TokenConverter) -> Cow<'a, st
     Cow::Owned(output)
 }
 
+/// Finds the names in the `[TokenName]` notation. It remembers the next closing bracket, so that
+/// a text with many opening ones is not searched to its end for each.
+struct BracketedNames<'a> {
+    text: &'a str,
+    /// The first closing bracket after the position last asked for, or the end of the text
+    closing: usize,
+}
+
+impl<'a> BracketedNames<'a> {
+    fn new(text: &'a str) -> Self {
+        Self { text, closing: 0 }
+    }
+
+    /// The content of the brackets that open at `position`, if it can name a token.
+    /// Positions must not decrease from call to call.
+    fn name_at(&mut self, position: usize) -> Option<&'a str> {
+        if self.closing <= position {
+            self.closing = self.text[position..]
+                .find(']')
+                .map_or(self.text.len(), |offset| position + offset);
+        }
+        if self.closing == self.text.len() {
+            return None;
+        }
+        let name = &self.text[position + 1..self.closing];
+        let is_name = name
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || byte == b'_');
+        // `Unknown(...)` holds any text
+        (is_name || (name.starts_with("Unknown(") && name.ends_with(')'))).then_some(name)
+    }
+}
+
 /// Trait for token-based converters (generated from schemas)
 pub trait TokenConverter: Send + Sync {
     /// Convert string to tokens

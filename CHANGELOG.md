@@ -16,7 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   read as ऋ, ॠ and ञ, which spoilt words such as रुद्र, रूप and अन्य. Output to Baraha now
   writes `Ru`, `RU`, `&` and `#`.
 - **Accented Roman vowels** that Unicode joins into one letter (`í`, `á`, `è`) are read like
-  the vowel followed by a combining accent.
+  the vowel followed by a combining accent, in the schemes that list that accent. Elsewhere, as
+  in ITRANS or SLP1, they remain foreign text and pass unchanged.
+- **Speed on foreign text**: text that the source script does not know took time quadratic in
+  its length, seconds for 100,000 characters. It now takes milliseconds.
 - **Schemas loaded at run time**: the `vedic` section was ignored, and a list of spellings was
   refused. Both now work as in the built-in schemas. In the Rust API, `registry::Schema` has a
   new field `alternates`, and the sections of `SchemaMapping` hold `TokenMapping` values.
