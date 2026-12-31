@@ -144,9 +144,9 @@ impl {{struct_name}} {
             // No pattern matched at current position, handle single character
             if let Some(ch) = remaining.chars().next() {
                 {{#if is_alphabet}}
-                tokens.push(HubToken::Alphabet(AlphabetToken::Unknown(ch.to_string())));
+                tokens.push(HubToken::Alphabet(AlphabetToken::Unknown(ch.into())));
                 {{else}}
-                tokens.push(HubToken::Abugida(AbugidaToken::Unknown(ch.to_string())));
+                tokens.push(HubToken::Abugida(AbugidaToken::Unknown(ch.into())));
                 {{/if}}
                 pos += ch.len_utf8();
             } else {
