@@ -17,13 +17,13 @@ mappings:
     VowelIi: ["I", "ee"]     # prefer uppercase I for output
     VowelU: "u"
     VowelUu: ["U", "oo"]     # prefer uppercase U for output
-    VowelR: ["R", "ru"]      # vocalic ṛ: prefer R
-    VowelRr: ["Ru", "rU"]    # vocalic ṝ
+    VowelR: ["Ru", "R"]      # vocalic ṛ: prefer Ru
+    VowelRr: "RU"            # vocalic ṝ
     VowelL: ["lRu", "Lu"]    # vocalic ḷ
     VowelLl: ["lRU", "LU"]   # vocalic ḹ
-    VowelEe: "e"             # e is always long in Sanskrit
+    VowelEe: ["e", "E"]      # e is always long in Sanskrit
     VowelAi: "ai"
-    VowelOo: "o"             # o is always long in Sanskrit
+    VowelOo: ["o", "O"]      # o is always long in Sanskrit
     VowelAu: "au"
 
   consonants:
@@ -36,7 +36,7 @@ mappings:
     ConsonantCh: ["C", "ch"] # prefer C for output
     ConsonantJ: "j"
     ConsonantJh: "J"
-    ConsonantNy: ["~j", "ny"]
+    ConsonantNy: "~j"
     ConsonantT: "T"          # retroflex ṭ = uppercase T
     ConsonantTh: "Th"        # retroflex ṭh
     ConsonantD: "D"          # retroflex ḍ = uppercase D
@@ -65,13 +65,14 @@ mappings:
   marks:
     MarkAnusvara: ["M", "m~"]  # prefer M for output
     MarkVisarga: "H"
-    MarkCandrabindu: "~m"
-    MarkAvagraha: "~"
+    MarkCandrabindu: ["~m", "~M"]
+    MarkAvagraha: ["&", "~"]
 
   vedic:
-    MarkVerticalLineAbove: "q"  # udatta (raised tone)
-    MarkLineBelow: "~q"         # anudatta (low tone)
-    MarkSvarita: "qq"           # svarita
+    MarkVerticalLineAbove: "#"    # svarita ॑
+    MarkLineBelow: ["q", "~q"]    # anudatta ॒
+    MarkDoubleVerticalAbove: "$"  # dirgha svarita ᳚
+    MarkSvarita: "qq"
 
   special:
 

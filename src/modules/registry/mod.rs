@@ -59,16 +59,25 @@ impl Default for SchemaMetadata {
     }
 }
 
+/// The spelling of a token: one, or several of which the first is preferred
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TokenMapping {
+    Single(String),
+    Multiple(Vec<String>),
+}
+
 /// Script mappings structure (matches build system)
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SchemaMapping {
-    pub vowels: Option<FxHashMap<String, String>>,
-    pub consonants: Option<FxHashMap<String, String>>,
-    pub vowel_signs: Option<FxHashMap<String, String>>,
-    pub marks: Option<FxHashMap<String, String>>,
-    pub digits: Option<FxHashMap<String, String>>,
-    pub sanskrit_extensions: Option<FxHashMap<String, String>>,
-    pub special: Option<FxHashMap<String, String>>,
+    pub vowels: Option<FxHashMap<String, TokenMapping>>,
+    pub consonants: Option<FxHashMap<String, TokenMapping>>,
+    pub vowel_signs: Option<FxHashMap<String, TokenMapping>>,
+    pub marks: Option<FxHashMap<String, TokenMapping>>,
+    pub digits: Option<FxHashMap<String, TokenMapping>>,
+    pub sanskrit_extensions: Option<FxHashMap<String, TokenMapping>>,
+    pub special: Option<FxHashMap<String, TokenMapping>>,
+    pub vedic: Option<FxHashMap<String, TokenMapping>>,
 }
 
 /// Code generation configuration (optional)
@@ -93,7 +102,10 @@ pub struct Schema {
     pub name: String,
     pub script_type: String,
     pub target: String,
+    /// Token name to its preferred spelling
     pub mappings: FxHashMap<String, String>,
+    /// Further spellings accepted on input, each with its token name
+    pub alternates: Vec<(String, String)>,
     pub metadata: SchemaMetadata,
 }
 
@@ -108,6 +120,7 @@ impl Schema {
                 "devanagari".to_string()
             },
             mappings: FxHashMap::default(),
+            alternates: Vec::new(),
             metadata: SchemaMetadata {
                 name,
                 script_type,
@@ -120,42 +133,34 @@ impl Schema {
 
     /// Create a Schema from a loaded SchemaFile
     pub fn from_schema_file(schema_file: SchemaFile) -> Result<Self, RegistryError> {
-        // Flatten the nested mappings structure
-        let mut flattened_mappings = FxHashMap::default();
+        let sections = schema_file.mappings;
+        let mut mappings = FxHashMap::default();
+        let mut alternates = Vec::new();
 
-        // Flatten vowels
-        if let Some(vowels) = &schema_file.mappings.vowels {
-            flattened_mappings.extend(vowels.clone());
-        }
+        for (token, mapping) in [
+            sections.vowels,
+            sections.consonants,
+            sections.vowel_signs,
+            sections.marks,
+            sections.digits,
+            sections.sanskrit_extensions,
+            sections.special,
+            sections.vedic,
+        ]
+        .into_iter()
+        .flatten()
+        .flatten()
+        {
+            let mut spellings = match mapping {
+                TokenMapping::Single(spelling) => vec![spelling],
+                TokenMapping::Multiple(spellings) => spellings,
+            }
+            .into_iter();
 
-        // Flatten consonants
-        if let Some(consonants) = &schema_file.mappings.consonants {
-            flattened_mappings.extend(consonants.clone());
-        }
-
-        // Flatten vowel signs
-        if let Some(vowel_signs) = &schema_file.mappings.vowel_signs {
-            flattened_mappings.extend(vowel_signs.clone());
-        }
-
-        // Flatten marks
-        if let Some(marks) = &schema_file.mappings.marks {
-            flattened_mappings.extend(marks.clone());
-        }
-
-        // Flatten digits
-        if let Some(digits) = &schema_file.mappings.digits {
-            flattened_mappings.extend(digits.clone());
-        }
-
-        // Flatten sanskrit extensions
-        if let Some(sanskrit_extensions) = &schema_file.mappings.sanskrit_extensions {
-            flattened_mappings.extend(sanskrit_extensions.clone());
-        }
-
-        // Flatten special characters
-        if let Some(special) = &schema_file.mappings.special {
-            flattened_mappings.extend(special.clone());
+            if let Some(preferred) = spellings.next() {
+                alternates.extend(spellings.map(|spelling| (spelling, token.clone())));
+                mappings.insert(token, preferred);
+            }
         }
 
         let target = schema_file.target.unwrap_or_else(|| {
@@ -170,7 +175,8 @@ impl Schema {
             name: schema_file.metadata.name.clone(),
             script_type: schema_file.metadata.script_type.clone(),
             target,
-            mappings: flattened_mappings,
+            mappings,
+            alternates,
             metadata: schema_file.metadata,
         })
     }
@@ -543,6 +549,7 @@ mod tests {
             script_type: "roman".to_string(),
             target: "iso15919".to_string(),
             mappings: FxHashMap::default(),
+            alternates: Vec::new(),
             metadata: SchemaMetadata {
                 name: "test".to_string(),
                 script_type: "roman".to_string(),
@@ -568,6 +575,7 @@ mod tests {
             script_type: "roman".to_string(),
             target: "iso15919".to_string(),
             mappings: FxHashMap::default(),
+            alternates: Vec::new(),
             metadata: SchemaMetadata::default(),
         };
 
@@ -579,6 +587,7 @@ mod tests {
             script_type: "invalid".to_string(),
             target: "iso15919".to_string(),
             mappings: FxHashMap::default(),
+            alternates: Vec::new(),
             metadata: SchemaMetadata::default(),
         };
 

@@ -428,6 +428,7 @@ impl Shlesha {
             script_type: runtime_schema.metadata.script_type.clone(),
             target: runtime_schema.target.clone(),
             mappings: flattened_mappings,
+            alternates: Vec::new(),
             metadata: RegistryMetadata {
                 name: runtime_schema.metadata.name.clone(),
                 script_type: runtime_schema.metadata.script_type.clone(),

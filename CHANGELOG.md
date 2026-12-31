@@ -8,6 +8,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- **Vowel after an inherent `a`**: a vowel directly after `Ca` was attached to the consonant
+  and the `a` lost, so SLP1 `praugam` gave प्रुगम्. It now gives प्रउगम्.
+- **Baraha**: the Vedic marks are `q` anudatta ॒, `#` svarita ॑ and `$` dirgha svarita ᳚;
+  before, `q` gave ॑ and the others were not read. `E` and `O` are read as ए and ओ, `&` as
+  avagraha and `~M` as candrabindu. `Ru` is ऋ and `RU` is ॠ; `ru`, `rU` and `ny` are no longer
+  read as ऋ, ॠ and ञ, which spoilt words such as रुद्र, रूप and अन्य. Output to Baraha now
+  writes `Ru`, `RU`, `&` and `#`.
+- **Accented Roman vowels** that Unicode joins into one letter (`í`, `á`, `è`) are read like
+  the vowel followed by a combining accent.
+- **Schemas loaded at run time**: the `vedic` section was ignored, and a list of spellings was
+  refused. Both now work as in the built-in schemas. In the Rust API, `registry::Schema` has a
+  new field `alternates`, and the sections of `SchemaMapping` hold `TokenMapping` values.
 - **Grantha**: Retroflex and dental stop series were swapped. The single-letter
   consonant tokens (`ConsonantT/Th/D/Dh/N`) are retroflex (ṭ ṭh ḍ ḍh ṇ) and the
   doubled tokens (`ConsonantTt/Tth/Dd/Ddh/Nn`) are dental (t th d dh n) per the hub
