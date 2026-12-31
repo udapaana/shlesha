@@ -76,13 +76,34 @@ pub enum ProcessorSource {
     Dynamic,
 }
 
+/// The compiler of run-time schemas. To set it up takes far longer than the rest of a
+/// transliterator, so that is left until the first schema to compile.
+#[cfg(not(target_arch = "wasm32"))]
+enum LazyCompiler {
+    Unused,
+    Ready(Option<Box<RuntimeCompiler>>),
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+impl LazyCompiler {
+    fn get(&mut self) -> Option<&mut RuntimeCompiler> {
+        if let Self::Unused = self {
+            *self = Self::Ready(RuntimeCompiler::new().ok().map(Box::new));
+        }
+        match self {
+            Self::Ready(compiler) => compiler.as_deref_mut(),
+            Self::Unused => None,
+        }
+    }
+}
+
 /// Main transliterator struct implementing hub-and-spoke architecture
 pub struct Shlesha {
     hub: Hub,
     script_converter_registry: ScriptConverterRegistry,
     registry: SchemaRegistry,
     #[cfg(not(target_arch = "wasm32"))]
-    runtime_compiler: Option<RuntimeCompiler>,
+    runtime_compiler: LazyCompiler,
     processors: std::collections::HashMap<String, ProcessorSource>,
 }
 
@@ -106,7 +127,7 @@ impl Shlesha {
             script_converter_registry,
             registry,
             #[cfg(not(target_arch = "wasm32"))]
-            runtime_compiler: RuntimeCompiler::new().ok(),
+            runtime_compiler: LazyCompiler::Unused,
             processors: std::collections::HashMap::new(),
         }
     }
@@ -314,7 +335,7 @@ impl Shlesha {
     ) -> Result<(), Box<dyn std::error::Error>> {
         #[cfg(not(target_arch = "wasm32"))]
         {
-            match &mut self.runtime_compiler {
+            match self.runtime_compiler.get() {
                 Some(compiler) => {
                     match compiler.compile_schema(&schema) {
                         Ok(compiled) => {
@@ -452,7 +473,7 @@ impl Shlesha {
             script_converter_registry,
             registry,
             #[cfg(not(target_arch = "wasm32"))]
-            runtime_compiler: None, // Initialize later if needed
+            runtime_compiler: LazyCompiler::Ready(None),
             processors: std::collections::HashMap::new(),
         }
     }

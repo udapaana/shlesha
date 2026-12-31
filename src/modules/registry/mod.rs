@@ -1,7 +1,9 @@
+use crate::modules::script_converter::schema_tokenizer::SchemaTokenizer;
 use rustc_hash::FxHashMap;
 use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::Path;
+use std::sync::{Arc, OnceLock};
 use thiserror::Error;
 
 #[derive(Error, Debug, Clone)]
@@ -214,6 +216,8 @@ pub trait SchemaRegistryTrait {
 #[derive(Clone)]
 pub struct SchemaRegistry {
     schemas: FxHashMap<String, Schema>,
+    /// The compiled tokenizer of each schema, made when first used
+    tokenizers: FxHashMap<String, Arc<OnceLock<SchemaTokenizer>>>,
     schema_cache: FxHashMap<String, SchemaFile>,
 }
 
@@ -221,6 +225,7 @@ impl SchemaRegistry {
     pub fn new() -> Self {
         let mut registry = Self {
             schemas: FxHashMap::default(),
+            tokenizers: FxHashMap::default(),
             schema_cache: FxHashMap::default(),
         };
 
@@ -326,9 +331,21 @@ impl SchemaRegistry {
                 .metadata
                 .aliases
                 .as_ref()
-                .map(|aliases| aliases.contains(&alias.to_string()))
+                .map(|aliases| aliases.iter().any(|name| name == alias))
                 .unwrap_or(false)
         })
+    }
+
+    /// The tokenizer of a schema, found by its name or an alias
+    pub(crate) fn tokenizer(&self, script_name: &str) -> Option<&SchemaTokenizer> {
+        let (name, schema) = self.schemas.get_key_value(script_name).or_else(|| {
+            self.schemas.iter().find(|(_, schema)| {
+                let aliases = schema.metadata.aliases.iter().flatten();
+                aliases.into_iter().any(|alias| alias == script_name)
+            })
+        })?;
+        let tokenizer = self.tokenizers.get(name)?;
+        Some(tokenizer.get_or_init(|| SchemaTokenizer::new(schema)))
     }
 
     /// Check if registry is empty (only built-in schemas)
@@ -375,6 +392,8 @@ impl SchemaRegistryTrait for SchemaRegistry {
         // Validate the schema before registration
         self.validate_schema(&schema)?;
 
+        // A schema that replaces another needs a tokenizer of its own
+        self.tokenizers.insert(name.clone(), Arc::default());
         self.schemas.insert(name, schema);
         Ok(())
     }
@@ -458,10 +477,12 @@ impl SchemaRegistryTrait for SchemaRegistry {
     }
 
     fn remove_schema(&mut self, script_name: &str) -> bool {
+        self.tokenizers.remove(script_name);
         self.schemas.remove(script_name).is_some()
     }
 
     fn clear(&mut self) {
+        self.tokenizers.clear();
         self.schemas.clear();
         self.schema_cache.clear();
     }
