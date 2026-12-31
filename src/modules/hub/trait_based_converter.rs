@@ -116,6 +116,11 @@ impl TraitBasedConverter {
         while i < tokens.len() {
             match &tokens[i] {
                 HubToken::Alphabet(alphabet_token) => {
+                    // The inherent 'a' of a consonant is not written, so the output alone does
+                    // not show that the consonant already has its vowel ("pra-u-ga").
+                    let after_vowel_a =
+                        i > 0 && tokens[i - 1] == HubToken::Alphabet(AlphabetToken::VowelA);
+
                     if alphabet_token.is_consonant() {
                         // Convert consonant
                         if let Some(abugida_consonant) = alphabet_token.to_abugida() {
@@ -155,13 +160,9 @@ impl TraitBasedConverter {
                         }
                     } else if alphabet_token.is_vowel() {
                         // Check if this vowel follows a consonant (for vowel sign conversion)
-                        let prev_was_consonant = if !result.is_empty() {
-                            match result.last() {
-                                Some(HubToken::Abugida(prev)) => prev.is_consonant(),
-                                _ => false,
-                            }
-                        } else {
-                            false
+                        let prev_was_consonant = match result.last() {
+                            Some(HubToken::Abugida(prev)) => prev.is_consonant() && !after_vowel_a,
+                            _ => false,
                         };
 
                         if prev_was_consonant && *alphabet_token != AlphabetToken::VowelA {

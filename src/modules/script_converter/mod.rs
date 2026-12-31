@@ -2,6 +2,7 @@ use crate::modules::core::unknown_handler::{TransliterationMetadata, Translitera
 use crate::modules::hub::{HubError, HubInput};
 use crate::modules::registry::SchemaRegistryTrait;
 use rustc_hash::FxHashMap;
+use std::borrow::Cow;
 use thiserror::Error;
 
 // Script Converter Module
@@ -133,6 +134,37 @@ pub trait ScriptConverter: Send + Sync {
     }
 }
 
+/// Vowels that Unicode joins with their accent, and the same with the accent apart.
+/// `r̥` with an acute is composed as `ŕ` and a ring below.
+const ACCENTED_VOWELS: [(&str, &str); 15] = [
+    ("á", "a\u{301}"),
+    ("í", "i\u{301}"),
+    ("ú", "u\u{301}"),
+    ("é", "e\u{301}"),
+    ("ó", "o\u{301}"),
+    ("ḗ", "ē\u{301}"),
+    ("ṓ", "ō\u{301}"),
+    ("\u{155}\u{325}", "r\u{325}\u{301}"),
+    ("à", "a\u{300}"),
+    ("ì", "i\u{300}"),
+    ("ù", "u\u{300}"),
+    ("è", "e\u{300}"),
+    ("ò", "o\u{300}"),
+    ("ḕ", "ē\u{300}"),
+    ("ṑ", "ō\u{300}"),
+];
+
+static ACCENTED_VOWEL_MATCHER: Lazy<AhoCorasick> =
+    Lazy::new(|| AhoCorasick::new(ACCENTED_VOWELS.map(|(joined, _)| joined)).unwrap());
+
+/// Set the accents of Roman vowels apart, since the schemas list them as combining marks.
+fn detach_accents(input: &str) -> Cow<'_, str> {
+    if input.is_ascii() || !ACCENTED_VOWEL_MATCHER.is_match(input) {
+        return Cow::Borrowed(input);
+    }
+    Cow::Owned(ACCENTED_VOWEL_MATCHER.replace_all(input, &ACCENTED_VOWELS.map(|(_, apart)| apart)))
+}
+
 /// Trait for token-based converters (generated from schemas)
 pub trait TokenConverter: Send + Sync {
     /// Convert string to tokens
@@ -201,7 +233,12 @@ impl TokenConverterRegistry {
     ) -> Result<HubTokenSequence, ConverterError> {
         // Try direct script name first
         if let Some(&converter_index) = self.script_to_converter.get(script) {
-            let tokens = self.converters[converter_index].string_to_tokens(input);
+            let converter = &self.converters[converter_index];
+            let tokens = if converter.is_alphabet() {
+                converter.string_to_tokens(&detach_accents(input))
+            } else {
+                converter.string_to_tokens(input)
+            };
             return Ok(tokens);
         }
 
@@ -357,16 +394,14 @@ impl ScriptConverterRegistry {
     ) -> Result<HubInput, ConverterError> {
         use std::str::FromStr;
 
-        // Build reverse mapping: script_char → token_name
-        // Mappings in the registry are already flattened (one preferred value per token).
-        // Schemas can also carry multiple alternatives via their original YAML lists, but
-        // after flattening only the first (preferred) value is stored.  That is sufficient
-        // for source parsing because users writing in a particular scheme use the canonical
-        // form.  For aliases we accept alternate representations via the schema cache.
+        // Build reverse mapping: spelling → token_name
         let mut reverse: rustc_hash::FxHashMap<&str, &str> = rustc_hash::FxHashMap::default();
-        for (token_name, char_value) in &schema.mappings {
-            // Insert; last-write-wins for duplicate char values (rare but harmless)
-            reverse.insert(char_value.as_str(), token_name.as_str());
+        for (spelling, token_name) in &schema.alternates {
+            reverse.insert(spelling, token_name);
+        }
+        for (token_name, spelling) in &schema.mappings {
+            // Last, so that a preferred spelling wins over an alternate
+            reverse.insert(spelling, token_name);
         }
 
         // Sort candidate keys by descending byte length so we always try the
