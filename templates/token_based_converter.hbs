@@ -19,6 +19,8 @@ static {{uppercase script_name}}_MATCHER: Lazy<AhoCorasick> = Lazy::new(|| {
     // This handles cases like "dh" vs "d"+"h" in Roman and precomposed chars in Indic
     AhoCorasick::builder()
         .match_kind(aho_corasick::MatchKind::LeftmostLongest)
+        // Matches are only sought at the current position, see string_to_tokens_impl
+        .start_kind(aho_corasick::StartKind::Anchored)
         .build(patterns)
         .unwrap()
 });
@@ -110,6 +112,7 @@ impl {{struct_name}} {
     fn string_to_tokens_impl(&self, input: &str) -> HubTokenSequence {
         let mut tokens = Vec::new();
         let mut pos = 0;
+        let mut brackets = BracketedNames::new(input);
         
         while pos < input.len() {
             let remaining = &input[pos..];
@@ -119,12 +122,11 @@ impl {{struct_name}} {
             
             // Check for bracketed token notation [TokenName]
             if remaining.starts_with('[') {
-                if let Some(end_bracket) = remaining.find(']') {
-                    let token_name = &remaining[1..end_bracket];
+                if let Some(token_name) = brackets.name_at(pos) {
                     // Try to parse the token name
                     if let Ok(parsed_token) = token_name.parse::<{{#if is_alphabet}}AlphabetToken{{else}}AbugidaToken{{/if}}>() {
                         tokens.push(HubToken::{{#if is_alphabet}}Alphabet{{else}}Abugida{{/if}}(parsed_token));
-                        pos += end_bracket + 1; // Skip past the closing bracket
+                        pos += token_name.len() + 2; // Skip past the closing bracket
                         found_token = true;
                     }
                 }
@@ -134,16 +136,14 @@ impl {{struct_name}} {
                 continue;
             }
             
-            // Use AhoCorasick for ultra-fast pattern matching - finds all patterns at once!
-            if let Some(mat) = {{uppercase script_name}}_MATCHER.find(remaining) {
-                if mat.start() == 0 {
-                    // Pattern matches at current position - get the corresponding token
-                    let pattern_id = mat.pattern().as_usize();
-                    let token = {{uppercase script_name}}_TOKENS[pattern_id].clone();
-                    tokens.push(HubToken::{{#if is_alphabet}}Alphabet{{else}}Abugida{{/if}}(token));
-                    pos += mat.end();
-                    continue;
-                }
+            // Look for a pattern at the current position only. An unanchored search would scan
+            // ahead from every unknown character, in time quadratic in the length of the text.
+            let here = aho_corasick::Input::new(remaining).anchored(aho_corasick::Anchored::Yes);
+            if let Ok(Some(mat)) = {{uppercase script_name}}_MATCHER.try_find(here) {
+                let token = {{uppercase script_name}}_TOKENS[mat.pattern().as_usize()].clone();
+                tokens.push(HubToken::{{#if is_alphabet}}Alphabet{{else}}Abugida{{/if}}(token));
+                pos += mat.end();
+                continue;
             }
             
             // No pattern matched at current position, handle single character

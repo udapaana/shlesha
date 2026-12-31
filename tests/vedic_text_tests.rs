@@ -65,6 +65,22 @@ fn accents_joined_with_their_vowel_are_read() {
 }
 
 #[test]
+fn accents_that_a_scheme_does_not_list_stay_with_their_vowel() {
+    for scheme in ["baraha", "itrans", "slp1", "velthuis", "wx"] {
+        assert_eq!(
+            convert("k\u{e9} \u{e1}", scheme, "devanagari"),
+            "क्\u{e9} \u{e1}"
+        );
+        assert_eq!(convert("\u{e9}", scheme, "iast"), "\u{e9}");
+    }
+    // ISO 15919 lists the acute, not the grave
+    assert_eq!(
+        convert("\u{e1} \u{e0}", "iso15919", "devanagari"),
+        "अ॑ \u{e0}"
+    );
+}
+
+#[test]
 fn runtime_schema_takes_alternate_spellings_and_vedic_marks() {
     let schema = r##"
 metadata:

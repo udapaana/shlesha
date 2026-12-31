@@ -65,6 +65,8 @@ jobs:
     name: Test Wheel Building
     runs-on: ${{ matrix.os }}
     strategy:
+      # One failing combination must not hide the results of the others
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         python-version: ['3.9', '3.11']

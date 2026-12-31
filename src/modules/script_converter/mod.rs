@@ -158,11 +158,67 @@ static ACCENTED_VOWEL_MATCHER: Lazy<AhoCorasick> =
     Lazy::new(|| AhoCorasick::new(ACCENTED_VOWELS.map(|(joined, _)| joined)).unwrap());
 
 /// Set the accents of Roman vowels apart, since the schemas list them as combining marks.
-fn detach_accents(input: &str) -> Cow<'_, str> {
+/// An accent that the scheme does not list is left joined: there `é` is foreign text.
+fn detach_accents<'a>(input: &'a str, scheme: &dyn TokenConverter) -> Cow<'a, str> {
     if input.is_ascii() || !ACCENTED_VOWEL_MATCHER.is_match(input) {
         return Cow::Borrowed(input);
     }
-    Cow::Owned(ACCENTED_VOWEL_MATCHER.replace_all(input, &ACCENTED_VOWELS.map(|(_, apart)| apart)))
+    let lists = |accent| {
+        !scheme
+            .string_to_tokens(accent)
+            .iter()
+            .any(HubToken::is_unknown)
+    };
+    let (acute, grave) = (lists("\u{301}"), lists("\u{300}"));
+    if !acute && !grave {
+        return Cow::Borrowed(input);
+    }
+
+    let mut output = String::with_capacity(input.len() * 2);
+    ACCENTED_VOWEL_MATCHER.replace_all_with(input, &mut output, |found, joined, output| {
+        let apart = ACCENTED_VOWELS[found.pattern().as_usize()].1;
+        let listed = if apart.ends_with('\u{301}') {
+            acute
+        } else {
+            grave
+        };
+        output.push_str(if listed { apart } else { joined });
+        true
+    });
+    Cow::Owned(output)
+}
+
+/// Finds the names in the `[TokenName]` notation. It remembers the next closing bracket, so that
+/// a text with many opening ones is not searched to its end for each.
+struct BracketedNames<'a> {
+    text: &'a str,
+    /// The first closing bracket after the position last asked for, or the end of the text
+    closing: usize,
+}
+
+impl<'a> BracketedNames<'a> {
+    fn new(text: &'a str) -> Self {
+        Self { text, closing: 0 }
+    }
+
+    /// The content of the brackets that open at `position`, if it can name a token.
+    /// Positions must not decrease from call to call.
+    fn name_at(&mut self, position: usize) -> Option<&'a str> {
+        if self.closing <= position {
+            self.closing = self.text[position..]
+                .find(']')
+                .map_or(self.text.len(), |offset| position + offset);
+        }
+        if self.closing == self.text.len() {
+            return None;
+        }
+        let name = &self.text[position + 1..self.closing];
+        let is_name = name
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || byte == b'_');
+        // `Unknown(...)` holds any text
+        (is_name || (name.starts_with("Unknown(") && name.ends_with(')'))).then_some(name)
+    }
 }
 
 /// Trait for token-based converters (generated from schemas)
@@ -235,7 +291,7 @@ impl TokenConverterRegistry {
         if let Some(&converter_index) = self.script_to_converter.get(script) {
             let converter = &self.converters[converter_index];
             let tokens = if converter.is_alphabet() {
-                converter.string_to_tokens(&detach_accents(input))
+                converter.string_to_tokens(&detach_accents(input, converter.as_ref()))
             } else {
                 converter.string_to_tokens(input)
             };
