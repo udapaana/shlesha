@@ -97,7 +97,6 @@ git push origin main --tags
 
 2. **Secrets**
    ```yaml
-   NPM_TOKEN: npm access token with publish permissions
    CARGO_REGISTRY_TOKEN: crates.io API token
    ```
 
@@ -168,7 +167,9 @@ All version numbers must be synchronized across:
 - **Verification**: `pip install shlesha==VERSION`
 
 ### npm (JavaScript/WASM)
-- **Method**: npm token authentication
+- **Method**: Trusted Publishing via GitHub Actions. On npmjs.com, the package trusts the workflow
+  `ci-pipeline.yml` of `udapaana/shlesha` in the environment `prd`.
+- **Again for an existing tag**: `gh workflow run ci-pipeline.yml -f npm_tag=vX.Y.Z`
 - **Package**: `shlesha`
 - **Verification**: `npm view shlesha version`
 
@@ -222,8 +223,7 @@ shlesha --version
    - Check PyPI project settings
 
 3. **npm Publish Fails**
-   - Verify NPM_TOKEN is set
-   - Check token permissions
+   - Check that the trusted publisher on npmjs.com names the workflow and environment above
    - Ensure not publishing duplicate version
 
 4. **Build Failures**
@@ -272,7 +272,7 @@ Developer → GitHub → CI/CD → Platform Publishers
 
 1. **Authentication**
    - PyPI: Trusted Publishing (no tokens)
-   - npm: Secure token in GitHub Secrets
+   - npm: Trusted Publishing (no tokens)
    - crates.io: API token in GitHub Secrets
 
 2. **Authorization**
