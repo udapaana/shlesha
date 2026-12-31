@@ -1,5 +1,7 @@
 # WASM Compatibility Fix Summary
 
+> The profiler module described below has since been removed; see the changelog.
+
 ## Problem
 The shlesha library was panicking in WASM environments with the error:
 ```

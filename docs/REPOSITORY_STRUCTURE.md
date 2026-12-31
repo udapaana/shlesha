@@ -49,8 +49,7 @@ shlesha/
 │   └── verify_transliteration.py
 │
 ├── benches/              # Rust/Criterion benchmarks
-│   ├── comprehensive_benchmark.rs
-│   └── profiling_benchmark.rs
+│   └── comprehensive_benchmark.rs
 │
 ├── python_benchmarks/    # Python performance tests
 │   ├── memory_profile_benchmark.py
