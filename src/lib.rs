@@ -44,8 +44,6 @@ pub mod python_bindings;
 pub mod wasm_bindings;
 
 use modules::hub::Hub;
-#[cfg(not(target_arch = "wasm32"))]
-use modules::profiler::{OptimizationCache, Profiler, ProfilerConfig};
 use modules::registry::{SchemaRegistry, SchemaRegistryTrait};
 #[cfg(not(target_arch = "wasm32"))]
 use modules::runtime::RuntimeCompiler;
@@ -86,10 +84,6 @@ pub struct Shlesha {
     #[cfg(not(target_arch = "wasm32"))]
     runtime_compiler: Option<RuntimeCompiler>,
     processors: std::collections::HashMap<String, ProcessorSource>,
-    #[cfg(not(target_arch = "wasm32"))]
-    profiler: Option<Profiler>,
-    #[cfg(not(target_arch = "wasm32"))]
-    optimization_cache: OptimizationCache,
 }
 
 impl Shlesha {
@@ -114,49 +108,11 @@ impl Shlesha {
             #[cfg(not(target_arch = "wasm32"))]
             runtime_compiler: RuntimeCompiler::new().ok(),
             processors: std::collections::HashMap::new(),
-            #[cfg(not(target_arch = "wasm32"))]
-            profiler: None,
-            #[cfg(not(target_arch = "wasm32"))]
-            optimization_cache: OptimizationCache::new(),
         }
     }
 
     /// Transliterate text from one script to another via the central hub
     pub fn transliterate(
-        &self,
-        text: &str,
-        from: &str,
-        to: &str,
-    ) -> Result<String, Box<dyn std::error::Error>> {
-        #[cfg(not(target_arch = "wasm32"))]
-        {
-            use std::time::Instant;
-            let start_time = Instant::now();
-
-            // Try optimized conversion first if available
-            let result = self
-                .optimization_cache
-                .apply_optimization(text, from, to, |text| {
-                    self.transliterate_internal(text, from, to)
-                });
-
-            // Record profiling data if enabled
-            if let Some(ref profiler) = self.profiler {
-                let processing_time = start_time.elapsed();
-                profiler.record_conversion(from, to, text, processing_time);
-            }
-
-            result
-        }
-
-        #[cfg(target_arch = "wasm32")]
-        {
-            self.transliterate_internal(text, from, to)
-        }
-    }
-
-    /// Internal transliteration method (the original implementation)
-    fn transliterate_internal(
         &self,
         text: &str,
         from: &str,
@@ -498,68 +454,7 @@ impl Shlesha {
             #[cfg(not(target_arch = "wasm32"))]
             runtime_compiler: None, // Initialize later if needed
             processors: std::collections::HashMap::new(),
-            #[cfg(not(target_arch = "wasm32"))]
-            profiler: None,
-            #[cfg(not(target_arch = "wasm32"))]
-            optimization_cache: OptimizationCache::new(),
         }
-    }
-
-    /// Enable profiling with default configuration
-    #[cfg(not(target_arch = "wasm32"))]
-    pub fn enable_profiling(&mut self) {
-        self.profiler = Some(Profiler::new());
-    }
-
-    /// Enable profiling with custom configuration
-    #[cfg(not(target_arch = "wasm32"))]
-    pub fn enable_profiling_with_config(&mut self, config: ProfilerConfig) {
-        self.profiler = Some(Profiler::with_config(config));
-    }
-
-    /// Disable profiling
-    #[cfg(not(target_arch = "wasm32"))]
-    pub fn disable_profiling(&mut self) {
-        self.profiler = None;
-    }
-
-    /// Get profiling statistics
-    #[cfg(not(target_arch = "wasm32"))]
-    pub fn get_profile_stats(
-        &self,
-    ) -> Option<rustc_hash::FxHashMap<(String, String), modules::profiler::ProfileStats>> {
-        self.profiler.as_ref().map(|p| p.get_profile_stats())
-    }
-
-    /// Generate optimized lookup tables from current profiles
-    #[cfg(not(target_arch = "wasm32"))]
-    pub fn generate_optimizations(&self) -> Vec<modules::profiler::OptimizedLookupTable> {
-        self.profiler
-            .as_ref()
-            .map(|p| p.generate_optimizations())
-            .unwrap_or_default()
-    }
-
-    /// Load an optimization table for hot-reloading
-    #[cfg(not(target_arch = "wasm32"))]
-    pub fn load_optimization(&self, optimization: modules::profiler::OptimizedLookupTable) {
-        self.optimization_cache.load(optimization);
-    }
-
-    /// Save current profiles to disk
-    #[cfg(not(target_arch = "wasm32"))]
-    pub fn save_profiles(&self) {
-        if let Some(ref profiler) = self.profiler {
-            profiler.save_profiles();
-        }
-    }
-
-    /// Create Shlesha instance with profiling enabled
-    #[cfg(not(target_arch = "wasm32"))]
-    pub fn with_profiling() -> Self {
-        let mut instance = Self::new();
-        instance.enable_profiling();
-        instance
     }
 }
 

@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+- **Breaking, Rust API: the profile-guided optimizer.** It replaced words from a table without
+  regard to what followed, so with a table loaded योगी gave `yogaī` instead of `yogī`, and it was
+  slower than the plain conversion. Gone are the module `modules::profiler` and, from `Shlesha`,
+  `with_profiling`, `enable_profiling`, `enable_profiling_with_config`, `disable_profiling`,
+  `get_profile_stats`, `generate_optimizations`, `load_optimization` and `save_profiles`. Code
+  that called them can drop the calls: `transliterate` works as before. The Python and WASM
+  interfaces never had them.
+
 ### Fixed
 - **Vowel after an inherent `a`**: a vowel directly after `Ca` was attached to the consonant
   and the `a` lost, so SLP1 `praugam` gave प्रुगम्. It now gives प्रउगम्.

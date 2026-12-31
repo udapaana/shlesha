@@ -110,10 +110,6 @@ test_venv/
 .pytest_cache/
 *.pyc
 
-# Profiling output
-profiles/
-optimizations/
-
 # Temporary analysis
 temp_analysis/
 

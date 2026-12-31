@@ -97,10 +97,6 @@ crate-type = ["cdylib", "rlib"]
 name = "comprehensive_benchmark"
 harness = false
 
-[[bench]]
-name = "profiling_benchmark"
-harness = false
-
 # Examples that require vidyut-lipi (not available for WASM)
 [[example]]
 name = "hub_vs_direct_benchmark"
@@ -108,15 +104,6 @@ required-features = ["native-examples"]
 
 [[example]]
 name = "shlesha_vs_vidyut_benchmark"
-required-features = ["native-examples"]
-
-# Examples that require profiler module (not available for WASM)
-[[example]]
-name = "profiler_cli"
-required-features = ["native-examples"]
-
-[[example]]
-name = "profile_guided_optimization_demo"
 required-features = ["native-examples"]
 
 [[example]]

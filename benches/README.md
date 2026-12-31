@@ -10,9 +10,6 @@ cargo bench
 
 # Run specific benchmark
 cargo bench --bench comprehensive_benchmark
-
-# Run with profiling output
-cargo bench --bench profiling_benchmark
 ```
 
 ## Benchmark Files
@@ -21,7 +18,6 @@ cargo bench --bench profiling_benchmark
 - `comparison.rs` - Comparison benchmarks between different implementations
 - `fast_optimization_benchmark.rs` - Tests for specific optimizations
 - `profile_roman_processing.rs` - Focused benchmarks for Roman script processing
-- `profiling_benchmark.rs` - Benchmarks designed for profiling
 - `runtime_vs_builtin_benchmark.rs` - Compares runtime-loaded vs built-in schemas
 
 ## Results
