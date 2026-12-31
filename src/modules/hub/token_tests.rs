@@ -70,7 +70,7 @@ fn test_unknown_token_handling() {
     let hub = Hub::new();
 
     // Test unknown character handling
-    let input_tokens = vec![HubToken::Abugida(AbugidaToken::Unknown("?".to_string()))];
+    let input_tokens = vec![HubToken::Abugida(AbugidaToken::Unknown("?".into()))];
 
     let result = hub.abugida_to_alphabet_tokens(&input_tokens);
     match result {

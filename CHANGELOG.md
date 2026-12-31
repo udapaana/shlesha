@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-31
+
 ### Changed
 - **Speed**: conversion takes about half the time, with the same output. Tokens are written
   without a string for each, and spellings are found in a small table made from the schema.
@@ -14,6 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   no longer prepared anew for each call: they are nearly as fast as the built-in ones.
 - `Shlesha::new()` no longer sets up the compiler of run-time schemas, nor its cache directory.
   That happens at the first `add_runtime_schema`.
+- **Breaking, Rust API: `AbugidaToken::Unknown` and `AlphabetToken::Unknown`** hold an
+  `UnknownText` in place of a `String`. It keeps up to 22 bytes in the token itself, so that text
+  foreign to the source script converts about three times as fast. Build it with
+  `Unknown("x".into())`; use it as a `&str`, or call `to_string()` for a `String`. It is written
+  by `serde` as before. The Python and WASM interfaces do not change.
 
 ### Removed
 - **Breaking, Rust API: the profile-guided optimizer.** It replaced words from a table without
@@ -40,6 +47,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Schemas loaded at run time**: the `vedic` section was ignored, and a list of spellings was
   refused. Both now work as in the built-in schemas. In the Rust API, `registry::Schema` has a
   new field `alternates`, and the sections of `SchemaMapping` hold `TokenMapping` values.
+
+## [0.5.7] - 2026-07-05
+
+### Fixed
 - **Grantha**: Retroflex and dental stop series were swapped. The single-letter
   consonant tokens (`ConsonantT/Th/D/Dh/N`) are retroflex (ṭ ṭh ḍ ḍh ṇ) and the
   doubled tokens (`ConsonantTt/Tth/Dd/Ddh/Nn`) are dental (t th d dh n) per the hub

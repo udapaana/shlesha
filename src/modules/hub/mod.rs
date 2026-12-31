@@ -3,7 +3,9 @@ use thiserror::Error;
 
 pub mod tokens;
 pub mod trait_based_converter;
+mod unknown_text;
 pub use tokens::{AbugidaToken, AlphabetToken, HubToken, HubTokenSequence};
+pub use unknown_text::UnknownText;
 
 #[derive(Error, Debug, Clone)]
 pub enum HubError {
