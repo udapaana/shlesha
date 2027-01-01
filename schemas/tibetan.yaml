@@ -89,6 +89,14 @@ mappings:
     ConsonantSs: "ཥ"     # ṣa
     ConsonantS: "ས"      # sa
     ConsonantH: "ཧ"      # ha
+    ConsonantQa: "ཀ༹"
+    ConsonantKha: "ཁ༹"
+    ConsonantGha: "ག༹"
+    ConsonantZa: "ཛ༹"
+    ConsonantRra: "ཌ༹"
+    ConsonantRrha: "ཌྷ༹"
+    ConsonantFa: "ཕ༹"
+    ConsonantYa: "ཡ༹"
 
   marks:
     MarkAnusvara: "ཾ"     # anusvāra

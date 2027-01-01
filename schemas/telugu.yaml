@@ -91,6 +91,14 @@ mappings:
     ConsonantSs: "ష"    # ṣa
     ConsonantS: "స"    # sa
     ConsonantH: "హ"    # ha
+    ConsonantQa: "క఼"
+    ConsonantKha: "ఖ఼"
+    ConsonantGha: "గ఼"
+    ConsonantZa: "జ఼"
+    ConsonantRra: "డ఼"
+    ConsonantRrha: "ఢ఼"
+    ConsonantFa: "ఫ఼"
+    ConsonantYa: "య఼"
 
   marks:
     MarkAnusvara: "ం"    # anusvara/sunna

@@ -95,6 +95,14 @@ mappings:
     
     # Retroflex lateral
     ConsonantLl: "ಳ"
+    ConsonantQa: "ಕ಼"
+    ConsonantKha: "ಖ಼"
+    ConsonantGha: "ಗ಼"
+    ConsonantZa: "ಜ಼"
+    ConsonantRra: "ಡ಼"
+    ConsonantRrha: "ಢ಼"
+    ConsonantFa: "ಫ಼"
+    ConsonantYa: "ಯ಼"
 
   marks:
     MarkAnusvara: "ಂ"

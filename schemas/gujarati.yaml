@@ -76,6 +76,14 @@ mappings:
     ConsonantSs: "ષ"
     ConsonantS: "સ"
     ConsonantH: "હ"
+    ConsonantQa: "ક઼"
+    ConsonantKha: "ખ઼"
+    ConsonantGha: "ગ઼"
+    ConsonantZa: "જ઼"
+    ConsonantRra: "ડ઼"
+    ConsonantRrha: "ઢ઼"
+    ConsonantFa: "ફ઼"
+    ConsonantYa: "ય઼"
 
   marks:
     MarkAnusvara: "ં"

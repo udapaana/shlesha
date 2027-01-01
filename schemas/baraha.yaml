@@ -17,25 +17,27 @@ mappings:
     VowelIi: ["I", "ee"]     # prefer uppercase I for output
     VowelU: "u"
     VowelUu: ["U", "oo"]     # prefer uppercase U for output
-    VowelR: ["Ru", "R"]      # vocalic ṛ: prefer Ru
-    VowelRr: "RU"            # vocalic ṝ
-    VowelL: ["lRu", "Lu"]    # vocalic ḷ
-    VowelLl: ["lRU", "LU"]   # vocalic ḹ
-    VowelEe: ["e", "E"]      # e is always long in Sanskrit
+    VowelR: ["Ru", "~ru"]
+    VowelRr: ["RU", "~rU"]
+    VowelL: "~lu"
+    VowelLl: "~lU"
+    VowelE: "e"
+    VowelEe: "E"
     VowelAi: "ai"
-    VowelOo: ["o", "O"]      # o is always long in Sanskrit
-    VowelAu: "au"
+    VowelO: "o"
+    VowelOo: "O"
+    VowelAu: ["au", "ou"]
 
   consonants:
     ConsonantK: "k"
-    ConsonantKh: "K"
+    ConsonantKh: ["K", "kh"]
     ConsonantG: "g"
-    ConsonantGh: "G"
+    ConsonantGh: ["G", "gh"]
     ConsonantNg: "~g"
-    ConsonantC: "c"
-    ConsonantCh: ["C", "ch"] # prefer C for output
+    ConsonantC: ["c", "ch"]
+    ConsonantCh: ["C", "Ch"]
     ConsonantJ: "j"
-    ConsonantJh: "J"
+    ConsonantJh: ["J", "jh"]
     ConsonantNy: "~j"
     ConsonantT: "T"          # retroflex ṭ = uppercase T
     ConsonantTh: "Th"        # retroflex ṭh
@@ -48,25 +50,34 @@ mappings:
     ConsonantDdh: "dh"       # dental dh
     ConsonantNn: "n"         # dental n = lowercase n
     ConsonantP: "p"
-    ConsonantPh: "P"
+    ConsonantPh: ["P", "ph"]
     ConsonantB: "b"
-    ConsonantBh: "B"
+    ConsonantBh: ["B", "bh"]
     ConsonantM: "m"
     ConsonantY: "y"
     ConsonantR: "r"
     ConsonantL: "l"
-    ConsonantV: "v"
+    ConsonantV: ["v", "w"]
     ConsonantLl: "L"         # ḷ consonant
-    ConsonantSh: "S"         # palatal ś = uppercase S
+    ConsonantSh: ["S", "sh"]
     ConsonantSs: "Sh"        # retroflex ṣ
     ConsonantS: "s"          # dental s
-    ConsonantH: "h"
+    ConsonantH: ["h", "~h"]
+    # Letters with a nukta
+    ConsonantQa: "kx"
+    ConsonantKha: "Kx"
+    ConsonantGha: "gx"
+    ConsonantZa: ["z", "jx"]
+    ConsonantFa: ["f", "Px"]
+    ConsonantRra: "Dx"
+    ConsonantRrha: "Dhx"
+    ConsonantYa: ["Y", "yx"]
 
   marks:
     MarkAnusvara: ["M", "m~"]  # prefer M for output
     MarkVisarga: "H"
-    MarkCandrabindu: ["~m", "~M"]
-    MarkAvagraha: ["&", "~"]
+    MarkCandrabindu: ["~M", "~m"]
+    MarkAvagraha: ["&", "~", "@av"]
 
   vedic:
     MarkVerticalLineAbove: "#"    # svarita ॑

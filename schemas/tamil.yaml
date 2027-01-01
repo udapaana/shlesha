@@ -62,7 +62,7 @@ mappings:
     ConsonantR: "ர"
     ConsonantL: "ல"
     ConsonantV: "வ"
-    ConsonantLl: "ழ"
+    ConsonantLl: ["ள", "ழ"]
     ConsonantS: "ஸ"
     ConsonantH: "ஹ"
     

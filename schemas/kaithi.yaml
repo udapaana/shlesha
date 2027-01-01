@@ -83,6 +83,14 @@ mappings:
     # Aspirate
     ConsonantH: "𑂯"
     ConsonantLl: "𑂪𑂺"
+    ConsonantQa: "𑂍𑂺"
+    ConsonantKha: "𑂎𑂺"
+    ConsonantGha: "𑂏𑂺"
+    ConsonantZa: "𑂔𑂺"
+    ConsonantRra: ["𑂚", "𑂚"]
+    ConsonantRrha: ["𑂜", "𑂜"]
+    ConsonantFa: "𑂤𑂺"
+    ConsonantYa: "𑂨𑂺"
 
   marks:
     MarkAnusvara: "𑂁"

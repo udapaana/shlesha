@@ -50,8 +50,6 @@ pub mod wasm_bindings;
 
 use modules::hub::Hub;
 use modules::registry::{SchemaRegistry, SchemaRegistryTrait};
-#[cfg(not(target_arch = "wasm32"))]
-use modules::runtime::RuntimeCompiler;
 use modules::schema::{Schema as RuntimeSchema, SchemaBuilder};
 use modules::script_converter::ScriptConverterRegistry;
 
@@ -70,71 +68,17 @@ pub struct SchemaInfo {
     pub mapping_count: usize,
 }
 
-/// Processor source for handling both static and runtime compiled processors
-#[derive(Debug)]
-pub enum ProcessorSource {
-    /// Compile-time generated (built-in scripts)
-    Static,
-    /// Runtime compiled (same performance!)
-    RuntimeCompiled(Box<dyn std::any::Any + Send + Sync>),
-    /// Fallback only (development/testing)
-    Dynamic,
-}
-
-/// The compiler of run-time schemas. To set it up takes far longer than the rest of a
-/// transliterator, so that is left until the first schema to compile.
-#[cfg(not(target_arch = "wasm32"))]
-enum LazyCompiler {
-    Unused,
-    Ready(Option<Box<RuntimeCompiler>>),
-}
-
-#[cfg(not(target_arch = "wasm32"))]
-impl LazyCompiler {
-    fn get(&mut self) -> Option<&mut RuntimeCompiler> {
-        if let Self::Unused = self {
-            *self = Self::Ready(RuntimeCompiler::new().ok().map(Box::new));
-        }
-        match self {
-            Self::Ready(compiler) => compiler.as_deref_mut(),
-            Self::Unused => None,
-        }
-    }
-}
-
 /// Main transliterator struct implementing hub-and-spoke architecture
 pub struct Shlesha {
     hub: Hub,
     script_converter_registry: ScriptConverterRegistry,
     registry: SchemaRegistry,
-    #[cfg(not(target_arch = "wasm32"))]
-    runtime_compiler: LazyCompiler,
-    processors: std::collections::HashMap<String, ProcessorSource>,
 }
 
 impl Shlesha {
     /// Create a new Shlesha transliterator instance
     pub fn new() -> Self {
-        // Use the complete registry with all available converters
-        let script_converter_registry = ScriptConverterRegistry::default();
-
-        // Create schema registry and try to load built-in schemas
-        let mut registry = SchemaRegistry::new();
-
-        // Try to load the devanagari schema from the schemas directory
-        // This enables proper schema-based processing for devanagari
-        if registry.load_schema("schemas/devanagari.yaml").is_err() {
-            // If loading fails (e.g., in tests or different working directory), continue with placeholder
-        }
-
-        Self {
-            hub: Hub::new(),
-            script_converter_registry,
-            registry,
-            #[cfg(not(target_arch = "wasm32"))]
-            runtime_compiler: LazyCompiler::Unused,
-            processors: std::collections::HashMap::new(),
-        }
+        Self::with_registry(SchemaRegistry::new())
     }
 
     /// Transliterate text from one script to another via the central hub
@@ -149,69 +93,34 @@ impl Shlesha {
             return Ok(text.to_string());
         }
 
-        // Convert source script to hub format (Devanagari or ISO)
-        let hub_input = self.script_converter_registry.to_hub_with_schema_registry(
-            from,
-            text,
-            Some(&self.registry),
-        )?;
+        self.convert(text, from, to)
+    }
 
-        // Apply hub conversion if needed (cross-token-type conversion)
-        let final_hub_input = match (&hub_input, from, to) {
-            // Cross-token-type conversion needed
-            (modules::hub::HubFormat::AlphabetTokens(_), _, _)
-                if self.script_converter_registry.supports_script(to) =>
-            {
-                let tokens = match &hub_input {
-                    modules::hub::HubFormat::AlphabetTokens(tokens) => tokens,
-                    _ => return Err("Expected AlphabetTokens".into()),
-                };
+    fn convert(
+        &self,
+        text: &str,
+        from: &str,
+        to: &str,
+    ) -> Result<String, Box<dyn std::error::Error>> {
+        use modules::hub::HubFormat::{AbugidaTokens, AlphabetTokens};
+        let converters = &self.script_converter_registry;
 
-                // Check if target script needs AbugidaTokens
-                if self.is_indic_script(to) {
-                    // Convert AlphabetTokens to AbugidaTokens via hub
-                    let abugida_tokens = self.hub.alphabet_to_abugida_tokens(tokens)?;
-                    modules::hub::HubFormat::AbugidaTokens(abugida_tokens)
-                } else {
-                    hub_input
-                }
+        // Script to tokens
+        let tokens = converters.to_hub_with_schema_registry(from, text, Some(&self.registry))?;
+
+        // The tokens of Roman schemes to those of Indic scripts, or the reverse
+        let tokens = match (&tokens, converters.is_alphabet_script(to, &self.registry)) {
+            (AlphabetTokens(roman), Some(false)) => {
+                AbugidaTokens(self.hub.alphabet_to_abugida_tokens(roman)?)
             }
-            (modules::hub::HubFormat::AbugidaTokens(_), _, _)
-                if self.script_converter_registry.supports_script(to) =>
-            {
-                let tokens = match &hub_input {
-                    modules::hub::HubFormat::AbugidaTokens(tokens) => tokens,
-                    _ => return Err("Expected AbugidaTokens".into()),
-                };
-
-                // Check if target script needs AlphabetTokens
-                if self.is_roman_script(to) {
-                    // Convert AbugidaTokens to AlphabetTokens via hub
-                    let alphabet_tokens = self.hub.abugida_to_alphabet_tokens(tokens)?;
-                    modules::hub::HubFormat::AlphabetTokens(alphabet_tokens)
-                } else {
-                    hub_input
-                }
+            (AbugidaTokens(indic), Some(true)) => {
+                AlphabetTokens(self.hub.abugida_to_alphabet_tokens(indic)?)
             }
-            _ => hub_input,
+            _ => tokens,
         };
 
-        // Convert from hub format to target script
-        let result = self
-            .script_converter_registry
-            .from_hub_with_schema_registry(to, &final_hub_input, Some(&self.registry))?;
-
-        Ok(result)
-    }
-
-    /// Check if a script is a Roman transliteration scheme
-    fn is_roman_script(&self, script: &str) -> bool {
-        modules::script_converter::is_roman_script(script)
-    }
-
-    /// Check if a script is an Indic script
-    fn is_indic_script(&self, script: &str) -> bool {
-        modules::script_converter::is_indic_script(script)
+        // Tokens to script
+        Ok(converters.from_hub_with_schema_registry(to, &tokens, Some(&self.registry))?)
     }
 
     /// Transliterate text with metadata collection for unknown tokens
@@ -220,96 +129,10 @@ impl Shlesha {
         text: &str,
         from: &str,
         to: &str,
-    ) -> Result<
-        crate::modules::core::unknown_handler::TransliterationResult,
-        Box<dyn std::error::Error>,
-    > {
-        // Convert source script to hub format with metadata collection
-        let (hub_input, from_metadata) = self
-            .script_converter_registry
-            .to_hub_with_metadata(from, text)?;
-
-        // Smart hub processing based on input and desired output - with metadata
-        // Apply the same hub conversion logic as the simple transliteration path
-        let final_hub_input = match (&hub_input, from, to) {
-            (modules::hub::HubFormat::AlphabetTokens(_), _, _)
-                if self.script_converter_registry.supports_script(to) =>
-            {
-                let tokens = match &hub_input {
-                    modules::hub::HubFormat::AlphabetTokens(tokens) => tokens,
-                    _ => return Err("Expected AlphabetTokens".into()),
-                };
-
-                // Check if target script needs AbugidaTokens
-                if self.is_indic_script(to) {
-                    // Convert AlphabetTokens to AbugidaTokens via hub
-                    let abugida_tokens = self.hub.alphabet_to_abugida_tokens(tokens)?;
-                    modules::hub::HubFormat::AbugidaTokens(abugida_tokens)
-                } else {
-                    hub_input
-                }
-            }
-            (modules::hub::HubFormat::AbugidaTokens(_), _, _)
-                if self.script_converter_registry.supports_script(to) =>
-            {
-                let tokens = match &hub_input {
-                    modules::hub::HubFormat::AbugidaTokens(tokens) => tokens,
-                    _ => return Err("Expected AbugidaTokens".into()),
-                };
-
-                // Check if target script needs AlphabetTokens
-                if self.is_roman_script(to) {
-                    // Convert AbugidaTokens to AlphabetTokens via hub
-                    let alphabet_tokens = self.hub.abugida_to_alphabet_tokens(tokens)?;
-                    modules::hub::HubFormat::AlphabetTokens(alphabet_tokens)
-                } else {
-                    hub_input
-                }
-            }
-            _ => hub_input,
-        };
-
-        let (result, to_metadata) = match self
-            .script_converter_registry
-            .from_hub_with_metadata(to, &final_hub_input)
-        {
-            Ok(result) => (
-                result,
-                None::<modules::core::unknown_handler::TransliterationMetadata>,
-            ),
-            Err(e) => {
-                return Err(format!("Conversion failed: {}", e).into());
-            }
-        };
-
-        // Combine metadata from different stages
-        let mut final_metadata =
-            modules::core::unknown_handler::TransliterationMetadata::new(from, to);
-
-        // If result has metadata, copy over any unknown tokens but keep correct source/target
-        if let Some(result_metadata) = result.metadata {
-            final_metadata
-                .unknown_tokens
-                .extend(result_metadata.unknown_tokens);
-        }
-
-        // Add from_stage metadata (script → hub)
-        if !from_metadata.unknown_tokens.is_empty() {
-            final_metadata
-                .unknown_tokens
-                .extend(from_metadata.unknown_tokens);
-        }
-
-        // Add hub_stage metadata if available
-        if let Some(hub_metadata) = to_metadata {
-            final_metadata
-                .unknown_tokens
-                .extend(hub_metadata.unknown_tokens);
-        }
-
-        Ok(modules::core::unknown_handler::TransliterationResult {
-            output: result.output,
-            metadata: Some(final_metadata),
+    ) -> Result<TransliterationResult, Box<dyn std::error::Error>> {
+        Ok(TransliterationResult {
+            output: self.convert(text, from, to)?,
+            metadata: Some(TransliterationMetadata::new(from, to)),
         })
     }
 
@@ -333,43 +156,14 @@ impl Shlesha {
         Ok(())
     }
 
-    /// Add a runtime schema with compilation (if available)
+    /// Add a schema made with [`Shlesha::create_schema`] or read by [`RuntimeSchema`]
     pub fn add_runtime_schema(
         &mut self,
         schema: RuntimeSchema,
     ) -> Result<(), Box<dyn std::error::Error>> {
-        #[cfg(not(target_arch = "wasm32"))]
-        {
-            match self.runtime_compiler.get() {
-                Some(compiler) => {
-                    match compiler.compile_schema(&schema) {
-                        Ok(compiled) => {
-                            // Same performance as static processors!
-                            self.processors.insert(
-                                schema.metadata.name.clone(),
-                                ProcessorSource::RuntimeCompiled(Box::new(compiled)),
-                            );
-                            return Ok(());
-                        }
-                        Err(_) => {
-                            // Graceful fallback to registry-based processing
-                        }
-                    }
-                }
-                None => {
-                    // No runtime compiler available, fall back to registry
-                }
-            }
-        }
-
-        // WASM or fallback: Use registry-based processing
         let registry_schema = self.convert_runtime_schema_to_registry(&schema);
-        let _ = self
-            .registry
-            .add_schema(schema.metadata.name.clone(), registry_schema);
-        self.processors
-            .insert(schema.metadata.name.clone(), ProcessorSource::Dynamic);
-
+        self.registry
+            .add_schema(schema.metadata.name, registry_schema)?;
         Ok(())
     }
 
@@ -386,22 +180,18 @@ impl Shlesha {
         use modules::registry::{Schema as RegistrySchema, SchemaMetadata as RegistryMetadata};
         use rustc_hash::FxHashMap;
 
-        // Flatten the nested mappings into a single hashmap
-        let mut flattened_mappings = FxHashMap::default();
-
-        for entries in runtime_schema.mappings.values() {
-            for (token, mapping) in entries {
-                // For registry schema, we use the first (preferred) mapping
-                let preferred_mapping = match mapping {
-                    serde_json::Value::String(s) => s.clone(),
-                    serde_json::Value::Array(arr) => arr
-                        .first()
-                        .and_then(|v| v.as_str())
-                        .unwrap_or("")
-                        .to_string(),
-                    _ => continue,
-                };
-                flattened_mappings.insert(token.clone(), preferred_mapping);
+        // Of several spellings of a token, the first is written and all are read
+        let mut mappings = FxHashMap::default();
+        let mut alternates = Vec::new();
+        for (token, mapping) in runtime_schema.mappings.values().flatten() {
+            let spellings = match mapping {
+                serde_json::Value::Array(spellings) => spellings.as_slice(),
+                spelling => std::slice::from_ref(spelling),
+            };
+            let mut spellings = spellings.iter().filter_map(|spelling| spelling.as_str());
+            if let Some(preferred) = spellings.next() {
+                mappings.insert(token.clone(), preferred.to_string());
+                alternates.extend(spellings.map(|other| (other.to_string(), token.clone())));
             }
         }
 
@@ -409,8 +199,9 @@ impl Shlesha {
             name: runtime_schema.metadata.name.clone(),
             script_type: runtime_schema.metadata.script_type.clone(),
             target: runtime_schema.target.clone(),
-            mappings: flattened_mappings,
-            alternates: Vec::new(),
+            mappings,
+            alternates,
+            output_only: FxHashMap::default(),
             metadata: RegistryMetadata {
                 name: runtime_schema.metadata.name.clone(),
                 script_type: runtime_schema.metadata.script_type.clone(),
@@ -455,7 +246,7 @@ impl Shlesha {
                 description: schema.metadata.description.clone().unwrap_or_default(),
                 script_type: schema.metadata.script_type.clone(),
                 is_runtime_loaded: true,
-                mapping_count: schema.mappings.values().map(|m| m.len()).sum(),
+                mapping_count: schema.mappings.len(),
             })
     }
 
@@ -471,15 +262,10 @@ impl Shlesha {
 
     /// Create a new Shlesha instance with a custom registry
     pub fn with_registry(registry: SchemaRegistry) -> Self {
-        let script_converter_registry = ScriptConverterRegistry::default();
-
         Self {
             hub: Hub::new(),
-            script_converter_registry,
+            script_converter_registry: ScriptConverterRegistry::default(),
             registry,
-            #[cfg(not(target_arch = "wasm32"))]
-            runtime_compiler: LazyCompiler::Ready(None),
-            processors: std::collections::HashMap::new(),
         }
     }
 }

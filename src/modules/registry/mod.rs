@@ -95,6 +95,9 @@ pub struct SchemaFile {
     pub metadata: SchemaMetadata,
     pub target: Option<String>, // "iso15919" for Roman, "devanagari" for Indic (default)
     pub mappings: SchemaMapping,
+    /// Token name to a spelling that is written for it, but read as another token
+    #[serde(default)]
+    pub output_only: FxHashMap<String, String>,
     pub codegen: Option<CodegenConfig>,
 }
 
@@ -108,6 +111,8 @@ pub struct Schema {
     pub mappings: FxHashMap<String, String>,
     /// Further spellings accepted on input, each with its token name
     pub alternates: Vec<(String, String)>,
+    /// Token name to a spelling that is written for it, but read as another token
+    pub output_only: FxHashMap<String, String>,
     pub metadata: SchemaMetadata,
 }
 
@@ -123,6 +128,7 @@ impl Schema {
             },
             mappings: FxHashMap::default(),
             alternates: Vec::new(),
+            output_only: FxHashMap::default(),
             metadata: SchemaMetadata {
                 name,
                 script_type,
@@ -179,6 +185,7 @@ impl Schema {
             target,
             mappings,
             alternates,
+            output_only: schema_file.output_only,
             metadata: schema_file.metadata,
         })
     }
@@ -571,6 +578,7 @@ mod tests {
             target: "iso15919".to_string(),
             mappings: FxHashMap::default(),
             alternates: Vec::new(),
+            output_only: FxHashMap::default(),
             metadata: SchemaMetadata {
                 name: "test".to_string(),
                 script_type: "roman".to_string(),
@@ -597,6 +605,7 @@ mod tests {
             target: "iso15919".to_string(),
             mappings: FxHashMap::default(),
             alternates: Vec::new(),
+            output_only: FxHashMap::default(),
             metadata: SchemaMetadata::default(),
         };
 
@@ -609,6 +618,7 @@ mod tests {
             target: "iso15919".to_string(),
             mappings: FxHashMap::default(),
             alternates: Vec::new(),
+            output_only: FxHashMap::default(),
             metadata: SchemaMetadata::default(),
         };
 

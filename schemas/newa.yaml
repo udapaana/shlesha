@@ -93,6 +93,14 @@ mappings:
     
     # Retroflex liquid
     ConsonantLl: "𑐮𑑆"
+    ConsonantQa: "𑐎𑑆"
+    ConsonantKha: "𑐏𑑆"
+    ConsonantGha: "𑐐𑑆"
+    ConsonantZa: "𑐖𑑆"
+    ConsonantRra: "𑐜𑑆"
+    ConsonantRrha: "𑐝𑑆"
+    ConsonantFa: "𑐦𑑆"
+    ConsonantYa: "𑐫𑑆"
 
   marks:
     MarkAnusvara: "𑑄"
@@ -101,6 +109,8 @@ mappings:
     MarkVirama: "𑑂"
     MarkNukta: "𑑆"
     MarkAvagraha: "𑑇"
+    MarkJihvamuliya: "𑑠"
+    MarkUpadhmaniya: "𑑡"
 
   vedic:
     # Using Devanagari Vedic marks as Newa uses them

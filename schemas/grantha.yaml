@@ -92,6 +92,14 @@ mappings:
     
     # Retroflex liquid
     ConsonantLl: "𑌳"
+    ConsonantQa: "𑌕𑌼"
+    ConsonantKha: "𑌖𑌼"
+    ConsonantGha: "𑌗𑌼"
+    ConsonantZa: "𑌜𑌼"
+    ConsonantRra: "𑌡𑌼"
+    ConsonantRrha: "𑌢𑌼"
+    ConsonantFa: "𑌫𑌼"
+    ConsonantYa: "𑌯𑌼"
 
   marks:
     MarkAnusvara: "𑌂"

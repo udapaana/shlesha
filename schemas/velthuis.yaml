@@ -15,9 +15,9 @@ mappings:
     VowelU: "u"
     VowelUu: ["uu", "U"]  # prefer "uu" over "U" for output
     VowelR: ".r"
-    VowelRr: ".R"
-    VowelL: ".ll"
-    VowelLl: ".LL"
+    VowelRr: [".R", ".rr"]
+    VowelL: ".l"
+    VowelLl: [".L", ".ll"]
     VowelEe: "e"
     VowelAi: "ai"
     VowelOo: "o"
@@ -25,35 +25,35 @@ mappings:
 
   consonants:
     ConsonantK: "k"
-    ConsonantKh: "kh"
+    ConsonantKh: ["kh", "K"]
     ConsonantG: "g"
-    ConsonantGh: "gh"
+    ConsonantGh: ["gh", "G"]
     ConsonantNg: "\"n"
     ConsonantC: "c"
-    ConsonantCh: "ch"
+    ConsonantCh: ["ch", "C"]
     ConsonantJ: "j"
-    ConsonantJh: "jh"
+    ConsonantJh: ["jh", "J"]
     ConsonantNy: "~n"
     ConsonantT: ".t"
-    ConsonantTh: ".th"
+    ConsonantTh: [".th", ".T"]
     ConsonantD: ".d"
-    ConsonantDh: ".dh"
+    ConsonantDh: [".dh", ".D"]
     ConsonantN: ".n"
     ConsonantTt: "t"
-    ConsonantTth: "th"
+    ConsonantTth: ["th", "T"]
     ConsonantDd: "d"
-    ConsonantDdh: "dh"
+    ConsonantDdh: ["dh", "D"]
     ConsonantNn: "n"
     ConsonantP: "p"
-    ConsonantPh: "ph"
+    ConsonantPh: ["ph", "P"]
     ConsonantB: "b"
-    ConsonantBh: "bh"
+    ConsonantBh: ["bh", "B"]
     ConsonantM: "m"
     ConsonantY: "y"
     ConsonantR: "r"
     ConsonantL: "l"
     ConsonantV: "v"
-    ConsonantLl: ".l"
+    ConsonantLl: "L"
     ConsonantSh: "\"s"
     ConsonantSs: ".s"
     ConsonantS: "s"
@@ -62,7 +62,7 @@ mappings:
   marks:
     MarkAnusvara: ".m"
     MarkVisarga: ".h"
-    MarkCandrabindu: "~m"
+    MarkCandrabindu: ["~m", "/"]
     MarkAvagraha: ".a"
 
   vedic:
@@ -70,8 +70,8 @@ mappings:
     MarkVerticalLineAbove: "'"     # acute accent
     MarkLineBelow: "_"   # grave accent
     MarkSvarita: "^"    # caret for svarita
-    MarkDoubleVerticalAbove: "~"  # double svarita
-    MarkTripleVerticalAbove: "~~" # triple svarita
+    MarkDoubleVerticalAbove: ["''", "~"]   # two of the sign for ॑, since ~n is ñ
+    MarkTripleVerticalAbove: ["'''", "~~"]
 
   digits:
     Digit0: "0"

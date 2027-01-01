@@ -7,6 +7,52 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-31
+
+### Changed
+The letters of six schemes and scripts now agree with their published tables. **Text made with an
+earlier version differs from text made with this one**; what was written before is still read, except
+where noted.
+- **ITRANS** writes च as `ch`, छ as `Ch`, ऋ ॠ ऌ ॡ as `RRi RRI LLi LLI`, and the accents ᳚ and ᳛ as
+  `''` and `'''` (`~` before n read as ñ). It wrote `c`, `ch`, `R`, `RR`, `lR`, `lRR`, `~` and `~~`.
+  **`ch` is now read as च, not छ, and `R` as ड़, not ऋ.** It also reads `R^i`, `L^i`, `chh`, `ee`, `w`,
+  `shh` and `.m`, and has `q K G z f .D .Dh` for the letters with a nukta.
+- **Baraha** writes ए as `E`, ओ as `O`, ऌ as `~lu`, ॡ as `~lU` and candrabindu as `~M`. **`e` and `o`
+  are now read as the short ऎ and ऒ.** `lRu`, `lRU`, `R`, `Lu` and `LU` are no longer letters. It also
+  reads `kh gh ch Ch jh ph bh sh w ou ~ru ~rU @av`, and has letters with a nukta. **`ch` is now read
+  as च, not छ.**
+- **Velthuis**: ळ is `L`, ऌ is `.l` and ॡ is `.L`. **`.l` was read as ळ, `.ll` as ऌ and `.LL` as ॡ;
+  `.ll` is now ॡ and `.LL` is not a letter.**
+  The accents ᳚ and ᳛ are as in ITRANS. It also reads the single-letter aspirates (`K`, `.T`, `D`) and
+  `.rr`.
+- **Kolkata**: ए is `ē`, ओ `ō`, ळ `ḷ` and ऌ `ḻ`. **`e` and `o` are now read as the short ऎ and ऒ**, and ळ
+  and ऌ were exchanged.
+- **ISO 15919** writes ळ as `ḷ`; `ḻ` is still read.
+- **Tamil** writes ळ as ள; ழ is still read.
+
+### Added
+- **Text converts to a schema loaded at run time**, not only from it. What the schema has no spelling
+  for is written as the name of its token, which is read back. Such a schema can have `output_only`.
+- Newa has jihvamuliya and upadhmaniya.
+- Tests of each half of a conversion: every letter of every script from text to tokens, and from
+  tokens to text, compared with `tests/letters.tsv`, which does not come from the schemas.
+
+### Fixed
+- **A file `schemas/devanagari.yaml` in the current folder was loaded** by every new transliterator,
+  and could change its results. Nothing is loaded now that the program does not ask for.
+- **क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़ typed as a letter and a nukta**, which is how normalized text has them, are read
+  as one letter like the single characters: ड़ gives `ṛa` in ISO 15919, not `ḍa`. A Roman scheme that
+  has no such letter writes the name of its token, where it dropped the nukta. All Indic scripts with
+  a nukta write these letters with it; क़ as a single character gave `[ConsonantQa]` in Bengali.
+  Kaithi 𑂚 and 𑂜 are read.
+- A schema made with `create_schema` reads all the spellings of a token, not only the first, and
+  adding one no longer runs `cargo build`.
+- `transliterate_with_metadata` takes schemas loaded at run time.
+- `SchemaInfo::mapping_count` is the number of tokens; it was the length of their spellings.
+
+### Removed
+- The Rust type `ProcessorSource`, which nothing used.
+
 ## [0.6.1] - 2026-12-31
 
 ### Fixed
