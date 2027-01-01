@@ -2,120 +2,125 @@ metadata:
   name: "odia"
   script_type: "brahmic"
   has_implicit_a: true
-  description: "Odia (ଓଡ଼ିଆ) script used for Odia language"
+  description: "Odia (ଓଡ଼ିଆ) script used for the Odia language"
+  aliases: ["or", "od"]
+
+target: "abugida_tokens"
+
+# Odia does not tell short e and o from long ones; its letters are the long ones of the hub,
+# as in Devanagari. Letters with a nukta are listed in the normalized spelling first.
 
 mappings:
   vowels:
-    "ଅ": "अ"    # a
-    "ଆ": "आ"    # ā
-    "ଇ": "इ"    # i
-    "ଈ": "ई"    # ī
-    "ଉ": "उ"    # u
-    "ଊ": "ऊ"    # ū
-    "ଋ": "ऋ"    # r̥
-    "ୠ": "ॠ"    # r̥̄
-    "ଌ": "ऌ"    # l̥
-    "ୡ": "ॡ"    # l̥̄
-    "ଏ": "ए"    # e
-    "ଐ": "ऐ"    # ai
-    "ଓ": "ओ"    # o
-    "ଔ": "औ"    # au
+    VowelA: "ଅ"
+    VowelAa: "ଆ"
+    VowelI: "ଇ"
+    VowelIi: "ଈ"
+    VowelU: "ଉ"
+    VowelUu: "ଊ"
+    VowelR: "ଋ"
+    VowelRr: "ୠ"
+    VowelL: "ଌ"
+    VowelLl: "ୡ"
+    VowelEe: "ଏ"
+    VowelAi: "ଐ"
+    VowelOo: "ଓ"
+    VowelAu: "ଔ"
 
   vowel_signs:
-    "ା": "ा"    # ā
-    "ି": "ि"    # i
-    "ୀ": "ी"    # ī
-    "ୁ": "ु"    # u
-    "ୂ": "ू"    # ū
-    "ୃ": "ृ"    # r̥
-    "ୄ": "ॄ"    # r̥̄
-    "େ": "े"    # e
-    "ୈ": "ै"    # ai
-    "ୋ": "ो"    # o
-    "ୌ": "ौ"    # au
+    VowelSignAa: "ା"
+    VowelSignI: "ି"
+    VowelSignIi: "ୀ"
+    VowelSignU: "ୁ"
+    VowelSignUu: "ୂ"
+    VowelSignR: "ୃ"
+    VowelSignRr: "ୄ"
+    VowelSignL: "ୢ"
+    VowelSignLl: "ୣ"
+    VowelSignEe: "େ"
+    VowelSignAi: "ୈ"
+    VowelSignOo: "ୋ"
+    VowelSignAu: "ୌ"
 
   consonants:
     # Velar
-    "କ": "क"    # ka
-    "ଖ": "ख"    # kha
-    "ଗ": "ग"    # ga
-    "ଘ": "घ"    # gha
-    "ଙ": "ङ"    # ṅa
-    
+    ConsonantK: "କ"
+    ConsonantKh: "ଖ"
+    ConsonantG: "ଗ"
+    ConsonantGh: "ଘ"
+    ConsonantNg: "ଙ"
+
     # Palatal
-    "ଚ": "च"    # ca
-    "ଛ": "छ"    # cha
-    "ଜ": "ज"    # ja
-    "ଝ": "झ"    # jha
-    "ଞ": "ञ"    # ña
-    
+    ConsonantC: "ଚ"
+    ConsonantCh: "ଛ"
+    ConsonantJ: "ଜ"
+    ConsonantJh: "ଝ"
+    ConsonantNy: "ଞ"
+
     # Retroflex
-    "ଟ": "ट"    # ṭa
-    "ଠ": "ठ"    # ṭha
-    "ଡ": "ड"    # ḍa
-    "ଢ": "ढ"    # ḍha
-    "ଣ": "ण"    # ṇa
-    
+    ConsonantT: "ଟ"
+    ConsonantTh: "ଠ"
+    ConsonantD: "ଡ"
+    ConsonantDh: "ଢ"
+    ConsonantN: "ଣ"
+
     # Dental
-    "ତ": "त"    # ta
-    "ଥ": "थ"    # tha
-    "ଦ": "द"    # da
-    "ଧ": "ध"    # dha
-    "ନ": "न"    # na
-    
+    ConsonantTt: "ତ"
+    ConsonantTth: "ଥ"
+    ConsonantDd: "ଦ"
+    ConsonantDdh: "ଧ"
+    ConsonantNn: "ନ"
+
     # Labial
-    "ପ": "प"    # pa
-    "ଫ": "फ"    # pha
-    "ବ": "ब"    # ba
-    "ଭ": "भ"    # bha
-    "ମ": "म"    # ma
-    
+    ConsonantP: "ପ"
+    ConsonantPh: "ଫ"
+    ConsonantB: "ବ"
+    ConsonantBh: "ଭ"
+    ConsonantM: "ମ"
+
     # Semivowels and liquids
-    "ଯ": "य"    # ya
-    "ର": "र"    # ra
-    "ଲ": "ल"    # la
-    "ଳ": "ळ"    # ḷa (retroflex la)
-    "ୱ": "व"    # va/wa
-    
+    ConsonantY: "ଯ"
+    ConsonantR: "ର"
+    ConsonantL: "ଲ"
+    ConsonantV: ["ୱ", "ଵ"]
+    ConsonantLl: "ଳ"
+
     # Sibilants and aspirate
-    "ଶ": "श"    # śa
-    "ଷ": "ष"    # ṣa
-    "ସ": "स"    # sa
-    "ହ": "ह"    # ha
+    ConsonantSh: "ଶ"
+    ConsonantSs: "ଷ"
+    ConsonantS: "ସ"
+    ConsonantH: "ହ"
+
+    # Letters written with a nukta
+    ConsonantRra: ["ଡ଼", "ଡ଼"]
+    ConsonantRrha: ["ଢ଼", "ଢ଼"]
+    ConsonantYa: "ୟ"
 
   marks:
-    "ଂ": "ं"    # anusvara
-    "ଃ": "ः"    # visarga
-    "ଁ": "ँ"    # candrabindu
-    "଼": "़"    # nukta
-    "୍": "्"    # virama/halanta
-    "ଽ": "ऽ"    # avagraha
+    MarkAnusvara: "ଂ"
+    MarkVisarga: "ଃ"
+    MarkCandrabindu: "ଁ"
+    MarkNukta: "଼"
+    MarkVirama: "୍"
+    MarkAvagraha: "ଽ"
 
   vedic:
-    # MarkVerticalLineAbove: (unmarked - udatta is the default tone)
     MarkLineBelow: "॒"
     MarkVerticalLineAbove: "॑"
     MarkDoubleVerticalAbove: "᳚"
     MarkTripleVerticalAbove: "᳛"
 
-  special:
-    # Nukta forms
-    "ଡ଼": "ड़"    # ṛa
-    "ଢ଼": "ढ़"    # ṛha
-    "ୟ": "य़"    # ẏa (additional ya)
-
   digits:
-    "୦": "०"    # 0
-    "୧": "१"    # 1
-    "୨": "२"    # 2
-    "୩": "३"    # 3
-    "୪": "४"    # 4
-    "୫": "५"    # 5
-    "୬": "६"    # 6
-    "୭": "७"    # 7
-    "୮": "८"    # 8
-    "୯": "९"    # 9
+    Digit0: "୦"
+    Digit1: "୧"
+    Digit2: "୨"
+    Digit3: "୩"
+    Digit4: "୪"
+    Digit5: "୫"
+    Digit6: "୬"
+    Digit7: "୭"
+    Digit8: "୮"
+    Digit9: "୯"
 
 codegen:
-  mapping_type: "char_hashmap"
-  processor_type: "indic_standard"
+  processor_type: "indic_token_based"

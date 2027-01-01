@@ -39,17 +39,9 @@ const EDGE_CASES: &[&str] = &[
     "[Unknown([VowelA]",
 ];
 
-/// Schemas for which the build makes no converter. Those of the hub's own tokens are no
-/// scripts; the others are scripts that cannot be converted at present.
-const WITHOUT_CONVERTER: &[&str] = &[
-    "abugida_tokens",
-    "alphabet_tokens",
-    "gurmukhi",
-    "harvard_kyoto",
-    "malayalam",
-    "odia",
-    "sinhala",
-];
+/// Schemas for which the build makes no converter: those of the hub's own tokens, which are no
+/// scripts
+const WITHOUT_CONVERTER: &[&str] = &["abugida_tokens", "alphabet_tokens"];
 
 fn root() -> &'static Path {
     Path::new(env!("CARGO_MANIFEST_DIR"))

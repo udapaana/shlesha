@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-31
+
+### Fixed
+- **Gurmukhi, Malayalam, Odia, Sinhala and Harvard-Kyoto** convert. They were listed as supported,
+  but every conversion from or to them failed. Sinhala had only a third of its letters. The
+  chillu letters of Malayalam are read as a consonant with virama, tippi of Gurmukhi as anusvara,
+  and the joiner in conjuncts of Sinhala is left out.
+- **Digits were lost from every Indic script to every Roman scheme**: `अ १२` gave `a ` in IAST and
+  now gives `a 12`. ITRANS and Harvard-Kyoto have digits like the other schemes.
+- **ड़, ढ़ and य़** written as one character stopped the conversion to a Roman scheme with an error.
+  ISO 15919 has them as `ṛ`, `ṛh` and `ẏ`; other schemes, which have no letter for them, write the
+  name of the token.
+- **ISO 15919 `q`, `z`, `f`, `ġ` and `ḵ`** are consonants: `za` gave ज़अ and now gives ज़.
+- **The short names `bn`, `gu`, `ta` and `te`** work as a target, and `or`, `od`, `pa`, `ml`, `si`
+  and `hk` with their scripts.
+- **README**: its examples run, and those in Rust are now tested. It named a Python class and an
+  npm package that do not exist, and options and documents that are gone.
+
+### Added
+- Rust API: `AlphabetToken` has `ConsonantRra`, `ConsonantRrha` and `ConsonantYa`, for the letters
+  above. A `match` on all its variants needs them.
+
 ## [0.6.0] - 2026-12-31
 
 ### Changed

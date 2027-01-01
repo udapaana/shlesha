@@ -458,18 +458,7 @@ use aho_corasick::AhoCorasick;
     let token_registrations_with_aliases = schemas
         .iter()
         .filter_map(|schema| {
-            let converter_name = format!(
-                "{}Converter",
-                schema
-                    .metadata
-                    .name
-                    .chars()
-                    .next()
-                    .unwrap()
-                    .to_uppercase()
-                    .to_string()
-                    + &schema.metadata.name[1..]
-            );
+            let converter_name = format!("{}Converter", capitalize_first(&schema.metadata.name));
 
             if converter_registrations.contains(&converter_name) {
                 let aliases = schema

@@ -187,6 +187,35 @@ fn detach_accents<'a>(input: &'a str, scheme: &dyn TokenConverter) -> Cow<'a, st
     Cow::Owned(output)
 }
 
+/// The chillu letters of Malayalam: a consonant without a vowel, as consonant and virama
+const MALAYALAM_LIGATURES: &[(&str, &str)] = &[
+    ("ൺ", "ണ്"),
+    ("ൻ", "ന്"),
+    ("ർ", "ര്"),
+    ("ൽ", "ല്"),
+    ("ൾ", "ള്"),
+    ("ൿ", "ക്"),
+];
+
+/// The letter jña of Sinhala, and the joiner (U+200D) that Sinhala writes in most conjuncts
+const SINHALA_LIGATURES: &[(&str, &str)] = &[("ඥ", "ජ්ඤ"), ("්\u{200d}", "්")];
+
+/// Write apart the letters that stand for several tokens, since a schema maps a spelling to one.
+fn split_ligatures<'a>(input: &'a str, script: &str) -> Cow<'a, str> {
+    let ligatures = match script {
+        "malayalam" => MALAYALAM_LIGATURES,
+        "sinhala" => SINHALA_LIGATURES,
+        _ => return Cow::Borrowed(input),
+    };
+    let mut output = Cow::Borrowed(input);
+    for (ligature, apart) in ligatures {
+        if output.contains(ligature) {
+            output = Cow::Owned(output.replace(ligature, apart));
+        }
+    }
+    output
+}
+
 /// Finds the names in the `[TokenName]` notation. It remembers the next closing bracket, so that
 /// a text with many opening ones is not searched to its end for each.
 struct BracketedNames<'a> {
@@ -292,7 +321,7 @@ impl TokenConverterRegistry {
             let tokens = if converter.is_alphabet() {
                 converter.string_to_tokens(&detach_accents(input, converter.as_ref()))
             } else {
-                converter.string_to_tokens(input)
+                converter.string_to_tokens(&split_ligatures(input, converter.script_name()))
             };
             return Ok(tokens);
         }

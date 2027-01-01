@@ -3,6 +3,7 @@ metadata:
   name: "gujarati"
   script_type: "brahmic"
   has_implicit_a: true
+  aliases: ["gu"]
 
 target: "abugida_tokens"
 

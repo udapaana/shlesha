@@ -1,610 +1,217 @@
-# Shlesha - Schema-Driven Transliteration Library
+# Shlesha
 
-A transliteration library for Sanskrit and Indic scripts using schema-driven architecture. Built with compile-time optimization and runtime schema loading.
+Transliteration for Sanskrit and Indic scripts: 22 Indic scripts and 9 romanization schemes, from
+each to each. Every script is a YAML schema. The built-in ones are compiled into the library, and
+you can load your own at run time. Written in Rust, with bindings for Python and WebAssembly and a
+command line tool.
 
-## Quick Start
-
-Setup command:
-
-```bash
-./scripts/quick-start.sh
-```
-
-This sets up everything: Rust environment, Python bindings, WASM support, and runs all tests.
-
-**For detailed setup instructions**, see [DEVELOPER_SETUP.md](docs/guides/DEVELOPER_SETUP.md).
-
-**Documentation**: See [DOCUMENTATION_INDEX.md](docs/DOCUMENTATION_INDEX.md) for guides and references.
-
----
-
-## Architecture Features
-
-- Schema-generated converters with compile-time optimization
-- Zero runtime overhead from code generation
-- Token-based conversion system for memory efficiency
-
-## Schema-Based Architecture
-
-### Compile-Time Code Generation
-
-Converters are generated at compile-time from declarative schemas:
-
-```yaml
-# schemas/slp1.yaml - Generates optimized SLP1 converter
-metadata:
-  name: "slp1"
-  script_type: "roman"
-  description: "Sanskrit Library Phonetic Basic"
-
-target: "iso15919"
-
-mappings:
-  vowels:
-    "A": "ā"
-    "I": "ī" 
-    "U": "ū"
-    # ... more mappings
-```
-
-```yaml
-# schemas/bengali.yaml - Generates optimized Bengali converter  
-metadata:
-  name: "bengali"
-  script_type: "brahmic"
-  description: "Bengali/Bangla script"
-
-mappings:
-  vowels:
-    "অ": "अ"    # Bengali A → Devanagari A
-    "আ": "आ"    # Bengali AA → Devanagari AA
-    # ... more mappings
-```
-
-### Build-Time Optimization
-
-The build system automatically generates highly optimized converters:
+## Installation
 
 ```bash
-# Build output showing schema processing
-warning: Processing YAML schemas...
-warning: Generating optimized converters with Handlebars templates...
-warning: Created 18 schema-generated converters with O(1) lookups
+pip install shlesha      # Python
+npm install shlesha      # JavaScript (WebAssembly)
+cargo add shlesha        # Rust
+cargo install shlesha    # command line tool
 ```
 
-## Hub-and-Spoke Architecture
+## Usage
 
-### Multi-Hub Design
-
-- **Devanagari Hub**: Central format for Indic scripts (तमिल → देवनागरी → गुजराती)
-- **ISO-15919 Hub**: Central format for romanization schemes (ITRANS → ISO → IAST)
-- **Cross-Hub Conversion**: Seamless Indic ↔ Roman via both hubs
-- **Direct Conversion**: Bypass hubs when possible for maximum performance
-
-### Routing
-
-The system determines the conversion path:
-
-```rust
-// Direct passthrough - zero conversion cost
-transliterator.transliterate("धर्म", "devanagari", "devanagari")?; // instant
-
-// Single hub - one conversion 
-transliterator.transliterate("धर्म", "devanagari", "iso")?; // deva→iso
-
-// Cross-hub - optimized path
-transliterator.transliterate("dharma", "itrans", "bengali")?; // itrans→iso→deva→bengali
-```
-
-## Supported Scripts
-
-### Indic Scripts (Schema-Generated)
-- **Devanagari** (`devanagari`, `deva`) - Sanskrit, Hindi, Marathi  
-- **Bengali** (`bengali`, `bn`) - Bengali/Bangla script
-- **Tamil** (`tamil`, `ta`) - Tamil script
-- **Telugu** (`telugu`, `te`) - Telugu script  
-- **Gujarati** (`gujarati`, `gu`) - Gujarati script
-- **Kannada** (`kannada`, `kn`) - Kannada script
-- **Malayalam** (`malayalam`, `ml`) - Malayalam script
-- **Odia** (`odia`, `od`) - Odia/Oriya script
-- **Gurmukhi** (`gurmukhi`, `pa`) - Punjabi script
-- **Sinhala** (`sinhala`, `si`) - Sinhala script
-- **Sharada** (`sharada`, `shrd`) - Historical script of Kashmir, crucial for Vedic manuscripts
-- **Tibetan** (`tibetan`, `tibt`, `bo`) - Important for Buddhist Vedic transmission
-- **Thai** (`thai`, `th`) - Adapted from Grantha for Buddhist Vedic texts
-
-### Romanization Schemes (Schema-Generated)
-- **ISO-15919** (`iso15919`, `iso`) - International standard
-- **ITRANS** (`itrans`) - Indian languages TRANSliteration
-- **SLP1** (`slp1`) - Sanskrit Library Phonetic Basic  
-- **Harvard-Kyoto** (`harvard_kyoto`, `hk`) - ASCII-based scheme
-- **Velthuis** (`velthuis`) - TeX-compatible scheme
-- **WX** (`wx`) - ASCII-based notation
-
-### Hand-Coded Scripts
-- **IAST** (`iast`) - International Alphabet of Sanskrit Transliteration
-- **Kolkata** (`kolkata`) - Regional romanization scheme
-- **Grantha** (`grantha`) - Classical Sanskrit script
-
-## Usage Examples
-
-### Rust Library
+### Rust
 
 ```rust
 use shlesha::Shlesha;
 
-let transliterator = Shlesha::new();
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let shlesha = Shlesha::new();
 
-// High-performance cross-script conversion
-let result = transliterator.transliterate("धर्म", "devanagari", "gujarati")?;
-println!("{}", result); // "ધર્મ"
-
-// Roman to Indic conversion  
-let result = transliterator.transliterate("dharmakṣetra", "slp1", "tamil")?;
-println!("{}", result); // "தர்மக்ஷேத்ர"
-
-// Schema-generated converters in action
-let result = transliterator.transliterate("dharmakSetra", "slp1", "iast")?;
-println!("{}", result); // "dharmakśetra"
+    assert_eq!(shlesha.transliterate("धर्म", "devanagari", "gujarati")?, "ધર્મ");
+    assert_eq!(shlesha.transliterate("Darmakzetra", "slp1", "iast")?, "dharmakṣetra");
+    assert_eq!(shlesha.transliterate("dharmakSetra", "hk", "malayalam")?, "ധര്മക്ഷേത്ര");
+    Ok(())
+}
 ```
 
-### Python Bindings (PyO3)
+### Python
 
 ```python
 import shlesha
 
-# Create transliterator with all schema-generated converters
-transliterator = shlesha.Shlesha()
+print(shlesha.transliterate("धर्म", "devanagari", "iast"))  # dharma
 
-# Fast schema-based conversion
-result = transliterator.transliterate("ধর্ম", "bengali", "telugu")
-print(result)  # "ధర్మ"
-
-# Performance with metadata tracking
-result = transliterator.transliterate_with_metadata("धर्मkr", "devanagari", "iast")
-print(f"Output: {result.output}")  # "dharmakr"
-print(f"Unknown tokens: {len(result.metadata.unknown_tokens)}")
-
-# Runtime extensibility
-scripts = shlesha.get_supported_scripts()
-print(f"Supports {len(scripts)} scripts: {scripts}")
+# For many texts, keep one transliterator
+transliterator = shlesha.PyShlesha()
+print(transliterator.transliterate("ధర్మ", "telugu", "odia"))  # ଧର୍ମ
+print(transliterator.list_supported_scripts())
 ```
 
-### Command Line Interface
-
-```bash
-# Schema-generated high-performance conversion
-shlesha transliterate --from slp1 --to devanagari "dharmakSetra"
-# Output: धर्मक्षेत्र
-
-# Cross-script conversion via dual hubs  
-shlesha transliterate --from itrans --to tamil "dharma"
-# Output: தர்ம
-
-# List all schema-generated + hand-coded scripts
-shlesha scripts
-# Output: bengali, devanagari, gujarati, harvard_kyoto, iast, iso15919, itrans, ...
-```
-
-### WebAssembly (Browser/Node.js)
+### JavaScript
 
 ```javascript
-import init, { WasmShlesha } from './pkg/shlesha.js';
+import init, { WasmShlesha } from 'shlesha';
 
-async function demo() {
-    await init();
-    const transliterator = new WasmShlesha();
-    
-    // Schema-generated converter performance in browser
-    const result = transliterator.transliterate("કર્મ", "gujarati", "devanagari");
-    console.log(result); // "कर्म"
-    
-    // Runtime script discovery
-    const scripts = transliterator.listSupportedScripts();
-    console.log(`${scripts.length} scripts available`);
-}
+await init();
+const transliterator = new WasmShlesha();
+console.log(transliterator.transliterate("કર્મ", "gujarati", "devanagari")); // कर्म
+console.log(transliterator.listSupportedScripts());
 ```
 
-## Runtime Schema Loading
+The package is built for browsers and bundlers. In Node.js, pass the bytes of
+`shlesha_bg.wasm` to `init`: `await init({ module_or_path: bytes })`.
 
-Shlesha supports runtime schema loading across all APIs to add custom scripts without recompilation.
+### Command line
 
-### Rust API
+```bash
+shlesha transliterate --from slp1 --to devanagari "Darmakzetra"   # धर्मक्षेत्र
+echo "dharma" | shlesha transliterate --from itrans --to tamil    # த⁴ர்ம
+shlesha scripts                                                   # all names and aliases
+```
+
+## Supported scripts
+
+Use the name or an alias, in lowercase.
+
+| Indic script | Name | Aliases |
+|---|---|---|
+| Bengali | `bengali` | `bn` |
+| Bhaiksuki | `bhaiksuki` | `bhai` |
+| Devanagari | `devanagari` | `deva` |
+| Dogra | `dogra` | `dogr` |
+| Grantha | `grantha` | `gran` |
+| Gujarati | `gujarati` | `gu` |
+| Gurmukhi | `gurmukhi` | `pa` |
+| Kaithi | `kaithi` | `kthi` |
+| Kannada | `kannada` | `kn`, `kan` |
+| Malayalam | `malayalam` | `ml` |
+| Modi | `modi` | `mod` |
+| Nandinagari | `nandinagari` | `nand` |
+| Newa | `newa` | `newari`, `prachalit` |
+| Odia | `odia` | `or`, `od` |
+| Sharada | `sharada` | `shrd`, `shar` |
+| Siddham | `siddham` | `sidd`, `sidh` |
+| Sinhala | `sinhala` | `si` |
+| Takri | `takri` | `takr` |
+| Tamil | `tamil` | `ta` |
+| Telugu | `telugu` | `te` |
+| Thai | `thai` | `th` |
+| Tibetan | `tibetan` | `tibt`, `bo` |
+
+| Romanization | Name | Aliases |
+|---|---|---|
+| Baraha | `baraha` | `baraha_north`, `baraha_south` |
+| Harvard-Kyoto | `harvard_kyoto` | `hk` |
+| IAST | `iast` | |
+| ISO 15919 | `iso15919` | `iso` |
+| ITRANS | `itrans` | `i-trans` |
+| Kolkata | `kolkata` | `calcutta` |
+| SLP1 | `slp1` | |
+| Velthuis | `velthuis` | |
+| WX | `wx` | |
+
+### What a script cannot write
+
+- **A sound the target has no letter for** is written as its name in brackets, and read back from
+  it, so that nothing is lost: कृ in Gurmukhi is `ਕ[VowelSignR]`.
+- **Text foreign to the source script** is left as it is. That includes some letters used for
+  modern languages only: ഴ and റ of Malayalam, ੱ of Gurmukhi, and the vowels ඇ and ඈ and the
+  prenasalized consonants of Sinhala.
+- **Bengali and Gujarati** do not yet write the long e and o of the other scripts, nor Bengali the
+  v: देव gives `দ[VowelSignEe][ConsonantV]` and `દ[VowelSignEe]વ`.
+
+`transliterate_with_metadata` exists too, but at present its list of unknown tokens is always empty.
+
+## Your own schemas
+
+A schema gives the spelling of each token: a string, or a list whose first entry is the one
+written. A Roman scheme has `target: "alphabet_tokens"`, an Indic script `"abugida_tokens"`.
 
 ```rust
 use shlesha::Shlesha;
 
-let mut transliterator = Shlesha::new();
-
-// Load custom schema from YAML content
-let custom_schema = r#"
+const SCHEMA: &str = r#"
 metadata:
-  name: "my_custom_script"
+  name: "my_scheme"
   script_type: "roman"
   has_implicit_a: false
-  description: "My custom transliteration scheme"
+  description: "My transliteration scheme"
 
-target: "iso15919"
+target: "alphabet_tokens"
 
 mappings:
   vowels:
-    "a": "a"
-    "e": "ē"
+    VowelA: "a"
+    VowelAa: ["aa", "A"]
+    VowelEe: "e"
   consonants:
-    "k": "k"
-    "t": "ṭ"
+    ConsonantK: "k"
+    ConsonantT: "t"     # retroflex ट
+    ConsonantTt: "th"   # dental त
 "#;
 
-// Load the schema at runtime
-transliterator.load_schema_from_string(custom_schema, "my_custom_script")?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut shlesha = Shlesha::new();
+    shlesha.load_schema_from_string(SCHEMA, "my_scheme")?;
 
-// Use immediately without recompilation
-let result = transliterator.transliterate("kate", "my_custom_script", "devanagari")?;
-println!("{}", result); // "काटे"
+    assert_eq!(shlesha.transliterate("kaate", "my_scheme", "devanagari")?, "काटे");
+    assert_eq!(shlesha.transliterate("kaathe", "my_scheme", "telugu")?, "కాతే");
 
-// Schema management
-let info = transliterator.get_schema_info("my_custom_script").unwrap();
-println!("Loaded {} with {} mappings", info.name, info.mapping_count);
-```
+    let info = shlesha.get_schema_info("my_scheme").unwrap();
+    assert!(info.is_runtime_loaded);
 
-### Python API
-
-```python
-import shlesha
-
-transliterator = shlesha.Shlesha()
-
-# Load schema from YAML string
-yaml_content = """
-metadata:
-  name: "custom_script"
-  script_type: "roman"
-  has_implicit_a: false
-  description: "Custom transliteration"
-
-target: "iso15919"
-
-mappings:
-  vowels:
-    "a": "a"
-  consonants:
-    "k": "k"
-"""
-
-# Runtime loading
-transliterator.load_schema_from_string(yaml_content, "custom_script")
-
-# Immediate usage
-result = transliterator.transliterate("ka", "custom_script", "devanagari")
-print(result)  # "क"
-
-# Schema info
-info = transliterator.get_schema_info("custom_script")
-print(f"Script: {info['name']}, Mappings: {info['mapping_count']}")
-
-# Schema management
-transliterator.remove_schema("custom_script")
-transliterator.clear_runtime_schemas()
-```
-
-### JavaScript/WASM API
-
-```javascript
-import init, { WasmShlesha } from './pkg/shlesha.js';
-
-async function loadCustomScript() {
-    await init();
-    const transliterator = new WasmShlesha();
-    
-    // Define custom schema
-    const yamlContent = `
-metadata:
-  name: "custom_script"
-  script_type: "roman"
-  has_implicit_a: false
-  description: "Custom script"
-
-target: "iso15919"
-
-mappings:
-  vowels:
-    "a": "a"
-  consonants:
-    "k": "k"
-`;
-    
-    // Load at runtime
-    transliterator.loadSchemaFromString(yamlContent, "custom_script");
-    
-    // Use immediately
-    const result = transliterator.transliterate("ka", "custom_script", "devanagari");
-    console.log(result); // "क"
-    
-    // Get schema information
-    const info = transliterator.getSchemaInfo("custom_script");
-    console.log(`Name: ${info.name}, Mappings: ${info.mapping_count}`);
+    shlesha.remove_schema("my_scheme");
+    Ok(())
 }
 ```
 
-### Key Runtime Features
+Text can be converted from such a scheme to the built-in scripts, but not yet to it.
 
-- ✅ **Load from YAML strings** - No file system required
-- ✅ **Load from file paths** - For development workflows  
-- ✅ **Schema validation** - Automatic error checking
-- ✅ **Hot reloading** - Add/remove schemas dynamically
-- ✅ **Schema introspection** - Get metadata about loaded schemas
-- ✅ **Memory management** - Clear schemas when done
-- ✅ **Cross-platform** - Identical API across Rust, Python, WASM
+The names of the tokens are those in the schemas in [`schemas/`](schemas): `ConsonantT`, `Th`, `D`,
+`Dh` and `N` are the retroflex consonants, `ConsonantTt`, `Tth`, `Dd`, `Ddh` and `Nn` the dental
+ones, and `VowelE` and `VowelO` are short, `VowelEe` and `VowelOo` long.
 
-### Use Cases
+| | Rust and Python | JavaScript |
+|---|---|---|
+| Load from a string | `load_schema_from_string(yaml, name)` | `loadSchemaFromString(yaml, name)` |
+| Load from a file | `load_schema_from_file(path)` | |
+| Describe | `get_schema_info(name)` | `getSchemaInfo(name)` |
+| Remove one, or all | `remove_schema(name)`, `clear_runtime_schemas()` | `removeSchema(name)`, `clearRuntimeSchemas()` |
 
-**Development & Testing**
-```rust
-// Test schema variations quickly
-transliterator.load_schema_from_string(variant_a, "test_a")?;
-transliterator.load_schema_from_string(variant_b, "test_b")?;
-// Compare results immediately
+To add a script to the library itself, put its schema in `schemas/` and build: `build.rs` makes a
+converter of every schema that has one of the two targets.
+
+## How it works
+
+A converter reads the text into tokens, and another writes the tokens in the target script. There
+are two kinds of tokens: those of Indic scripts, where a consonant carries the vowel `a`, and those
+of Roman schemes, where every vowel is written. The hub translates between the two kinds, so no
+pair of scripts needs rules of its own.
+
+```text
+SLP1 ── Roman tokens ── hub ── Indic tokens ── Telugu
+Telugu ── Indic tokens ── Kannada
 ```
 
-**Dynamic Applications**
-```python
-# User uploads custom transliteration scheme
-user_schema = request.files['schema'].read().decode('utf-8')
-transliterator.load_schema_from_string(user_schema, user_id)
-# Use immediately in application
-```
-
-**Configuration-Driven Systems**
-```javascript
-// Load schemas from configuration
-config.schemas.forEach(schema => {
-    transliterator.loadSchemaFromString(schema.content, schema.name);
-});
-```
-
-## Performance & Benchmarks
-
-### Performance Analysis
-
-Shlesha uses a hub-and-spoke architecture with schema-generated converters, trading some performance for extensibility compared to direct conversion approaches.
-
-### Performance Characteristics
-
-- Competitive with other transliteration libraries
-- Schema-generated converters match hand-coded performance
-- Optimized for both short and long text processing
-
-### Architecture Trade-offs
-
-| Aspect | Shlesha | Vidyut |
-|--------|---------|---------|
-| **Performance** | Hub-based | Direct conversion |
-| **Extensibility** | Runtime schemas | Compile-time only |
-| **Script Support** | 15+ (easily expandable) | Limited |
-| **Architecture** | Hub-and-spoke | Direct conversion |
-| **Bindings** | Rust/Python/WASM/CLI | Rust only |
-
-## Schema-Driven Development
-
-### Adding New Scripts
-
-Adding support for new scripts with schemas:
-
-```yaml
-# schemas/new_script.yaml
-metadata:
-  name: "NewScript"
-  description: "Description of the script"
-  unicode_block: "NewScript"
-  has_implicit_vowels: true
-
-mappings:
-  vowels:
-    - source: "𑀅"  # New script character
-      target: "अ"   # Devanagari equivalent
-    # ... add more mappings
-```
+## Development
 
 ```bash
-# Rebuild to include new script
-cargo build
-# New script automatically available!
-```
-
-### Template-Based Generation
-
-Converters are generated using **Handlebars templates** for consistency:
-
-```handlebars
-{{!-- templates/indic_converter.hbs --}}
-/// {{metadata.description}} converter generated from schema
-pub struct {{pascal_case metadata.name}}Converter {
-    {{snake_case metadata.name}}_to_deva_map: HashMap<char, char>,
-    deva_to_{{snake_case metadata.name}}_map: HashMap<char, char>,
-}
-
-impl {{pascal_case metadata.name}}Converter {
-    pub fn new() -> Self {
-        // Generated O(1) lookup tables
-        let mut {{snake_case metadata.name}}_to_deva = HashMap::new();
-        {{#each character_mappings}}
-        {{snake_case ../metadata.name}}_to_deva.insert('{{this.source}}', '{{this.target}}');
-        {{/each}}
-        // ... template continues
-    }
-}
-```
-
-## Quality Assurance
-
-### Test Suite
-
-- 127 tests covering all functionality
-- Schema-generated converter tests for all 14 generated converters  
-- Performance regression tests ensuring schema = hand-coded speed
-- Cross-script conversion matrix testing all 210+ pairs
-- Unknown character handling
-
-### Build System Validation
-
-```bash
-# Test schema-generated converters maintain performance
-cargo test --lib
-
-# Verify all conversions work
-cargo test comprehensive_bidirectional_tests
-
-# Performance benchmarks
-cargo run --example shlesha_vs_vidyut_benchmark
-```
-
-## Build Configuration & Features
-
-### Schema Processing Features
-
-```bash
-# Default: Schema-generated + hand-coded converters
-cargo build
-
-# Development mode with schema recompilation
-cargo build --features "schema-dev"
-
-# Minimal build (hand-coded only)
-cargo build --no-default-features --features "hand-coded-only"
-
-# All features (Python + WASM + CLI)
-cargo build --features "python,wasm,cli"
-```
-
-### Runtime Extensibility
-
-```rust
-let mut transliterator = Shlesha::new();
-
-// Load additional schemas at runtime (future feature)
-transliterator.load_schema("path/to/new_script.yaml")?;
-
-// Schema registry access
-let scripts = transliterator.list_supported_scripts();
-println!("Dynamically loaded: {:?}", scripts);
-```
-
-## Advanced Features
-
-### Metadata Collection
-
-```rust
-// Track unknown characters and conversion details
-let result = transliterator.transliterate_with_metadata("धर्मkr", "devanagari", "iast")?;
-
-if let Some(metadata) = result.metadata {
-    println!("Conversion: {} → {}", metadata.source_script, metadata.target_script);
-    for unknown in metadata.unknown_tokens {
-        println!("Unknown '{}' at position {}", unknown.token, unknown.position);
-    }
-}
-```
-
-### Script Characteristics
-
-```rust
-// Schema-aware script properties
-let registry = ScriptConverterRegistry::default();
-
-// Indic scripts have implicit vowels
-assert!(registry.script_has_implicit_vowels("bengali").unwrap());
-assert!(registry.script_has_implicit_vowels("devanagari").unwrap());
-
-// Roman schemes don't
-assert!(!registry.script_has_implicit_vowels("itrans").unwrap());
-assert!(!registry.script_has_implicit_vowels("slp1").unwrap());
-```
-
-### Hub Processing Control
-
-```rust
-// Fine-grained control over conversion paths
-let hub = Hub::new();
-
-// Direct hub operations
-let iso_text = hub.deva_to_iso("धर्म")?;  // Devanagari → ISO
-let deva_text = hub.iso_to_deva("dharma")?;  // ISO → Devanagari
-
-// Cross-hub conversion with metadata
-let result = hub.deva_to_iso_with_metadata("धर्म")?;
-```
-
-## Documentation
-
-- [**Architecture Guide**](docs/architecture/ARCHITECTURE.md) - Deep dive into hub-and-spoke design
-- [**Schema Reference**](docs/reference/SCHEMA_REFERENCE.md) - Complete schema format documentation  
-- [**Performance Guide**](docs/architecture/PERFORMANCE.md) - Optimization techniques and benchmarks
-- [**API Reference**](docs/reference/API_REFERENCE.md) - Complete function and type reference
-- [**Developer Setup**](docs/guides/DEVELOPER_SETUP.md) - Development environment setup
-- [**Release System**](docs/RELEASE_SYSTEM.md) - Automated release workflow overview
-- [**Deployment Guide**](DEPLOYMENT.md) - Complete deployment and environment setup
-- [**crates.io RC Support**](docs/CRATES_IO_RC_SUPPORT.md) - Release candidate publishing guide
-- [**Security Setup**](docs/SECURITY_SETUP.md) - Token management and environment security
-- [**Contributing Guide**](docs/guides/CONTRIBUTING.md) - Guidelines for contributors
-
-### Quick Reference
-
-```bash
-# Generate documentation
-cargo doc --open
-
-# Run all examples
-cargo run --example shlesha_vs_vidyut_benchmark
-cargo run --example roman_allocation_analysis  
-
-# Performance testing
+./scripts/quick-start.sh                      # set up Rust, Python and WebAssembly
+cargo test --features cli,wasm,native-examples
 cargo bench
 ```
 
-## Releases
+The snapshots in `tests/golden` hold the output for every pair of scripts. When you change the
+output on purpose, rewrite them with `UPDATE_GOLDEN=1 cargo test --test golden_tests` and review
+the difference.
 
-Shlesha uses an automated release system for publishing to package registries:
-
-### Quick Release
-```bash
-# Guided release process
-./scripts/release.sh
-```
-
-### Package Installation
-```bash
-# Python (PyPI)
-pip install shlesha
-
-# WASM (npm)  
-npm install shlesha-wasm
-
-# Rust (crates.io)
-cargo add shlesha
-```
-
-See [DEPLOYMENT.md](DEPLOYMENT.md) for complete release documentation.
-
-## Contributing
-
-Contributions are welcome. The schema-driven architecture simplifies adding new scripts:
-
-1. **Add Schema**: Create TOML/YAML mapping file
-2. **Test**: Run test suite to verify
-3. **Benchmark**: Ensure performance maintained
-4. **Submit**: Open PR with schema and tests
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
+- [Developer setup](docs/guides/DEVELOPER_SETUP.md) and [contributing](docs/guides/CONTRIBUTING.md)
+- [Architecture](docs/architecture/ARCHITECTURE.md)
+- [Schema reference](docs/reference/SCHEMA_REFERENCE.md) and [API reference](docs/reference/API_REFERENCE.md)
+- [All documentation](docs/DOCUMENTATION_INDEX.md)
+- [Releasing](RELEASE.md) and the [changelog](CHANGELOG.md)
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT or Apache-2.0, at your choice. The text of the MIT license is in [LICENSE](LICENSE).
 
 ## Acknowledgments
 
-- **Unicode Consortium** for Indic script standards
-- **ISO-15919** for romanization standardization  
-- **Sanskrit Library** for SLP1 encoding schemes
-- **Vidyut Project** for performance benchmarking standards
-- **Rust Community** for excellent tools (PyO3, wasm-pack, handlebars)
-
+The Unicode Consortium, ISO 15919, the Sanskrit Library for SLP1, and the Vidyut project.

@@ -90,9 +90,11 @@ impl TraitBasedConverter {
                             result.push(HubToken::Alphabet(AlphabetToken::Unknown(s.clone())));
                         }
                     } else {
-                        // Unknown token type - preserve
+                        // Foreign text, or another token such as a digit
                         if let AbugidaToken::Unknown(s) = abugida_token {
                             result.push(HubToken::Alphabet(AlphabetToken::Unknown(s.clone())));
+                        } else if let Some(alphabet_token) = abugida_token.to_alphabet() {
+                            result.push(HubToken::Alphabet(alphabet_token));
                         }
                     }
                 }

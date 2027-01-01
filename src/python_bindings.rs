@@ -306,7 +306,9 @@ impl PyShlesha {
                 "gujarati" | "gu" => "Gujarati script (ગુજરાતી)",
                 "kannada" | "kn" => "Kannada script (ಕನ್ನಡ)",
                 "malayalam" | "ml" => "Malayalam script (മലയാളം)",
-                "odia" | "od" | "oriya" => "Odia script (ଓଡ଼ିଆ)",
+                "odia" | "od" | "or" | "oriya" => "Odia script (ଓଡ଼ିଆ)",
+                "gurmukhi" | "pa" => "Gurmukhi script (ਗੁਰਮੁਖੀ)",
+                "sinhala" | "si" => "Sinhala script (සිංහල)",
                 "iso15919" | "iso" | "iso_15919" => "ISO-15919 (International standard)",
                 _ => "Unknown script type",
             };

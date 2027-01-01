@@ -3,6 +3,7 @@ metadata:
   name: "tamil"
   script_type: "brahmic"
   has_implicit_a: true
+  aliases: ["ta"]
 
 target: "abugida_tokens"
 

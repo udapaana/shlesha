@@ -2,128 +2,124 @@ metadata:
   name: "malayalam"
   script_type: "brahmic"
   has_implicit_a: true
-  description: "Malayalam (മലയാളം) script used for Malayalam language"
+  description: "Malayalam (മലയാളം) script used for the Malayalam language"
+  aliases: ["ml"]
+
+target: "abugida_tokens"
+
+# The chillu letters (ൺ ൻ ർ ൽ ൾ ൿ) are read as a consonant with virama, see `split_ligatures`
+# in src/modules/script_converter/mod.rs. ഴ (ḻa) and റ (ṟa) have no token yet and are left as
+# they are. ൗ is the present-day sign of au, ൌ the older one.
 
 mappings:
   vowels:
-    "അ": "अ"    # a
-    "ആ": "आ"    # ā
-    "ഇ": "इ"    # i
-    "ഈ": "ई"    # ī
-    "ഉ": "उ"    # u
-    "ഊ": "ऊ"    # ū
-    "ഋ": "ऋ"    # r̥
-    "ൠ": "ॠ"    # r̥̄
-    "ഌ": "ऌ"    # l̥
-    "ൡ": "ॡ"    # l̥̄
-    "എ": "ए"    # e
-    "ഏ": "ए"    # ē (maps to same)
-    "ഐ": "ऐ"    # ai
-    "ഒ": "ओ"    # o
-    "ഓ": "ओ"    # ō (maps to same)
-    "ഔ": "औ"    # au
+    VowelA: "അ"
+    VowelAa: "ആ"
+    VowelI: "ഇ"
+    VowelIi: "ഈ"
+    VowelU: "ഉ"
+    VowelUu: "ഊ"
+    VowelR: "ഋ"
+    VowelRr: "ൠ"
+    VowelL: "ഌ"
+    VowelLl: "ൡ"
+    VowelE: "എ"
+    VowelEe: "ഏ"
+    VowelAi: "ഐ"
+    VowelO: "ഒ"
+    VowelOo: "ഓ"
+    VowelAu: "ഔ"
 
   vowel_signs:
-    "ാ": "ा"    # ā
-    "ി": "ि"    # i
-    "ീ": "ी"    # ī
-    "ു": "ु"    # u
-    "ൂ": "ू"    # ū
-    "ൃ": "ृ"    # r̥
-    "ൄ": "ॄ"    # r̥̄
-    "െ": "े"    # e
-    "േ": "े"    # ē (maps to same)
-    "ൈ": "ै"    # ai
-    "ൊ": "ो"    # o
-    "ോ": "ो"    # ō (maps to same)
-    "ൌ": "ौ"    # au
+    VowelSignAa: "ാ"
+    VowelSignI: "ി"
+    VowelSignIi: "ീ"
+    VowelSignU: "ു"
+    VowelSignUu: "ൂ"
+    VowelSignR: "ൃ"
+    VowelSignRr: "ൄ"
+    VowelSignL: "ൢ"
+    VowelSignLl: "ൣ"
+    VowelSignE: "െ"
+    VowelSignEe: "േ"
+    VowelSignAi: "ൈ"
+    VowelSignO: "ൊ"
+    VowelSignOo: "ോ"
+    VowelSignAu: ["ൗ", "ൌ"]
 
   consonants:
     # Velar
-    "ക": "क"    # ka
-    "ഖ": "ख"    # kha
-    "ഗ": "ग"    # ga
-    "ഘ": "घ"    # gha
-    "ങ": "ङ"    # ṅa
-    
+    ConsonantK: "ക"
+    ConsonantKh: "ഖ"
+    ConsonantG: "ഗ"
+    ConsonantGh: "ഘ"
+    ConsonantNg: "ങ"
+
     # Palatal
-    "ച": "च"    # ca
-    "ഛ": "छ"    # cha
-    "ജ": "ज"    # ja
-    "ഝ": "झ"    # jha
-    "ഞ": "ञ"    # ña
-    
+    ConsonantC: "ച"
+    ConsonantCh: "ഛ"
+    ConsonantJ: "ജ"
+    ConsonantJh: "ഝ"
+    ConsonantNy: "ഞ"
+
     # Retroflex
-    "ട": "ट"    # ṭa
-    "ഠ": "ठ"    # ṭha
-    "ഡ": "ड"    # ḍa
-    "ഢ": "ढ"    # ḍha
-    "ണ": "ण"    # ṇa
-    
+    ConsonantT: "ട"
+    ConsonantTh: "ഠ"
+    ConsonantD: "ഡ"
+    ConsonantDh: "ഢ"
+    ConsonantN: "ണ"
+
     # Dental
-    "ത": "त"    # ta
-    "ഥ": "थ"    # tha
-    "ദ": "द"    # da
-    "ധ": "ध"    # dha
-    "ന": "न"    # na
-    
+    ConsonantTt: "ത"
+    ConsonantTth: "ഥ"
+    ConsonantDd: "ദ"
+    ConsonantDdh: "ധ"
+    ConsonantNn: "ന"
+
     # Labial
-    "പ": "प"    # pa
-    "ഫ": "फ"    # pha
-    "ബ": "ब"    # ba
-    "ഭ": "भ"    # bha
-    "മ": "म"    # ma
-    
+    ConsonantP: "പ"
+    ConsonantPh: "ഫ"
+    ConsonantB: "ബ"
+    ConsonantBh: "ഭ"
+    ConsonantM: "മ"
+
     # Semivowels and liquids
-    "യ": "य"    # ya
-    "ര": "र"    # ra
-    "ല": "ल"    # la
-    "വ": "व"    # va
-    "ള": "ळ"    # ḷa (retroflex la)
-    "ഴ": "ऴ"    # ḻa (Malayalam specific)
-    "റ": "ऱ"    # ṟa (alveolar trill)
-    
+    ConsonantY: "യ"
+    ConsonantR: "ര"
+    ConsonantL: "ല"
+    ConsonantV: "വ"
+    ConsonantLl: "ള"
+
     # Sibilants and aspirate
-    "ശ": "श"    # śa
-    "ഷ": "ष"    # ṣa
-    "സ": "स"    # sa
-    "ഹ": "ह"    # ha
+    ConsonantSh: "ശ"
+    ConsonantSs: "ഷ"
+    ConsonantS: "സ"
+    ConsonantH: "ഹ"
 
   marks:
-    "ം": "ं"    # anusvara
-    "ഃ": "ः"    # visarga
-    "ഁ": "ँ"    # candrabindu
-    "്": "्"    # virama/chandrakkala
-    "ഽ": "ऽ"    # avagraha
+    MarkAnusvara: "ം"
+    MarkVisarga: "ഃ"
+    MarkCandrabindu: "ഁ"
+    MarkVirama: "്"
+    MarkAvagraha: "ഽ"
 
   vedic:
-    # MarkVerticalLineAbove: (unmarked - udatta is the default tone)
     MarkLineBelow: "॒"
     MarkVerticalLineAbove: "॑"
     MarkDoubleVerticalAbove: "᳚"
     MarkTripleVerticalAbove: "᳛"
 
-  special:
-    # Chillu letters (pure consonants)
-    "ൺ": "ण्"   # ṇ
-    "ൻ": "न्"   # n
-    "ർ": "र्"   # r
-    "ൽ": "ल्"   # l
-    "ൾ": "ळ्"   # ḷ
-    "ൿ": "क्"   # k
-
   digits:
-    "൦": "०"    # 0
-    "൧": "१"    # 1
-    "൨": "२"    # 2
-    "൩": "३"    # 3
-    "൪": "४"    # 4
-    "൫": "५"    # 5
-    "൬": "६"    # 6
-    "൭": "७"    # 7
-    "൮": "८"    # 8
-    "൯": "९"    # 9
+    Digit0: "൦"
+    Digit1: "൧"
+    Digit2: "൨"
+    Digit3: "൩"
+    Digit4: "൪"
+    Digit5: "൫"
+    Digit6: "൬"
+    Digit7: "൭"
+    Digit8: "൮"
+    Digit9: "൯"
 
 codegen:
-  mapping_type: "char_hashmap"
-  processor_type: "indic_standard"
+  processor_type: "indic_token_based"
