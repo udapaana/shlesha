@@ -20,6 +20,11 @@ mappings:
     VowelAi: "𑚇"
     VowelOo: "𑚈"
     VowelAu: "𑚉"
+    # Shares its letter with another sound; the sign tells them apart, as in Tamil
+    VowelR: "𑚤𑚮ʼ"
+    VowelRr: "𑚤𑚯ʼ"
+    VowelL: "𑚥𑚮ʼ"
+    VowelLl: "𑚥𑚯ʼ"
 
   vowel_signs:
     VowelSignAa: "𑚭"
@@ -31,6 +36,11 @@ mappings:
     VowelSignAi: "𑚳"
     VowelSignOo: "𑚴"
     VowelSignAu: "𑚵"
+    # Shares its letter with another sound; the sign tells them apart, as in Tamil
+    VowelSignR: "𑚶𑚤𑚮ʼ"
+    VowelSignRr: "𑚶𑚤𑚯ʼ"
+    VowelSignL: "𑚶𑚥𑚮ʼ"
+    VowelSignLl: "𑚶𑚥𑚯ʼ"
 
   consonants:
     # Velar stops
@@ -91,12 +101,16 @@ mappings:
     ConsonantRrha: "𑚗𑚷"
     ConsonantFa: "𑚟𑚷"
     ConsonantYa: "𑚣𑚷"
+    # Shares its letter with another sound; the sign tells them apart, as in Tamil
+    ConsonantSs: "𑚋²"
 
   marks:
     MarkAnusvara: "𑚫"
     MarkVisarga: "𑚬"
     MarkVirama: "𑚶"
     MarkNukta: "𑚷"
+    # Shares its letter with another sound; the sign tells them apart, as in Tamil
+    MarkCandrabindu: "𑚫ʼ"
 
   vedic:
     # Using Devanagari Vedic marks as Takri uses them
@@ -130,20 +144,6 @@ mappings:
     PuncDanda: "।"
     PuncDoubleDanda: "॥"
     PuncAbbreviation: "॰"
-
-# Written for a sound that has no letter of its own. On input these read as what they usually
-# stand for.
-output_only:
-  MarkCandrabindu: "𑚫"
-  VowelR: "𑚤𑚮"
-  VowelRr: "𑚤𑚯"
-  VowelL: "𑚥𑚮"
-  VowelLl: "𑚥𑚯"
-  VowelSignR: "𑚶𑚤𑚮"
-  VowelSignRr: "𑚶𑚤𑚯"
-  VowelSignL: "𑚶𑚥𑚮"
-  VowelSignLl: "𑚶𑚥𑚯"
-  ConsonantSs: "𑚋"
 
 codegen:
   processor_type: "indic_converter"

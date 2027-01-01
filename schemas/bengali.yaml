@@ -23,6 +23,9 @@ mappings:
     VowelAu: "ঔ"
     VowelEe: "এ"
     VowelOo: "ও"
+    # Shares its letter with another sound; the sign tells them apart, as in Tamil
+    VowelE: "এʼ"
+    VowelO: "ওʼ"
 
   vowel_signs:
     VowelSignAa: "া"
@@ -38,6 +41,9 @@ mappings:
     VowelSignAu: "ৌ"
     VowelSignEe: "ে"
     VowelSignOo: "ো"
+    # Shares its letter with another sound; the sign tells them apart, as in Tamil
+    VowelSignE: "েʼ"
+    VowelSignO: "োʼ"
 
   consonants:
     ConsonantK: "ক"
@@ -81,6 +87,8 @@ mappings:
     ConsonantGha: "গ়"
     ConsonantZa: "জ়"
     ConsonantFa: "ফ়"
+    # Shares its letter with another sound; the sign tells them apart, as in Tamil
+    ConsonantV: "ব²"
 
   marks:
     MarkAnusvara: "ং"
@@ -108,15 +116,6 @@ mappings:
     Digit7: "৭"
     Digit8: "৮"
     Digit9: "৯"
-
-# Written for a sound that has no letter of its own. On input these read as what they usually
-# stand for.
-output_only:
-  VowelE: "এ"
-  VowelSignE: "ে"
-  VowelO: "ও"
-  VowelSignO: "ো"
-  ConsonantV: "ব"
 
 codegen:
   processor_type: "indic_token_based"

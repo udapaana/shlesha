@@ -23,6 +23,8 @@ mappings:
     VowelAi: "𑰋"
     VowelOo: "𑰌"
     VowelAu: "𑰍"
+    # Shares its letter with another sound; the sign tells them apart, as in Tamil
+    VowelLl: "𑰈ʼ"
 
   vowel_signs:
     VowelSignAa: "𑰯"
@@ -37,6 +39,8 @@ mappings:
     VowelSignAi: "𑰹"
     VowelSignOo: "𑰺"
     VowelSignAu: "𑰻"
+    # Shares its letter with another sound; the sign tells them apart, as in Tamil
+    VowelSignLl: "𑰶ʼ"
 
   consonants:
     # Velar stops
@@ -87,6 +91,8 @@ mappings:
     
     # Aspirate
     ConsonantH: "𑰮"
+    # Shares its letter with another sound; the sign tells them apart, as in Tamil
+    ConsonantLl: "𑰩²"
 
   marks:
     MarkAnusvara: "𑰽"
@@ -127,13 +133,6 @@ mappings:
     PuncDanda: "𑱂"
     PuncDoubleDanda: "𑱃"
     PuncAbbreviation: "॰"
-
-# Written for a sound that has no letter of its own. On input these read as what they usually
-# stand for.
-output_only:
-  VowelLl: "𑰈"
-  VowelSignLl: "𑰶"
-  ConsonantLl: "𑰩"
 
 codegen:
   processor_type: "indic_converter"

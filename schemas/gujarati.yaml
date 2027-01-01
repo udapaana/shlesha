@@ -24,6 +24,9 @@ mappings:
     VowelOo: "ઓ"
     VowelL: "ઌ"
     VowelLl: "ૡ"
+    # Shares its letter with another sound; the sign tells them apart, as in Tamil
+    VowelE: "એʼ"
+    VowelO: "ઓʼ"
 
   vowel_signs:
     VowelSignAa: "ા"
@@ -40,6 +43,9 @@ mappings:
     VowelSignOo: "ો"
     VowelSignL: "ૢ"
     VowelSignLl: "ૣ"
+    # Shares its letter with another sound; the sign tells them apart, as in Tamil
+    VowelSignE: "ેʼ"
+    VowelSignO: "ોʼ"
 
   consonants:
     ConsonantK: "ક"
@@ -111,14 +117,6 @@ mappings:
     Digit7: "૭"
     Digit8: "૮"
     Digit9: "૯"
-
-# Written for a sound that has no letter of its own. On input these read as what they usually
-# stand for.
-output_only:
-  VowelE: "એ"
-  VowelSignE: "ે"
-  VowelO: "ઓ"
-  VowelSignO: "ો"
 
 codegen:
   processor_type: "indic_token_based"

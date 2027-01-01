@@ -20,6 +20,11 @@ mappings:
     VowelAi: "𑠇"
     VowelOo: "𑠈"
     VowelAu: "𑠉"
+    # Shares its letter with another sound; the sign tells them apart, as in Tamil
+    VowelR: "𑠤𑠭ʼ"
+    VowelRr: "𑠤𑠮ʼ"
+    VowelL: "𑠥𑠭ʼ"
+    VowelLl: "𑠥𑠮ʼ"
 
   vowel_signs:
     VowelSignAa: "𑠬"
@@ -33,6 +38,9 @@ mappings:
     VowelSignAu: "𑠶"
     VowelSignR: "𑠱"
     VowelSignRr: "𑠲"
+    # Shares its letter with another sound; the sign tells them apart, as in Tamil
+    VowelSignL: "𑠹𑠥𑠭ʼ"
+    VowelSignLl: "𑠹𑠥𑠮ʼ"
 
   consonants:
     # Velar stops
@@ -98,6 +106,8 @@ mappings:
     MarkVisarga: "𑠸"
     MarkVirama: "𑠹"
     MarkNukta: "𑠺"
+    # Shares its letter with another sound; the sign tells them apart, as in Tamil
+    MarkCandrabindu: "𑠷ʼ"
 
   vedic:
     # Using Devanagari Vedic marks as Dogra uses them
@@ -131,17 +141,6 @@ mappings:
     PuncDanda: "।"
     PuncDoubleDanda: "॥"
     PuncAbbreviation: "𑠻"
-
-# Written for a sound that has no letter of its own. On input these read as what they usually
-# stand for.
-output_only:
-  MarkCandrabindu: "𑠷"
-  VowelR: "𑠤𑠭"
-  VowelRr: "𑠤𑠮"
-  VowelL: "𑠥𑠭"
-  VowelLl: "𑠥𑠮"
-  VowelSignL: "𑠹𑠥𑠭"
-  VowelSignLl: "𑠹𑠥𑠮"
 
 codegen:
   processor_type: "indic_converter"

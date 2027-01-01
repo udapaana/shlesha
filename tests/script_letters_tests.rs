@@ -97,7 +97,7 @@ fn short_names_work_as_source_and_target() {
 #[test]
 fn letters_are_those_of_the_script() {
     for (script, dharma, deva, kam, retroflex) in [
-        ("bengali", "ধর্ম", "দেব", "কং", "টঠডঢণ"),
+        ("bengali", "ধর্ম", "দেব²", "কং", "টঠডঢণ"),
         ("gujarati", "ધર્મ", "દેવ", "કં", "ટઠડઢણ"),
         ("bhaiksuki", "𑰠𑰨𑰿𑰦", "𑰟𑰸𑰪", "𑰎𑰽", "𑰘𑰙𑰚𑰛𑰜"),
         ("dogra", "𑠜𑠤𑠹𑠢", "𑠛𑠳𑠦", "𑠊𑠷", "𑠔𑠕𑠖𑠗𑠘"),
@@ -136,18 +136,6 @@ fn every_script_reads_back_what_it_writes() {
         assert!(!written.contains('['), "{script}: {written}");
         assert_eq!(back, text, "{script}: {written}");
     }
-}
-
-#[test]
-fn a_sound_without_a_letter_is_written_with_another() {
-    check(&[
-        ("देव", "devanagari", "bengali", "দেব"),
-        ("দেব", "bengali", "devanagari", "देब"),
-        ("కె కే", "telugu", "gujarati", "કે કે"),
-        ("કે", "gujarati", "iast", "ke"),
-        ("कृष्ण", "devanagari", "gurmukhi", "ਕ੍ਰਿਸ਼੍ਣ"),
-        ("ਕ੍ਰਿ", "gurmukhi", "devanagari", "क्रि"),
-    ]);
 }
 
 #[test]
@@ -206,35 +194,18 @@ fn vedic_text_reads_back_from_every_script() {
     .join("\n");
     let mut wrong = Vec::new();
     for script in shlesha.list_supported_scripts() {
-        let mut expected = verses.clone();
-        // Sounds that the script writes with the letter of another
-        let merged: &[(&str, &str)] = match script.as_str() {
-            "bengali" | "bn" => &[("व", "ब")],
-            "bhaiksuki" | "bhai" => &[("ळ", "ल")],
-            "gurmukhi" | "pa" => &[("ष", "श"), ("ृ", "्रि"), ("ॄ", "्री"), ("ॢ", "्लि")],
-            "takri" | "takr" => &[("ष", "ख"), ("ृ", "्रि"), ("ॄ", "्री"), ("ॢ", "्लि"), ("ँ", "ं")],
-            "kaithi" | "kthi" => &[("ॄ", "्री"), ("ॢ", "्लि")],
-            "siddham" | "sidd" | "sidh" => &[("ॢ", "्लि")],
-            "dogra" | "dogr" => &[("ॢ", "्लि"), ("ँ", "ं")],
-            "nandinagari" | "nand" => &[("ॢ", "्लि"), ("ँ", "ं")],
-            "modi" | "mod" | "thai" | "th" => &[("ँ", "ं")],
-            _ => &[],
-        };
-        for (sound, written) in merged {
-            expected = expected.replace(sound, written);
-        }
         let written = shlesha
             .transliterate(&verses, "devanagari", &script)
             .unwrap();
         let back = shlesha
             .transliterate(&written, &script, "devanagari")
             .unwrap();
-        for (back, expected) in back.lines().zip(expected.lines()) {
+        for (back, expected) in back.lines().zip(verses.lines()) {
             if back != expected {
                 wrong.push(format!("{script}: {back}, not {expected}"));
             }
         }
-        assert_eq!(back.lines().count(), expected.lines().count(), "{script}");
+        assert_eq!(back.lines().count(), verses.lines().count(), "{script}");
     }
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
 }
@@ -251,7 +222,58 @@ fn an_accent_stays_with_its_vowel() {
         ("क᳛", "devanagari", "grantha", "𑌕᳛"),
         ("अहं", "devanagari", "thai", "อหํ"),
         ("อหํ", "thai", "devanagari", "अहं"),
-        ("अग्निर्हि", "devanagari", "tamil", "அக³்நிர்ஹி"),
+        ("अग्निर्हि", "devanagari", "tamil", "அக்³நிர்ஹி"),
         ("கர்ம கரி க்ருʼ", "tamil", "devanagari", "कर्म करि कृ"),
+    ]);
+}
+
+/// The superscript stands after the vowel sign, not between it and its consonant
+#[test]
+fn tamil_superscripts_stand_after_the_vowel_sign() {
+    let signs = "ग गा गि गी गु गू गृ गॄ गॢ गॣ गॆ गे गै गॊ गो गौ ग् गं गः गी॒ गां॑";
+    let tamil = "க³ கா³ கி³ கீ³ கு³ கூ³ க்³ருʼ க்³ரூʼ க்³லுʼ க்³லூʼ கெ³ கே³ கை³ கொ³ கோ³ கௌ³ க்³ க³ஂ \
+                 க³ஃ கீ³॒ கா³ஂ॑";
+    check(&[
+        (signs, "devanagari", "tamil", tamil),
+        (tamil, "tamil", "devanagari", signs),
+        ("भगवद्गीता", "devanagari", "tamil", "ப⁴க³வத்³கீ³தா"),
+        ("ப⁴க³வத்³கீ³தா", "tamil", "iast", "bhagavadgītā"),
+        (
+            "खिछिठिथिफि घिझिढिधिभि डिदिबि",
+            "devanagari",
+            "tamil",
+            "கி²சி²டி²தி²பி² கி⁴ஜி²டி⁴தி⁴பி⁴ டி³தி³பி³",
+        ),
+        // As it was written until 0.7.0
+        ("க³ீதா ப³ுத³்த⁴ிஃ", "tamil", "devanagari", "गीता बुद्धिः"),
+        // Not with a consonant that has no such letter
+        ("மா² 5²", "tamil", "iast", "mā² 5²"),
+    ]);
+}
+
+#[test]
+fn sounds_that_share_a_letter_are_told_apart() {
+    for (devanagari, script, word) in [
+        ("देवः विष्णु बीज", "bengali", "দেব²ঃ বি²ষ্ণু বীজ"),
+        ("कॊ को", "gujarati", "કોʼ કો"),
+        (
+            "विष्णु शिव षष्ठी ऋषि रिपु कृ क्रि",
+            "gurmukhi",
+            "ਵਿਸ਼੍²ਣੁ ਸ਼ਿਵ ਸ਼²ਸ਼੍²ਠੀ ਰਿʼਸ਼ਿ² ਰਿਪੁ ਕ੍ਰਿʼ ਕ੍ਰਿ",
+        ),
+        ("षि खि ऋ रि", "takri", "𑚋𑚮² 𑚋𑚮 𑚤𑚮ʼ 𑚤𑚮"),
+        ("ळि लि", "bhaiksuki", "𑰩𑰰² 𑰩𑰰"),
+        ("देवाँ देवां", "modi", "𑘟𑘹𑘪𑘰𑘽ʼ 𑘟𑘹𑘪𑘰𑘽"),
+        ("हं हँ", "thai", "หํ หํʼ"),
+    ] {
+        check(&[
+            (devanagari, "devanagari", script, word),
+            (word, script, "devanagari", devanagari),
+        ]);
+    }
+    // Text without the signs reads as before
+    check(&[
+        ("দেবঃ", "bengali", "devanagari", "देबः"),
+        ("ਕ੍ਰਿ", "gurmukhi", "devanagari", "क्रि"),
     ]);
 }

@@ -5,14 +5,14 @@ VowelI	ଇ	इ	ই	ઇ	இ	ఇ	ಇ	ഇ	ਇ	𑆅	𑌇	𑐂	𑖂	𑰂	𑦢	𑘂	�
 VowelIi	ଈ	ई	ঈ	ઈ	ஈ	ఈ	ಈ	ഈ	ਈ	𑆆	𑌈	𑐃	𑖃	𑰃	𑦣	𑘃	𑠃	𑂆	𑚃	ඊ	อี	ཨཱི	ī	ī	ī	I	I	ii I ee	ii I	I	I ee
 VowelU	ଉ	उ	উ	ઉ	உ	ఉ	ಉ	ഉ	ਉ	𑆇	𑌉	𑐄	𑖄	𑰄	𑦤	𑘄	𑠄	𑂇	𑚄	උ	อุ	ཨུ	u	u	u	u	u	u	u	u	u
 VowelUu	ଊ	ऊ	ঊ	ઊ	ஊ	ఊ	ಊ	ഊ	ਊ	𑆈	𑌊	𑐅	𑖅	𑰅	𑦥	𑘅	𑠅	𑂈	𑚅	ඌ	อู	ཨཱུ	ū	ū	ū	U	U	uu U	uu U	U	U oo
-VowelR	ଋ	ऋ	ঋ	ઋ	ருʼ	ఋ	ಋ	ഋ	(ਰਿ)	𑆉	𑌋	𑐆	𑖆	𑰆	𑦦	𑘆	(𑠤𑠭)	(𑂩𑂱)	(𑚤𑚮)	ඍ	ฤ	རྀ	ṛ	r̥	ṛ	f	R	RRi R^i	.r	q	Ru ~ru
-VowelRr	ୠ	ॠ	ৠ	ૠ	ரூʼ	ౠ	ೠ	ൠ	(ਰੀ)	𑆊	𑍠	𑐇	𑖇	𑰇	𑦧	𑘇	(𑠤𑠮)	(𑂩𑂲)	(𑚤𑚯)	ඎ	ฤๅ	རཱྀ	ṝ	r̥̄	ṝ	F	RR r̥̄	RRI R^I	.R .rr	Q	RU ~rU
-VowelL	ଌ	ऌ	ঌ	ઌ	லுʼ	ఌ	ಌ	ഌ	(ਲਿ)	𑆋	𑌌	𑐈	𑖈	𑰈	(𑧉𑧒)	𑘈	(𑠥𑠭)	(𑂪𑂱)	(𑚥𑚮)	ඏ	ฦ	ལྀ	ḷ	l̥	ḻ	x	lR	LLi L^i	.l	L	~lu
-VowelLl	ୡ	ॡ	ৡ	ૡ	லூʼ	ౡ	ೡ	ൡ	(ਲੀ)	𑆌	𑍡	𑐉	𑖉	(𑰈)	(𑧉𑧓)	𑘉	(𑠥𑠮)	(𑂪𑂲)	(𑚥𑚯)	ඐ	ฦๅ	ལཱྀ	ḹ	l̥̄	ḹ	X	lRR l̥̄	LLI L^I	.L .ll	LV	~lU
-VowelE	-	ऎ	(এ)	(એ)	எ	ఎ	ಎ	എ	-	-	-	-	-	-	-	-	-	-	-	එ	-	-	-	e	e	e1	-	-	-	-	e
+VowelR	ଋ	ऋ	ঋ	ઋ	ருʼ	ఋ	ಋ	ഋ	ਰਿʼ	𑆉	𑌋	𑐆	𑖆	𑰆	𑦦	𑘆	𑠤𑠭ʼ	𑂩𑂱ʼ	𑚤𑚮ʼ	ඍ	ฤ	རྀ	ṛ	r̥	ṛ	f	R	RRi R^i	.r	q	Ru ~ru
+VowelRr	ୠ	ॠ	ৠ	ૠ	ரூʼ	ౠ	ೠ	ൠ	ਰੀʼ	𑆊	𑍠	𑐇	𑖇	𑰇	𑦧	𑘇	𑠤𑠮ʼ	𑂩𑂲ʼ	𑚤𑚯ʼ	ඎ	ฤๅ	རཱྀ	ṝ	r̥̄	ṝ	F	RR r̥̄	RRI R^I	.R .rr	Q	RU ~rU
+VowelL	ଌ	ऌ	ঌ	ઌ	லுʼ	ఌ	ಌ	ഌ	ਲਿʼ	𑆋	𑌌	𑐈	𑖈	𑰈	𑧉𑧒ʼ	𑘈	𑠥𑠭ʼ	𑂪𑂱ʼ	𑚥𑚮ʼ	ඏ	ฦ	ལྀ	ḷ	l̥	ḻ	x	lR	LLi L^i	.l	L	~lu
+VowelLl	ୡ	ॡ	ৡ	ૡ	லூʼ	ౡ	ೡ	ൡ	ਲੀʼ	𑆌	𑍡	𑐉	𑖉	𑰈ʼ	𑧉𑧓ʼ	𑘉	𑠥𑠮ʼ	𑂪𑂲ʼ	𑚥𑚯ʼ	ඐ	ฦๅ	ལཱྀ	ḹ	l̥̄	ḹ	X	lRR l̥̄	LLI L^I	.L .ll	LV	~lU
+VowelE	-	ऎ	এʼ	એʼ	எ	ఎ	ಎ	എ	-	-	-	-	-	-	-	-	-	-	-	එ	-	-	-	e	e	e1	-	-	-	-	e
 VowelEe	ଏ	ए	এ	એ	ஏ	ఏ	ಏ	ഏ	ਏ	𑆍	𑌏	𑐊	𑖊	𑰊	𑦪	𑘊	𑠆	𑂉	𑚆	ඒ	เอ	ཨེ	e	ē	ē	e	e	e	e	e	E
 VowelAi	ଐ	ऐ	ঐ	ઐ	ஐ	ఐ	ಐ	ഐ	ਐ	𑆎	𑌐	𑐋	𑖋	𑰋	𑦫	𑘋	𑠇	𑂊	𑚇	ඓ	ไอ	ཨཻ	ai	ai	ai	E	ai	ai	ai	E	ai
-VowelO	-	ऒ	(ও)	(ઓ)	ஒ	ఒ	ಒ	ഒ	-	-	-	-	-	-	-	-	-	-	-	ඔ	-	-	-	o	o	o1	-	-	-	-	o
+VowelO	-	ऒ	ওʼ	ઓʼ	ஒ	ఒ	ಒ	ഒ	-	-	-	-	-	-	-	-	-	-	-	ඔ	-	-	-	o	o	o1	-	-	-	-	o
 VowelOo	ଓ	ओ	ও	ઓ	ஓ	ఓ	ಓ	ഓ	ਓ	𑆏	𑌓	𑐌	𑖌	𑰌	𑦬	𑘌	𑠈	𑂋	𑚈	ඕ	โอ	ཨོ	o	ō	ō	o	o	o	o	o	O
 VowelAu	ଔ	औ	ঔ	ઔ	ஔ	ఔ	ಔ	ഔ	ਔ	𑆐	𑌔	𑐍	𑖍	𑰍	𑦭	𑘍	𑠉	𑂌	𑚉	ඖ	เอา	ཨཽ	au	au	au	O	au	au	au	O	au ou
 VowelSignAa	ା	ा	া	ા	ா	ా	ಾ	ാ	ਾ	𑆳	𑌾	𑐵	𑖯	𑰯	𑧑	𑘰	𑠬	𑂰	𑚭	ා	า	ཱ	-	-	-	-	-	-	-	-	-
@@ -20,14 +20,14 @@ VowelSignI	ି	ि	ি	િ	ி	ి	ಿ	ി	ਿ	𑆴	𑌿	𑐶	𑖰	𑰰	𑧒	�
 VowelSignIi	ୀ	ी	ী	ી	ீ	ీ	ೀ	ീ	ੀ	𑆵	𑍀	𑐷	𑖱	𑰱	𑧓	𑘲	𑠮	𑂲	𑚯	ී	ี	ཱི	-	-	-	-	-	-	-	-	-
 VowelSignU	ୁ	ु	ু	ુ	ு	ు	ು	ു	ੁ	𑆶	𑍁	𑐸	𑖲	𑰲	𑧔	𑘳	𑠯	𑂳	𑚰	ු	ุ	ུ	-	-	-	-	-	-	-	-	-
 VowelSignUu	ୂ	ू	ূ	ૂ	ூ	ూ	ೂ	ൂ	ੂ	𑆷	𑍂	𑐹	𑖳	𑰳	𑧕	𑘴	𑠰	𑂴	𑚱	ූ	ู	ཱུ	-	-	-	-	-	-	-	-	-
-VowelSignR	ୃ	ृ	ৃ	ૃ	்ருʼ	ృ	ೃ	ൃ	(੍ਰਿ)	𑆸	𑍃	𑐺	𑖴	𑰴	𑧖	𑘵	𑠱	𑃂	(𑚶𑚤𑚮)	ෘ	ฺฤ	ྲྀ	-	-	-	-	-	-	-	-	-
-VowelSignRr	ୄ	ॄ	ৄ	ૄ	்ரூʼ	ౄ	ೄ	ൄ	(੍ਰੀ)	𑆹	𑍄	𑐻	𑖵	𑰵	𑧗	𑘶	𑠲	(𑂹𑂩𑂲)	(𑚶𑚤𑚯)	ෲ	ฺฤๅ	ྲཱྀ	-	-	-	-	-	-	-	-	-
-VowelSignL	ୢ	ॢ	ৢ	ૢ	்லுʼ	ౢ	ೢ	ൢ	(੍ਲਿ)	𑆺	𑍢	𑐼	(𑖿𑖩𑖰)	𑰶	(𑧠𑧉𑧒)	𑘷	(𑠹𑠥𑠭)	(𑂹𑂪𑂱)	(𑚶𑚥𑚮)	ෟ	ฺฦ	ླྀ	-	-	-	-	-	-	-	-	-
-VowelSignLl	ୣ	ॣ	ৣ	ૣ	்லூʼ	ౣ	ೣ	ൣ	(੍ਲੀ)	𑆻	𑍣	𑐽	(𑖿𑖩𑖱)	(𑰶)	(𑧠𑧉𑧓)	𑘸	(𑠹𑠥𑠮)	(𑂹𑂪𑂲)	(𑚶𑚥𑚯)	ෳ	ฺฦๅ	ླཱྀ	-	-	-	-	-	-	-	-	-
-VowelSignE	-	ॆ	(ে)	(ે)	ெ	ె	ೆ	െ	-	-	-	-	-	-	-	-	-	-	-	ෙ	-	-	-	-	-	-	-	-	-	-	-
+VowelSignR	ୃ	ृ	ৃ	ૃ	்ருʼ	ృ	ೃ	ൃ	੍ਰਿʼ	𑆸	𑍃	𑐺	𑖴	𑰴	𑧖	𑘵	𑠱	𑃂	𑚶𑚤𑚮ʼ	ෘ	ฺฤ	ྲྀ	-	-	-	-	-	-	-	-	-
+VowelSignRr	ୄ	ॄ	ৄ	ૄ	்ரூʼ	ౄ	ೄ	ൄ	੍ਰੀʼ	𑆹	𑍄	𑐻	𑖵	𑰵	𑧗	𑘶	𑠲	𑂹𑂩𑂲ʼ	𑚶𑚤𑚯ʼ	ෲ	ฺฤๅ	ྲཱྀ	-	-	-	-	-	-	-	-	-
+VowelSignL	ୢ	ॢ	ৢ	ૢ	்லுʼ	ౢ	ೢ	ൢ	੍ਲਿʼ	𑆺	𑍢	𑐼	𑖿𑖩𑖰ʼ	𑰶	𑧠𑧉𑧒ʼ	𑘷	𑠹𑠥𑠭ʼ	𑂹𑂪𑂱ʼ	𑚶𑚥𑚮ʼ	ෟ	ฺฦ	ླྀ	-	-	-	-	-	-	-	-	-
+VowelSignLl	ୣ	ॣ	ৣ	ૣ	்லூʼ	ౣ	ೣ	ൣ	੍ਲੀʼ	𑆻	𑍣	𑐽	𑖿𑖩𑖱ʼ	𑰶ʼ	𑧠𑧉𑧓ʼ	𑘸	𑠹𑠥𑠮ʼ	𑂹𑂪𑂲ʼ	𑚶𑚥𑚯ʼ	ෳ	ฺฦๅ	ླཱྀ	-	-	-	-	-	-	-	-	-
+VowelSignE	-	ॆ	েʼ	ેʼ	ெ	ె	ೆ	െ	-	-	-	-	-	-	-	-	-	-	-	ෙ	-	-	-	-	-	-	-	-	-	-	-
 VowelSignEe	େ	े	ে	ે	ே	ే	ೇ	േ	ੇ	𑆼	𑍇	𑐾	𑖸	𑰸	𑧚	𑘹	𑠳	𑂵	𑚲	ේ	เ	ེ	-	-	-	-	-	-	-	-	-
 VowelSignAi	ୈ	ै	ৈ	ૈ	ை	ై	ೈ	ൈ	ੈ	𑆽	𑍈	𑐿	𑖹	𑰹	𑧛	𑘺	𑠴	𑂶	𑚳	ෛ	ไ	ཻ	-	-	-	-	-	-	-	-	-
-VowelSignO	-	ॊ	(ো)	(ો)	ொ	ొ	ೊ	ൊ	-	-	-	-	-	-	-	-	-	-	-	ො	-	-	-	-	-	-	-	-	-	-	-
+VowelSignO	-	ॊ	োʼ	ોʼ	ொ	ొ	ೊ	ൊ	-	-	-	-	-	-	-	-	-	-	-	ො	-	-	-	-	-	-	-	-	-	-	-
 VowelSignOo	ୋ	ो	ো	ો	ோ	ో	ೋ	ോ	ੋ	𑆾	𑍋	𑑀	𑖺	𑰺	𑧜	𑘻	𑠵	𑂷	𑚴	ෝ	โ	ོ	-	-	-	-	-	-	-	-	-
 VowelSignAu	ୌ	ौ	ৌ	ૌ	ௌ	ౌ	ೌ	ൗ ൌ	ੌ	𑆿	𑍌	𑑁	𑖻	𑰻	𑧝	𑘼	𑠶	𑂸	𑚵	ෞ	เา	ཽ	-	-	-	-	-	-	-	-	-
 ConsonantK	କ	क	ক	ક	க	క	ಕ	ക	ਕ	𑆑	𑌕	𑐎	𑖎	𑰎	𑦮	𑘎	𑠊	𑂍	𑚊	ක	ก	ཀ	k	k	k	k	k	k	k	k	k
@@ -58,10 +58,10 @@ ConsonantM	ମ	म	ম	મ	ம	మ	ಮ	മ	ਮ	𑆩	𑌮	𑐩	𑖦	𑰦	𑧆	�
 ConsonantY	ଯ	य	য	ય	ய	య	ಯ	യ	ਯ	𑆪	𑌯	𑐫	𑖧	𑰧	𑧇	𑘧	𑠣	𑂨	𑚣	ය	ย	ཡ	y	y	y	y	y	y	y	y	y
 ConsonantR	ର	र	র	ર	ர	ర	ರ	ര	ਰ	𑆫	𑌰	𑐬	𑖨	𑰨	𑧈	𑘨	𑠤	𑂩	𑚤	ර	ร	ར	r	r	r	r	r	r	r	r	r
 ConsonantL	ଲ	ल	ল	લ	ல	ల	ಲ	ല	ਲ	𑆬	𑌲	𑐮	𑖩	𑰩	𑧉	𑘩	𑠥	𑂪	𑚥	ල	ล	ལ	l	l	l	l	l	l	l	l	l
-ConsonantV	ୱ ଵ	व	(ব)	વ	வ	వ	ವ	വ	ਵ	𑆮	𑌵	𑐰	𑖪	𑰪	𑧊	𑘪	𑠦	𑂫	𑚦	ව	ว	ཝ	v	v	v	v	v	v w	v	v	v w
-ConsonantLl	ଳ	ळ	ল়	ળ	ள ழ	ళ	ಳ	ള	ਲ਼ ਲ਼	𑆭	𑌳	𑐮𑑆	𑖩𑗀	(𑰩)	𑧏	𑘯	𑠥𑠺	𑂪𑂺	𑚥𑚷	ළ	ฬ	ལ༹	ḻ	ḷ ḻ	ḷ	L	L	L	L	lY	L
+ConsonantV	ୱ ଵ	व	ব²	વ	வ	వ	ವ	വ	ਵ	𑆮	𑌵	𑐰	𑖪	𑰪	𑧊	𑘪	𑠦	𑂫	𑚦	ව	ว	ཝ	v	v	v	v	v	v w	v	v	v w
+ConsonantLl	ଳ	ळ	ল়	ળ	ள ழ	ళ	ಳ	ള	ਲ਼ ਲ਼	𑆭	𑌳	𑐮𑑆	𑖩𑗀	𑰩²	𑧏	𑘯	𑠥𑠺	𑂪𑂺	𑚥𑚷	ළ	ฬ	ལ༹	ḻ	ḷ ḻ	ḷ	L	L	L	L	lY	L
 ConsonantSh	ଶ	श	শ	શ	ஶ	శ	ಶ	ശ	ਸ਼ ਸ਼	𑆯	𑌶	𑐱	𑖫	𑰫	𑧋	𑘫	𑠧	𑂬	𑚧	ශ	ศ	ཤ	ś	ś	ś	S	z	sh	"s	S	S sh
-ConsonantSs	ଷ	ष	ষ	ષ	ஷ	ష	ಷ	ഷ	(ਸ਼)	𑆰	𑌷	𑐲	𑖬	𑰬	𑧌	𑘬	𑠨	𑂭	(𑚋)	ෂ	ษ	ཥ	ṣ	ṣ	ṣ	z	S	Sh shh	.s	R	Sh
+ConsonantSs	ଷ	ष	ষ	ષ	ஷ	ష	ಷ	ഷ	ਸ਼² ਸ਼²	𑆰	𑌷	𑐲	𑖬	𑰬	𑧌	𑘬	𑠨	𑂭	𑚋²	ෂ	ษ	ཥ	ṣ	ṣ	ṣ	z	S	Sh shh	.s	R	Sh
 ConsonantS	ସ	स	স	સ	ஸ	స	ಸ	സ	ਸ	𑆱	𑌸	𑐳	𑖭	𑰭	𑧍	𑘭	𑠩	𑂮	𑚨	ස	ส	ས	s	s	s	s	s	s	s	s	s
 ConsonantH	ହ	ह	হ	હ	ஹ	హ	ಹ	ഹ	ਹ	𑆲	𑌹	𑐴	𑖮	𑰮	𑧎	𑘮	𑠪	𑂯	𑚩	හ	ห	ཧ	h	h	h	h	h	h	h	h	h ~h
 ConsonantFa	ଫ଼	फ़ फ़	ফ়	ફ઼	-	ఫ఼	ಫ಼	-	ਫ਼ ਫ਼	𑆦𑇊	𑌫𑌼	𑐦𑑆	𑖣𑗀	-	-	-	𑠟𑠺	𑂤𑂺	𑚟𑚷	-	ผ๎	ཕ༹	-	f	-	-	-	f	-	-	f Px
@@ -74,7 +74,7 @@ ConsonantYa	ୟ	य़ य़	য় য়	ય઼	-	య఼	ಯ಼	-	ਯ਼	𑆪𑇊	�
 ConsonantZa	ଜ଼	ज़ ज़	জ়	જ઼	-	జ఼	ಜ಼	-	ਜ਼ ਜ਼	𑆘𑇊	𑌜𑌼	𑐖𑑆	𑖕𑗀	-	-	-	𑠑𑠺	𑂔𑂺	𑚑𑚷	-	ช๎	ཛ༹	-	z	-	-	-	z	-	-	z jx
 MarkAnusvara	ଂ	ं	ং	ં	ஂ	ం	ಂ	ം	ਂ ੰ	𑆁	𑌂	𑑄	𑖽	𑰽	𑧞	𑘽	𑠷	𑂁	𑚫	ං	ํ	ཾ	ṁ ṃ	ṁ	ṃ	M	M	M .n .m	.m	M	M m~
 MarkVisarga	ଃ	ः	ঃ	ઃ	ஃ	ః	ಃ	ഃ	ਃ	𑆂	𑌃	𑑅	𑖾	𑰾	𑧟	𑘾	𑠸	𑂂	𑚬	ඃ	ะ	ཿ	ḥ	ḥ	ḥ	H	H	H	.h	H	H
-MarkCandrabindu	ଁ	ँ	ঁ	ઁ	-	ఁ	ಁ	ഁ	ਁ	𑆀	𑌁	𑑃	𑖼	𑰼	(𑧞)	(𑘽)	(𑠷)	𑂀	(𑚫)	ඁ	(ํ)	ྃ	m̐	m̐	m̐	~	.N	.N	~m /	z	~M ~m
+MarkCandrabindu	ଁ	ँ	ঁ	ઁ	-	ఁ	ಁ	ഁ	ਁ	𑆀	𑌁	𑑃	𑖼	𑰼	𑧞ʼ	𑘽ʼ	𑠷ʼ	𑂀	𑚫ʼ	ඁ	ํʼ	ྃ	m̐	m̐	m̐	~	.N	.N	~m /	z	~M ~m
 MarkVirama	୍	्	্	્	்	్	್	്	੍	𑇀	𑍍	𑑂	𑖿	𑰿	𑧠	𑘿	𑠹	𑂹	𑚶	්	ฺ ์	྄	-	-	-	-	-	-	-	-	-
 MarkAvagraha	ଽ	ऽ	ঽ	ઽ	-	ఽ	ಽ ऽ	ഽ	-	𑇁	𑌽	𑑇	-	𑱀	𑧡	-	-	-	-	-	ฯ	྅	'	'	'	`	'	.a	.a	Z	& ~ @av
 MarkNukta	଼	़	়	઼	-	఼	಼	-	਼	𑇊	𑌼	𑑆	𑗀	-	-	-	𑠺	𑂺	𑚷	-	๎	༹	-	-	-	-	-	-	-	-	-
@@ -82,8 +82,8 @@ MarkVerticalLineAbove	॑	॑	॑	॑	॑	॑	॑	॑	॑	॑	॑	॑	॑	॑	�
 MarkLineBelow	॒	॒	॒	॒	॒	॒	॒	॒	॒	॒	॒	॒	॒	॒	॒	॒	॒	॒	॒	॒	้	॒	̱ ̠	̱ ̠	̱ ̠	\ \\	_	_	_	_	q ~q
 MarkDoubleVerticalAbove	᳚	᳚	᳚	᳚	᳚	᳚	᳚	᳚	᳚	᳚	᳚	᳚	᳚	᳚	᳚	᳚	᳚	᳚	᳚	᳚	๋	᳚	́̀	́̀	́̀	^^	~	'' ~	'' ~	~	$
 MarkTripleVerticalAbove	᳛	᳛	᳛	᳛	᳛	᳛	᳛	᳛	᳛	᳛	᳛ ᳛᳛	᳛ ᳛᳛	᳛	᳛ ᳛᳛	᳛ ᳛᳛	᳛ ᳛᳛	᳛ ᳛᳛	᳛ ᳛᳛	᳛ ᳛᳛	᳛	๋๋	᳛	́̀̀	́̀̀	́̀̀	^^^	~~	''' ~~	''' ~~	~~	-
-MarkJihvamuliya	-	-	-	-	-	-	ೱ	-	-	𑇂	-	𑑠	-	-	-	-	-	-	-	-	(หํ)	ྈ	-	-	-	-	-	-	-	-	-
-MarkUpadhmaniya	-	-	-	-	-	-	ೲ	-	-	𑇃	-	𑑡	-	-	-	-	-	-	-	-	(ผํ)	ྉ	-	-	-	-	-	-	-	-	-
+MarkJihvamuliya	-	-	-	-	-	-	ೱ	-	-	𑇂	-	𑑠	-	-	-	-	-	-	-	-	หํ²	ྈ	-	-	-	-	-	-	-	-	-
+MarkUpadhmaniya	-	-	-	-	-	-	ೲ	-	-	𑇃	-	𑑡	-	-	-	-	-	-	-	-	ผํ²	ྉ	-	-	-	-	-	-	-	-	-
 MarkSvarita	-	-	-	-	-	-	॓	-	-	-	-	-	-	-	-	-	-	-	-	-	๊	-	̀	-	̀	^	^	^	^	^	qq
 MarkKampa	-	-	-	-	-	-	-	-	-	᳐	᳐	᳐	᳐	᳐	᳐	᳐	᳐	᳐	᳐	-	-	-	-	-	-	-	-	-	-	-	-
 MarkPrachaya	-	-	-	-	-	-	-	-	-	᳒	᳒	᳒	᳒	᳒	᳒	᳒	᳒	᳒	᳒	-	-	-	-	-	-	-	-	-	-	-	-

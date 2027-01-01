@@ -97,6 +97,8 @@ mappings:
     MarkAnusvara: "𑘽"
     MarkVisarga: "𑘾"
     MarkVirama: "𑘿"
+    # Shares its letter with another sound; the sign tells them apart, as in Tamil
+    MarkCandrabindu: "𑘽ʼ"
 
   vedic:
     # Using Devanagari Vedic marks as Modi uses them
@@ -130,11 +132,6 @@ mappings:
     PuncDanda: "।"
     PuncDoubleDanda: "॥"
     PuncAbbreviation: "॰"
-
-# Written for a sound that has no letter of its own. On input these read as what they usually
-# stand for.
-output_only:
-  MarkCandrabindu: "𑘽"
 
 codegen:
   processor_type: "indic_converter"
