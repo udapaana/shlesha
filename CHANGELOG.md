@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-31
+
+### Fixed
+- **Tamil superscripts stand after the vowel sign or virama**: गीता is கீ³தா, not க³ீதா, which broke the
+  syllable. Tamil text spelled correctly was not read: கீ³தா gave `की³ता`. The former order is still
+  read.
+
+### Changed
+- **Sounds that share a letter with another have a sign, as in Tamil**, so that they can be read back:
+  `²` on a consonant and `ʼ` on a vowel or nasal. देवः in Bengali is **দেব²ঃ**, where it was দেবঃ and
+  came back as देबः. This changes the output for व, ऎ and ऒ in Bengali; ऎ and ऒ in Gujarati; ष ऋ ॠ ऌ ॡ
+  in Gurmukhi and Takri; ळ and ॡ in Bhaiksuki; the vocalic letters that Dogra, Kaithi, Nandinagari and
+  Siddham lack; and ँ in Dogra, Modi, Nandinagari, Takri and Thai. For ordinary spelling, take `²³⁴ʼ`
+  out of the output. Text without the signs is read as before. See `docs/EXTENDED_SCRIPTS.md`.
+- Thai writes jihvamuliya and upadhmaniya as หํ² and ผํ², and reads them.
+
+### Added
+- Tests that no script writes two tokens alike, and that superscripts stand after every vowel sign.
+
 ## [0.7.0] - 2026-12-31
 
 ### Changed

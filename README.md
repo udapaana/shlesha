@@ -109,10 +109,12 @@ Use the name or an alias, in lowercase.
 
 ### What a script cannot write
 
-- **A sound that shares a letter with another** is written with that letter, as is usual in the
-  script, and cannot be told from it afterwards: v and b in Bengali, short and long e in Bengali
-  and Gujarati, ऋ and रि in Gurmukhi, Takri, Kaithi and Dogra (the last two only where they have no
-  letter for it).
+- **A sound that shares a letter with another** is written with that letter and a sign, as is done for
+  Sanskrit in Tamil, and read back from it: `²`, `³` or `⁴` on a consonant and `ʼ` on a vowel or
+  nasal. ग in Tamil is க³, व in Bengali ব² (ब is ব), ष in Gurmukhi ਸ਼² (श is ਸ਼), and ऋ in
+  Gurmukhi and Takri रि with `ʼ`. The superscript stands after the vowel sign or virama: गी is கீ³.
+  Text without these signs is read as the letter usually sounds. For ordinary spelling, take the
+  characters `²³⁴ʼ` out of the output; the sounds can then no longer be told apart.
 - **Any other sound the target has no letter for** is written as its name in brackets, and read
   back from it: ऽ in Gurmukhi is `[MarkAvagraha]`, short e in IAST `[VowelE]`.
 - **Text foreign to the source script** is left as it is. That includes some letters used for
@@ -184,8 +186,8 @@ To add a script to the library itself, put its schema in `schemas/` and build: `
 converter of every schema that has one of the two targets. Add its letters to `tests/letters.tsv`
 too: the tests compare each script with that table, from text to tokens and from tokens to text.
 
-Any schema can have a section `output_only`, for sounds that are written with the letter of another,
-like v in Bengali.
+Any schema can have a section `output_only`, for sounds that are written with the letter of another
+and not read back.
 
 ## How it works
 

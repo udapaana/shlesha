@@ -1,54 +1,36 @@
-# Extended Scripts in Shlesha
+# Signs that tell shared letters apart
 
-## Overview
+Tamil writes क, ख, ग and घ with one letter. For Sanskrit a superscript tells them apart, and Shlesha
+writes and reads it:
 
-Some scripts in Shlesha are classified as "extended scripts" which have special handling. Currently, Tamil is the only extended script.
+| | क | ख | ग | घ |
+|---|---|---|---|---|
+| alone | க | க² | க³ | க⁴ |
+| with ी | கீ | கீ² | கீ³ | கீ⁴ |
+| with virama | க் | க்² | க்³ | க்⁴ |
 
-## Why Tamil is an Extended Script
+The superscript stands after the vowel sign or virama. Between the consonant and its sign it would
+break the syllable. That order, which Shlesha wrote until 0.7.0, is still read.
 
-Tamil uses a **superscript notation system** to represent Sanskrit sounds that don't exist in traditional Tamil:
+Vocalic ऋ is ருʼ, with U+02BC, so that it differs from रु.
 
-```
-க  → क (ka)        - Basic Tamil sound
-க² → ख (kha)       - Aspirated version (marked with superscript ²)
-க³ → ग (ga)        - Voiced version (marked with superscript ³)  
-க⁴ → घ (gha)       - Voiced aspirated (marked with superscript ⁴)
-```
+## Other scripts
 
-This notation allows Tamil to represent the full Sanskrit phoneme inventory while maintaining its traditional character set.
+The same signs mark a sound in every script that has one letter for two: the superscript `²` on a
+consonant, `ʼ` on a vowel or nasal.
 
-## Design Decision: One-way Conversion Only
+| Script | Sounds |
+|---|---|
+| Bengali | व is ব² (ब is ব); short ऎ and ऒ are এʼ and ওʼ |
+| Gujarati | short ऎ and ऒ are એʼ and ઓʼ |
+| Gurmukhi | ष is ਸ਼² (श is ਸ਼); ऋ is ਰਿʼ, and ॠ ऌ ॡ likewise |
+| Takri | ष is the letter of ख with ²; ऋ ॠ ऌ ॡ and ँ have ʼ |
+| Bhaiksuki | ळ is the letter of ल with ²; ॡ is that of ऌ with ʼ |
+| Dogra, Kaithi, Nandinagari, Siddham | the vocalic letters that the script lacks have ʼ |
+| Dogra, Modi, Nandinagari, Thai | ँ is the anusvara with ʼ |
+| Thai | jihvamuliya and upadhmaniya are หํ² and ผํ² |
 
-Extended scripts like Tamil **only support forward conversion** (Tamil → Devanagari) but not reverse conversion (Devanagari → Tamil). This is a deliberate design choice for two reasons:
+Without the signs, a letter is read as it usually sounds: ব is ब. The sign comes between the virama
+and the next consonant, so व्य in Bengali, ব্²য, does not form a conjunct.
 
-### 1. Performance Optimization
-
-Supporting bidirectional conversion with superscripts would require:
-- Using `FxHashMap<String, String>` instead of `FxHashMap<char, char>`
-- Checking multiple character sequences on every character
-- Additional string allocations and comparisons
-
-This would significantly impact performance for all Tamil text processing, even when superscripts aren't used.
-
-### 2. Practical Usage Patterns
-
-In practice:
-- Tamil text with Sanskrit extensions typically flows in one direction (source → hub)
-- The superscript notation is primarily used for Sanskrit texts in Tamil script
-- Native Tamil text doesn't use these extensions and works fine with standard converters
-
-## Technical Implementation
-
-Extended scripts use the `indic_extended_converter.hbs` template which:
-- Uses `FxHashMap<String, String>` for complex multi-character mappings
-- Implements sophisticated forward conversion with superscript support
-- Explicitly blocks reverse conversion with a clear error message
-
-## Future Considerations
-
-If bidirectional conversion becomes necessary for extended scripts, potential solutions include:
-1. Hybrid approach: Use char mappings for common cases, string mappings for superscripts
-2. Separate converters: One optimized for native text, one for Sanskrit extensions
-3. Runtime detection: Choose converter based on presence of superscripts
-
-For now, the one-way conversion limitation is an acceptable trade-off that maintains performance for the common use case while still supporting the full Sanskrit phoneme inventory when needed.
+The order is in `src/modules/script_converter/superscripts.rs`, the letters are in the schemas.

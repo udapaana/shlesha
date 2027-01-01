@@ -107,6 +107,10 @@ mappings:
     MarkAvagraha: "ฯ"       # avagraha (paiyannoi)
     MarkNukta: "๎"         # nukta (yamakkan - rarely used)
     # Thai-specific marks
+    # Shares its letter with another sound; the sign tells them apart, as in Tamil
+    MarkJihvamuliya: "หํ²"
+    MarkUpadhmaniya: "ผํ²"
+    MarkCandrabindu: "ํʼ"
 
   vedic:
     # Vedic accent marks - Thai doesn't have native support, using tone marks
@@ -130,13 +134,6 @@ mappings:
     Digit7: "๗"    # 7
     Digit8: "๘"    # 8
     Digit9: "๙"    # 9
-
-# Written for a sound that has no letter of its own. On input these read as what they usually
-# stand for.
-output_only:
-  MarkJihvamuliya: "หํ"
-  MarkUpadhmaniya: "ผํ"
-  MarkCandrabindu: "ํ"
 
 codegen:
   processor_type: "indic_token_based"

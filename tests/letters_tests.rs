@@ -4,8 +4,8 @@
 //! `letters.tsv`. It does not come from the schemas: the letters of Indic scripts are those of the
 //! names in Unicode, and those of Roman schemes are from their published tables.
 //!
-//! In a cell, the first spelling is the one written and all are read. A spelling in parentheses is
-//! written, but belongs to another token. `-` is a token that the script has no letter for.
+//! In a cell, the first spelling is the one written and all are read. `-` is a token that the script
+//! has no letter for.
 
 use shlesha::modules::hub::{Hub, HubFormat, HubToken, HubTokenSequence, HubTrait};
 use shlesha::modules::registry::SchemaFile;
@@ -68,8 +68,8 @@ fn scripts() -> Vec<Script> {
                 name,
                 token: token(name, script.is_alphabet)
                     .unwrap_or_else(|| panic!("{}: no token {name}", script.name)),
-                written: other.unwrap_or(spellings[0]),
-                read: if other.is_some() { vec![] } else { spellings },
+                written: spellings[0],
+                read: spellings,
             });
         }
     }
@@ -228,26 +228,52 @@ fn may_run_together(script: &Script, first: &str, second: &str) -> bool {
     signs || moved || second == "MarkNukta" || (first == "MarkVirama" && is(second, "Vowel"))
 }
 
+/// A superscript that marks a consonant stands after its vowel sign or virama: க³ and ீ are கீ³,
+/// and க³ with ்ருʼ is க்³ருʼ
+fn joined(first: &Letter, second: &Letter) -> String {
+    let is_sign = second.name.starts_with("VowelSign") || second.name == "MarkVirama";
+    match first.written.strip_suffix(['²', '³', '⁴']) {
+        Some(consonant) if is_sign && first.name.starts_with("Consonant") => {
+            let superscript = &first.written[consonant.len()..];
+            let sign = second.written.chars().next().unwrap().len_utf8();
+            let (sign, rest) = second.written.split_at(sign);
+            format!("{consonant}{sign}{superscript}{rest}")
+        }
+        _ => format!("{}{}", first.written, second.written),
+    }
+}
+
+#[test]
+fn no_two_tokens_are_written_alike() {
+    let mut wrong = Vec::new();
+    for script in scripts() {
+        for (index, first) in script.letters.iter().enumerate() {
+            for second in &script.letters[index + 1..] {
+                if first.written == second.written {
+                    let (script, text) = (script.name, first.written);
+                    wrong.push(format!(
+                        "{script} {text}: {} and {}",
+                        first.name, second.name
+                    ));
+                }
+            }
+        }
+    }
+    report(&wrong);
+}
+
 #[test]
 fn letters_next_to_each_other_keep_apart() {
     let converters = ScriptConverterRegistry::default();
     let mut wrong = Vec::new();
     for script in scripts() {
-        for first in script
-            .letters
-            .iter()
-            .filter(|letter| !letter.read.is_empty())
-        {
-            for second in script
-                .letters
-                .iter()
-                .filter(|letter| !letter.read.is_empty())
-            {
+        for first in script.letters.iter() {
+            for second in script.letters.iter() {
                 if may_run_together(&script, first.name, second.name) {
                     continue;
                 }
                 let pair = [first.token.clone(), second.token.clone()];
-                let text = format!("{}{}", first.written, second.written);
+                let text = joined(first, second);
                 if read(&converters, &script, &text) != pair {
                     wrong.push(format!(
                         "{} {text}: {} {} read",

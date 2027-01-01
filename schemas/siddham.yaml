@@ -38,6 +38,9 @@ mappings:
     VowelSignAi: "𑖹"
     VowelSignOo: "𑖺"
     VowelSignAu: "𑖻"
+    # Shares its letter with another sound; the sign tells them apart, as in Tamil
+    VowelSignL: "𑖿𑖩𑖰ʼ"
+    VowelSignLl: "𑖿𑖩𑖱ʼ"
 
   consonants:
     # Velar stops
@@ -149,12 +152,6 @@ mappings:
     # Siddham mantric symbols
     MarkSiddham: "𑗁"
     MarkSiddhamEnd: "𑗉"
-
-# Written for a sound that has no letter of its own. On input these read as what they usually
-# stand for.
-output_only:
-  VowelSignL: "𑖿𑖩𑖰"
-  VowelSignLl: "𑖿𑖩𑖱"
 
 codegen:
   processor_type: "indic_converter"

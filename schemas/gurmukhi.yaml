@@ -24,6 +24,11 @@ mappings:
     VowelAi: "ਐ"
     VowelOo: "ਓ"
     VowelAu: "ਔ"
+    # Shares its letter with another sound; the sign tells them apart, as in Tamil
+    VowelR: "ਰਿʼ"
+    VowelRr: "ਰੀʼ"
+    VowelL: "ਲਿʼ"
+    VowelLl: "ਲੀʼ"
 
   vowel_signs:
     VowelSignAa: "ਾ"
@@ -35,6 +40,11 @@ mappings:
     VowelSignAi: "ੈ"
     VowelSignOo: "ੋ"
     VowelSignAu: "ੌ"
+    # Shares its letter with another sound; the sign tells them apart, as in Tamil
+    VowelSignR: "੍ਰਿʼ"
+    VowelSignRr: "੍ਰੀʼ"
+    VowelSignL: "੍ਲਿʼ"
+    VowelSignLl: "੍ਲੀʼ"
 
   consonants:
     # Velar
@@ -93,6 +103,8 @@ mappings:
     ConsonantRra: "ੜ"
     ConsonantRrha: "ਢ਼"
     ConsonantYa: "ਯ਼"
+    # Shares its letter with another sound; the sign tells them apart, as in Tamil
+    ConsonantSs: ["ਸ਼²", "ਸ਼²"]
 
   marks:
     MarkAnusvara: ["ਂ", "ੰ"]
@@ -118,19 +130,6 @@ mappings:
     Digit7: "੭"
     Digit8: "੮"
     Digit9: "੯"
-
-# Written for a sound that has no letter of its own. On input these read as what they usually
-# stand for.
-output_only:
-  VowelR: "ਰਿ"
-  VowelRr: "ਰੀ"
-  VowelL: "ਲਿ"
-  VowelLl: "ਲੀ"
-  VowelSignR: "੍ਰਿ"
-  VowelSignRr: "੍ਰੀ"
-  VowelSignL: "੍ਲਿ"
-  VowelSignLl: "੍ਲੀ"
-  ConsonantSs: "ਸ਼"
 
 codegen:
   processor_type: "indic_token_based"

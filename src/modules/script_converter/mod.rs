@@ -363,21 +363,19 @@ impl TokenConverterRegistry {
         // Try direct script name first
         if let Some(&converter_index) = self.script_to_converter.get(script) {
             let converter = &self.converters[converter_index];
+            let lists = |spelling: &str| {
+                let tokens = converter.string_to_tokens(spelling);
+                !tokens.iter().any(HubToken::is_unknown)
+            };
             let tokens = if converter.is_alphabet() {
-                let lists = |accent: &str| {
-                    !converter
-                        .string_to_tokens(accent)
-                        .iter()
-                        .any(HubToken::is_unknown)
-                };
                 converter.string_to_tokens(&detach_accents(input, lists))
             } else {
-                let script = converter.script_name();
-                let tokens = converter.string_to_tokens(&split_ligatures(input, script));
-                if script == "thai" {
-                    thai_signs_after_consonants(tokens)
-                } else {
-                    tokens
+                match converter.script_name() {
+                    "thai" => thai_signs_after_consonants(converter.string_to_tokens(input)),
+                    script if superscripts::has(script) => {
+                        converter.string_to_tokens(&superscripts::before_signs(input, lists))
+                    }
+                    script => converter.string_to_tokens(&split_ligatures(input, script)),
                 }
             };
             return Ok(tokens);
@@ -397,10 +395,12 @@ impl TokenConverterRegistry {
         // Try direct script name first
         if let Some(&converter_index) = self.script_to_converter.get(script) {
             let converter = &self.converters[converter_index];
-            return Ok(if converter.script_name() == "thai" {
-                converter.tokens_to_string(&thai_signs_before_consonants(tokens))
-            } else {
-                converter.tokens_to_string(tokens)
+            return Ok(match converter.script_name() {
+                "thai" => converter.tokens_to_string(&thai_signs_before_consonants(tokens)),
+                script if superscripts::has(script) => {
+                    superscripts::after_signs(converter.tokens_to_string(tokens))
+                }
+                _ => converter.tokens_to_string(tokens),
             });
         }
 
@@ -509,7 +509,9 @@ impl ScriptConverterRegistry {
             return Ok(if schema.is_alphabet() {
                 schema.tokenize(&detach_accents(input, |accent| schema.lists(accent)))
             } else {
-                schema.tokenize(input)
+                schema.tokenize(&superscripts::before_signs(input, |letter| {
+                    schema.lists(letter)
+                }))
             });
         }
 
@@ -568,7 +570,12 @@ impl ScriptConverterRegistry {
         // A schema loaded at run time
         if let Some(schema) = self.runtime_schema(script, schema_registry) {
             let (HubFormat::AlphabetTokens(tokens) | HubFormat::AbugidaTokens(tokens)) = hub_input;
-            return Ok(schema.write(tokens));
+            let output = schema.write(tokens);
+            return Ok(if schema.is_alphabet() {
+                output
+            } else {
+                superscripts::after_signs(output)
+            });
         }
 
         Err(ConverterError::ConversionFailed {
@@ -911,6 +918,7 @@ impl ScriptConverterRegistry {
 pub mod processors;
 pub(crate) mod schema_tokenizer;
 mod spellings;
+mod superscripts;
 use spellings::Spellings;
 
 // Include generated schema-based converters

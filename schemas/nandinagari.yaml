@@ -22,6 +22,9 @@ mappings:
     VowelAi: "𑦫"
     VowelOo: "𑦬"
     VowelAu: "𑦭"
+    # Shares its letter with another sound; the sign tells them apart, as in Tamil
+    VowelL: "𑧉𑧒ʼ"
+    VowelLl: "𑧉𑧓ʼ"
 
   vowel_signs:
     VowelSignAa: "𑧑"
@@ -35,6 +38,9 @@ mappings:
     VowelSignAi: "𑧛"
     VowelSignOo: "𑧜"
     VowelSignAu: "𑧝"
+    # Shares its letter with another sound; the sign tells them apart, as in Tamil
+    VowelSignL: "𑧠𑧉𑧒ʼ"
+    VowelSignLl: "𑧠𑧉𑧓ʼ"
 
   consonants:
     # Velar stops
@@ -94,6 +100,8 @@ mappings:
     MarkVisarga: "𑧟"
     MarkVirama: "𑧠"
     MarkAvagraha: "𑧡"
+    # Shares its letter with another sound; the sign tells them apart, as in Tamil
+    MarkCandrabindu: "𑧞ʼ"
 
   vedic:
     # Using Devanagari Vedic marks as Nandinagari uses them
@@ -132,15 +140,6 @@ mappings:
     # Nandinagari special marks
     MarkGap: "𑧤"  # Gap filler
     MarkHeadstroke: "𑧣"
-
-# Written for a sound that has no letter of its own. On input these read as what they usually
-# stand for.
-output_only:
-  MarkCandrabindu: "𑧞"
-  VowelL: "𑧉𑧒"
-  VowelLl: "𑧉𑧓"
-  VowelSignL: "𑧠𑧉𑧒"
-  VowelSignLl: "𑧠𑧉𑧓"
 
 codegen:
   processor_type: "indic_converter"
