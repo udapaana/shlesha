@@ -40,7 +40,7 @@ fn baraha_vedic_accents() {
     );
     assert_eq!(
         convert("इ॒षे त्वा॑ रा᳚", "devanagari", "baraha"),
-        "iqShe tvA# rA$"
+        "iqShE tvA# rA$"
     );
 }
 

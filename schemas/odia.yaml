@@ -95,6 +95,11 @@ mappings:
     ConsonantRra: ["ଡ଼", "ଡ଼"]
     ConsonantRrha: ["ଢ଼", "ଢ଼"]
     ConsonantYa: "ୟ"
+    ConsonantQa: "କ଼"
+    ConsonantKha: "ଖ଼"
+    ConsonantGha: "ଗ଼"
+    ConsonantZa: "ଜ଼"
+    ConsonantFa: "ଫ଼"
 
   marks:
     MarkAnusvara: "ଂ"

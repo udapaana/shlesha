@@ -17,12 +17,14 @@ mappings:
     VowelUu: "ū"
     VowelR: "ṛ"
     VowelRr: "ṝ"
-    VowelL: "ḷ"
-    VowelEe: "e"
+    VowelL: "ḻ"
+    VowelEe: "ē"
     VowelAi: "ai"
-    VowelOo: "o"
+    VowelO: "o"
+    VowelOo: "ō"
     VowelAu: "au"
     VowelLl: "ḹ"
+    VowelE: "e"
 
   consonants:
     ConsonantK: "k"
@@ -58,7 +60,7 @@ mappings:
     ConsonantSs: "ṣ"
     ConsonantS: "s"
     ConsonantH: "h"
-    ConsonantLl: "ḻ"
+    ConsonantLl: "ḷ"
 
   marks:
     MarkAnusvara: "ṃ"

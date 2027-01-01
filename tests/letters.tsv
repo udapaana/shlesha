@@ -1,0 +1,110 @@
+token	odia	devanagari	bengali	gujarati	tamil	telugu	kannada	malayalam	gurmukhi	sharada	grantha	newa	siddham	bhaiksuki	nandinagari	modi	dogra	kaithi	takri	sinhala	thai	tibetan	iast	iso15919	kolkata	slp1	harvard_kyoto	itrans	velthuis	wx	baraha
+VowelA	ଅ	अ	অ	અ	அ	అ	ಅ	അ	ਅ	𑆃	𑌅	𑐀	𑖀	𑰀	𑦠	𑘀	𑠀	𑂃	𑚀	අ	อ	ཨ	a	a	a	a	a	a	a	a	a
+VowelAa	ଆ	आ	আ	આ	ஆ	ఆ	ಆ	ആ	ਆ	𑆄	𑌆	𑐁	𑖁	𑰁	𑦡	𑘁	𑠁	𑂄	𑚁	ආ	อา	ཨཱ	ā	ā	ā	A	A	aa A	aa A	A	A aa
+VowelI	ଇ	इ	ই	ઇ	இ	ఇ	ಇ	ഇ	ਇ	𑆅	𑌇	𑐂	𑖂	𑰂	𑦢	𑘂	𑠂	𑂅	𑚂	ඉ	อิ	ཨི	i	i	i	i	i	i	i	i	i
+VowelIi	ଈ	ई	ঈ	ઈ	ஈ	ఈ	ಈ	ഈ	ਈ	𑆆	𑌈	𑐃	𑖃	𑰃	𑦣	𑘃	𑠃	𑂆	𑚃	ඊ	อี	ཨཱི	ī	ī	ī	I	I	ii I ee	ii I	I	I ee
+VowelU	ଉ	उ	উ	ઉ	உ	ఉ	ಉ	ഉ	ਉ	𑆇	𑌉	𑐄	𑖄	𑰄	𑦤	𑘄	𑠄	𑂇	𑚄	උ	อุ	ཨུ	u	u	u	u	u	u	u	u	u
+VowelUu	ଊ	ऊ	ঊ	ઊ	ஊ	ఊ	ಊ	ഊ	ਊ	𑆈	𑌊	𑐅	𑖅	𑰅	𑦥	𑘅	𑠅	𑂈	𑚅	ඌ	อู	ཨཱུ	ū	ū	ū	U	U	uu U	uu U	U	U oo
+VowelR	ଋ	ऋ	ঋ	ઋ	ருʼ	ఋ	ಋ	ഋ	(ਰਿ)	𑆉	𑌋	𑐆	𑖆	𑰆	𑦦	𑘆	(𑠤𑠭)	(𑂩𑂱)	(𑚤𑚮)	ඍ	ฤ	རྀ	ṛ	r̥	ṛ	f	R	RRi R^i	.r	q	Ru ~ru
+VowelRr	ୠ	ॠ	ৠ	ૠ	ரூʼ	ౠ	ೠ	ൠ	(ਰੀ)	𑆊	𑍠	𑐇	𑖇	𑰇	𑦧	𑘇	(𑠤𑠮)	(𑂩𑂲)	(𑚤𑚯)	ඎ	ฤๅ	རཱྀ	ṝ	r̥̄	ṝ	F	RR r̥̄	RRI R^I	.R .rr	Q	RU ~rU
+VowelL	ଌ	ऌ	ঌ	ઌ	லுʼ	ఌ	ಌ	ഌ	(ਲਿ)	𑆋	𑌌	𑐈	𑖈	𑰈	(𑧉𑧒)	𑘈	(𑠥𑠭)	(𑂪𑂱)	(𑚥𑚮)	ඏ	ฦ	ལྀ	ḷ	l̥	ḻ	x	lR	LLi L^i	.l	L	~lu
+VowelLl	ୡ	ॡ	ৡ	ૡ	லூʼ	ౡ	ೡ	ൡ	(ਲੀ)	𑆌	𑍡	𑐉	𑖉	(𑰈)	(𑧉𑧓)	𑘉	(𑠥𑠮)	(𑂪𑂲)	(𑚥𑚯)	ඐ	ฦๅ	ལཱྀ	ḹ	l̥̄	ḹ	X	lRR l̥̄	LLI L^I	.L .ll	LV	~lU
+VowelE	-	ऎ	(এ)	(એ)	எ	ఎ	ಎ	എ	-	-	-	-	-	-	-	-	-	-	-	එ	-	-	-	e	e	e1	-	-	-	-	e
+VowelEe	ଏ	ए	এ	એ	ஏ	ఏ	ಏ	ഏ	ਏ	𑆍	𑌏	𑐊	𑖊	𑰊	𑦪	𑘊	𑠆	𑂉	𑚆	ඒ	เอ	ཨེ	e	ē	ē	e	e	e	e	e	E
+VowelAi	ଐ	ऐ	ঐ	ઐ	ஐ	ఐ	ಐ	ഐ	ਐ	𑆎	𑌐	𑐋	𑖋	𑰋	𑦫	𑘋	𑠇	𑂊	𑚇	ඓ	ไอ	ཨཻ	ai	ai	ai	E	ai	ai	ai	E	ai
+VowelO	-	ऒ	(ও)	(ઓ)	ஒ	ఒ	ಒ	ഒ	-	-	-	-	-	-	-	-	-	-	-	ඔ	-	-	-	o	o	o1	-	-	-	-	o
+VowelOo	ଓ	ओ	ও	ઓ	ஓ	ఓ	ಓ	ഓ	ਓ	𑆏	𑌓	𑐌	𑖌	𑰌	𑦬	𑘌	𑠈	𑂋	𑚈	ඕ	โอ	ཨོ	o	ō	ō	o	o	o	o	o	O
+VowelAu	ଔ	औ	ঔ	ઔ	ஔ	ఔ	ಔ	ഔ	ਔ	𑆐	𑌔	𑐍	𑖍	𑰍	𑦭	𑘍	𑠉	𑂌	𑚉	ඖ	เอา	ཨཽ	au	au	au	O	au	au	au	O	au ou
+VowelSignAa	ା	ा	া	ા	ா	ా	ಾ	ാ	ਾ	𑆳	𑌾	𑐵	𑖯	𑰯	𑧑	𑘰	𑠬	𑂰	𑚭	ා	า	ཱ	-	-	-	-	-	-	-	-	-
+VowelSignI	ି	ि	ি	િ	ி	ి	ಿ	ി	ਿ	𑆴	𑌿	𑐶	𑖰	𑰰	𑧒	𑘱	𑠭	𑂱	𑚮	ි	ิ	ི	-	-	-	-	-	-	-	-	-
+VowelSignIi	ୀ	ी	ী	ી	ீ	ీ	ೀ	ീ	ੀ	𑆵	𑍀	𑐷	𑖱	𑰱	𑧓	𑘲	𑠮	𑂲	𑚯	ී	ี	ཱི	-	-	-	-	-	-	-	-	-
+VowelSignU	ୁ	ु	ু	ુ	ு	ు	ು	ു	ੁ	𑆶	𑍁	𑐸	𑖲	𑰲	𑧔	𑘳	𑠯	𑂳	𑚰	ු	ุ	ུ	-	-	-	-	-	-	-	-	-
+VowelSignUu	ୂ	ू	ূ	ૂ	ூ	ూ	ೂ	ൂ	ੂ	𑆷	𑍂	𑐹	𑖳	𑰳	𑧕	𑘴	𑠰	𑂴	𑚱	ූ	ู	ཱུ	-	-	-	-	-	-	-	-	-
+VowelSignR	ୃ	ृ	ৃ	ૃ	்ருʼ	ృ	ೃ	ൃ	(੍ਰਿ)	𑆸	𑍃	𑐺	𑖴	𑰴	𑧖	𑘵	𑠱	𑃂	(𑚶𑚤𑚮)	ෘ	ฺฤ	ྲྀ	-	-	-	-	-	-	-	-	-
+VowelSignRr	ୄ	ॄ	ৄ	ૄ	்ரூʼ	ౄ	ೄ	ൄ	(੍ਰੀ)	𑆹	𑍄	𑐻	𑖵	𑰵	𑧗	𑘶	𑠲	(𑂹𑂩𑂲)	(𑚶𑚤𑚯)	ෲ	ฺฤๅ	ྲཱྀ	-	-	-	-	-	-	-	-	-
+VowelSignL	ୢ	ॢ	ৢ	ૢ	்லுʼ	ౢ	ೢ	ൢ	(੍ਲਿ)	𑆺	𑍢	𑐼	(𑖿𑖩𑖰)	𑰶	(𑧠𑧉𑧒)	𑘷	(𑠹𑠥𑠭)	(𑂹𑂪𑂱)	(𑚶𑚥𑚮)	ෟ	ฺฦ	ླྀ	-	-	-	-	-	-	-	-	-
+VowelSignLl	ୣ	ॣ	ৣ	ૣ	்லூʼ	ౣ	ೣ	ൣ	(੍ਲੀ)	𑆻	𑍣	𑐽	(𑖿𑖩𑖱)	(𑰶)	(𑧠𑧉𑧓)	𑘸	(𑠹𑠥𑠮)	(𑂹𑂪𑂲)	(𑚶𑚥𑚯)	ෳ	ฺฦๅ	ླཱྀ	-	-	-	-	-	-	-	-	-
+VowelSignE	-	ॆ	(ে)	(ે)	ெ	ె	ೆ	െ	-	-	-	-	-	-	-	-	-	-	-	ෙ	-	-	-	-	-	-	-	-	-	-	-
+VowelSignEe	େ	े	ে	ે	ே	ే	ೇ	േ	ੇ	𑆼	𑍇	𑐾	𑖸	𑰸	𑧚	𑘹	𑠳	𑂵	𑚲	ේ	เ	ེ	-	-	-	-	-	-	-	-	-
+VowelSignAi	ୈ	ै	ৈ	ૈ	ை	ై	ೈ	ൈ	ੈ	𑆽	𑍈	𑐿	𑖹	𑰹	𑧛	𑘺	𑠴	𑂶	𑚳	ෛ	ไ	ཻ	-	-	-	-	-	-	-	-	-
+VowelSignO	-	ॊ	(ো)	(ો)	ொ	ొ	ೊ	ൊ	-	-	-	-	-	-	-	-	-	-	-	ො	-	-	-	-	-	-	-	-	-	-	-
+VowelSignOo	ୋ	ो	ো	ો	ோ	ో	ೋ	ോ	ੋ	𑆾	𑍋	𑑀	𑖺	𑰺	𑧜	𑘻	𑠵	𑂷	𑚴	ෝ	โ	ོ	-	-	-	-	-	-	-	-	-
+VowelSignAu	ୌ	ौ	ৌ	ૌ	ௌ	ౌ	ೌ	ൗ ൌ	ੌ	𑆿	𑍌	𑑁	𑖻	𑰻	𑧝	𑘼	𑠶	𑂸	𑚵	ෞ	เา	ཽ	-	-	-	-	-	-	-	-	-
+ConsonantK	କ	क	ক	ક	க	క	ಕ	ക	ਕ	𑆑	𑌕	𑐎	𑖎	𑰎	𑦮	𑘎	𑠊	𑂍	𑚊	ක	ก	ཀ	k	k	k	k	k	k	k	k	k
+ConsonantKh	ଖ	ख	খ	ખ	க²	ఖ	ಖ	ഖ	ਖ	𑆒	𑌖	𑐏	𑖏	𑰏	𑦯	𑘏	𑠋	𑂎	𑚋	ඛ	ข	ཁ	kh	kh	kh	K	kh	kh	kh K	K	K kh
+ConsonantG	ଗ	ग	গ	ગ	க³	గ	ಗ	ഗ	ਗ	𑆓	𑌗	𑐐	𑖐	𑰐	𑦰	𑘐	𑠌	𑂏	𑚌	ග	ค	ག	g	g	g	g	g	g	g	g	g
+ConsonantGh	ଘ	घ	ঘ	ઘ	க⁴	ఘ	ಘ	ഘ	ਘ	𑆔	𑌘	𑐑	𑖑	𑰑	𑦱	𑘑	𑠍	𑂐	𑚍	ඝ	ฆ	གྷ	gh	gh	gh	G	gh	gh	gh G	G	G gh
+ConsonantNg	ଙ	ङ	ঙ	ઙ	ங	ఙ	ಙ	ങ	ਙ	𑆕	𑌙	𑐒	𑖒	𑰒	𑦲	𑘒	𑠎	𑂑	𑚎	ඞ	ง	ང	ṅ	ṅ	ṅ	N	G	~N N^	"n	f	~g
+ConsonantC	ଚ	च	চ	ચ	ச	చ	ಚ	ച	ਚ	𑆖	𑌚	𑐔	𑖓	𑰓	𑦳	𑘓	𑠏	𑂒	𑚏	ච	จ	ཙ	c	c	c	c	c	ch c	c	c	c ch
+ConsonantCh	ଛ	छ	ছ	છ	ச²	ఛ	ಛ	ഛ	ਛ	𑆗	𑌛	𑐕	𑖔	𑰔	𑦴	𑘔	𑠐	𑂓	𑚐	ඡ	ฉ	ཚ	ch	ch	ch	C	ch	Ch chh	ch C	C	C Ch
+ConsonantJ	ଜ	ज	জ	જ	ஜ	జ	ಜ	ജ	ਜ	𑆘	𑌜	𑐖	𑖕	𑰕	𑦵	𑘕	𑠑	𑂔	𑚑	ජ	ช	ཛ	j	j	j	j	j	j	j	j	j
+ConsonantJh	ଝ	झ	ঝ	ઝ	ஜ²	ఝ	ಝ	ഝ	ਝ	𑆙	𑌝	𑐗	𑖖	𑰖	𑦶	𑘖	𑠒	𑂕	𑚒	ඣ	ฌ	ཛྷ	jh	jh	jh	J	jh	jh	jh J	J	J jh
+ConsonantNy	ଞ	ञ	ঞ	ઞ	ஞ	ఞ	ಞ	ഞ	ਞ	𑆚	𑌞	𑐘	𑖗	𑰗	𑦷	𑘗	𑠓	𑂖	𑚓	ඤ	ญ	ཉ	ñ	ñ	ñ	Y	J	~n JN	~n	F	~j
+ConsonantT	ଟ	ट	ট	ટ	ட	ట	ಟ	ട	ਟ	𑆛	𑌟	𑐚	𑖘	𑰘	𑦸	𑘘	𑠔	𑂗	𑚔	ට	ฏ	ཊ	ṭ	ṭ	ṭ	w	T	T	.t	t	T
+ConsonantTh	ଠ	ठ	ঠ	ઠ	ட²	ఠ	ಠ	ഠ	ਠ	𑆜	𑌠	𑐛	𑖙	𑰙	𑦹	𑘙	𑠕	𑂘	𑚕	ඨ	ฐ	ཋ	ṭh	ṭh	ṭh	W	Th	Th	.th .T	T	Th
+ConsonantD	ଡ	ड	ড	ડ	ட³	డ	ಡ	ഡ	ਡ	𑆝	𑌡	𑐜	𑖚	𑰚	𑦺	𑘚	𑠖	𑂙	𑚖	ඩ	ฑ	ཌ	ḍ	ḍ	ḍ	q	D	D	.d	d	D
+ConsonantDh	ଢ	ढ	ঢ	ઢ	ட⁴	ఢ	ಢ	ഢ	ਢ	𑆞	𑌢	𑐝	𑖛	𑰛	𑦻	𑘛	𑠗	𑂛	𑚗	ඪ	ฒ	ཌྷ	ḍh	ḍh	ḍh	Q	Dh	Dh	.dh .D	D	Dh
+ConsonantN	ଣ	ण	ণ	ણ	ண	ణ	ಣ	ണ	ਣ	𑆟	𑌣	𑐞	𑖜	𑰜	𑦼	𑘜	𑠘	𑂝	𑚘	ණ	ณ	ཎ	ṇ	ṇ	ṇ	R	N	N	.n	N	N
+ConsonantTt	ତ	त	ত	ત	த	త	ತ	ത	ਤ	𑆠	𑌤	𑐟	𑖝	𑰝	𑦽	𑘝	𑠙	𑂞	𑚙	ත	ต	ཏ	t	t	t	t	t	t	t	w	t
+ConsonantTth	ଥ	थ	থ	થ	த²	థ	ಥ	ഥ	ਥ	𑆡	𑌥	𑐠	𑖞	𑰞	𑦾	𑘞	𑠚	𑂟	𑚚	ථ	ถ	ཐ	th	th	th	T	th	th	th T	W	th
+ConsonantDd	ଦ	द	দ	દ	த³	ద	ದ	ദ	ਦ	𑆢	𑌦	𑐡	𑖟	𑰟	𑦿	𑘟	𑠛	𑂠	𑚛	ද	ท	ད	d	d	d	d	d	d	d	x	d
+ConsonantDdh	ଧ	ध	ধ	ધ	த⁴	ధ	ಧ	ധ	ਧ	𑆣	𑌧	𑐢	𑖠	𑰠	𑧀	𑘠	𑠜	𑂡	𑚜	ධ	ธ	དྷ	dh	dh	dh	D	dh	dh	dh D	X	dh
+ConsonantNn	ନ	न	ন	ન	ந	న	ನ	ന	ਨ	𑆤	𑌨	𑐣	𑖡	𑰡	𑧁	𑘡	𑠝	𑂢	𑚝	න	น	ན	n	n	n	n	n	n	n	n	n
+ConsonantP	ପ	प	প	પ	ப	ప	ಪ	പ	ਪ	𑆥	𑌪	𑐥	𑖢	𑰢	𑧂	𑘢	𑠞	𑂣	𑚞	ප	ป	པ	p	p	p	p	p	p	p	p	p
+ConsonantPh	ଫ	फ	ফ	ફ	ப²	ఫ	ಫ	ഫ	ਫ	𑆦	𑌫	𑐦	𑖣	𑰣	𑧃	𑘣	𑠟	𑂤	𑚟	ඵ	ผ	ཕ	ph	ph	ph	P	ph	ph	ph P	P	P ph
+ConsonantB	ବ	ब	ব	બ	ப³	బ	ಬ	ബ	ਬ	𑆧	𑌬	𑐧	𑖤	𑰤	𑧄	𑘤	𑠠	𑂥	𑚠	බ	พ	བ	b	b	b	b	b	b	b	b	b
+ConsonantBh	ଭ	भ	ভ	ભ	ப⁴	భ	ಭ	ഭ	ਭ	𑆨	𑌭	𑐨	𑖥	𑰥	𑧅	𑘥	𑠡	𑂦	𑚡	භ	ภ	བྷ	bh	bh	bh	B	bh	bh	bh B	B	B bh
+ConsonantM	ମ	म	ম	મ	ம	మ	ಮ	മ	ਮ	𑆩	𑌮	𑐩	𑖦	𑰦	𑧆	𑘦	𑠢	𑂧	𑚢	ම	ม	མ	m	m	m	m	m	m	m	m	m
+ConsonantY	ଯ	य	য	ય	ய	య	ಯ	യ	ਯ	𑆪	𑌯	𑐫	𑖧	𑰧	𑧇	𑘧	𑠣	𑂨	𑚣	ය	ย	ཡ	y	y	y	y	y	y	y	y	y
+ConsonantR	ର	र	র	ર	ர	ర	ರ	ര	ਰ	𑆫	𑌰	𑐬	𑖨	𑰨	𑧈	𑘨	𑠤	𑂩	𑚤	ර	ร	ར	r	r	r	r	r	r	r	r	r
+ConsonantL	ଲ	ल	ল	લ	ல	ల	ಲ	ല	ਲ	𑆬	𑌲	𑐮	𑖩	𑰩	𑧉	𑘩	𑠥	𑂪	𑚥	ල	ล	ལ	l	l	l	l	l	l	l	l	l
+ConsonantV	ୱ ଵ	व	(ব)	વ	வ	వ	ವ	വ	ਵ	𑆮	𑌵	𑐰	𑖪	𑰪	𑧊	𑘪	𑠦	𑂫	𑚦	ව	ว	ཝ	v	v	v	v	v	v w	v	v	v w
+ConsonantLl	ଳ	ळ	ল়	ળ	ள ழ	ళ	ಳ	ള	ਲ਼ ਲ਼	𑆭	𑌳	𑐮𑑆	𑖩𑗀	(𑰩)	𑧏	𑘯	𑠥𑠺	𑂪𑂺	𑚥𑚷	ළ	ฬ	ལ༹	ḻ	ḷ ḻ	ḷ	L	L	L	L	lY	L
+ConsonantSh	ଶ	श	শ	શ	ஶ	శ	ಶ	ശ	ਸ਼ ਸ਼	𑆯	𑌶	𑐱	𑖫	𑰫	𑧋	𑘫	𑠧	𑂬	𑚧	ශ	ศ	ཤ	ś	ś	ś	S	z	sh	"s	S	S sh
+ConsonantSs	ଷ	ष	ষ	ષ	ஷ	ష	ಷ	ഷ	(ਸ਼)	𑆰	𑌷	𑐲	𑖬	𑰬	𑧌	𑘬	𑠨	𑂭	(𑚋)	ෂ	ษ	ཥ	ṣ	ṣ	ṣ	z	S	Sh shh	.s	R	Sh
+ConsonantS	ସ	स	স	સ	ஸ	స	ಸ	സ	ਸ	𑆱	𑌸	𑐳	𑖭	𑰭	𑧍	𑘭	𑠩	𑂮	𑚨	ස	ส	ས	s	s	s	s	s	s	s	s	s
+ConsonantH	ହ	ह	হ	હ	ஹ	హ	ಹ	ഹ	ਹ	𑆲	𑌹	𑐴	𑖮	𑰮	𑧎	𑘮	𑠪	𑂯	𑚩	හ	ห	ཧ	h	h	h	h	h	h	h	h	h ~h
+ConsonantFa	ଫ଼	फ़ फ़	ফ়	ફ઼	-	ఫ఼	ಫ಼	-	ਫ਼ ਫ਼	𑆦𑇊	𑌫𑌼	𑐦𑑆	𑖣𑗀	-	-	-	𑠟𑠺	𑂤𑂺	𑚟𑚷	-	ผ๎	ཕ༹	-	f	-	-	-	f	-	-	f Px
+ConsonantGha	ଗ଼	ग़ ग़	গ়	ગ઼	-	గ఼	ಗ಼	-	ਗ਼ ਗ਼	𑆓𑇊	𑌗𑌼	𑐐𑑆	𑖐𑗀	-	-	-	𑠌𑠺	𑂏𑂺	𑚌𑚷	-	ค๎	ག༹	-	ġ	-	-	-	G	-	-	gx
+ConsonantKha	ଖ଼	ख़ ख़	খ়	ખ઼	-	ఖ఼	ಖ಼	-	ਖ਼ ਖ਼	𑆒𑇊	𑌖𑌼	𑐏𑑆	𑖏𑗀	-	-	-	𑠋𑠺	𑂎𑂺	𑚋𑚷	-	ข๎	ཁ༹	-	ḵ	-	-	-	K	-	-	Kx
+ConsonantQa	କ଼	क़ क़	ক়	ક઼	-	క఼	ಕ಼	-	ਕ਼	𑆑𑇊	𑌕𑌼	𑐎𑑆	𑖎𑗀	-	-	-	𑠊𑠺	𑂍𑂺	𑚊𑚷	-	ก๎	ཀ༹	-	q	-	-	-	q	-	-	kx
+ConsonantRra	ଡ଼ ଡ଼	ड़ ड़	ড় ড়	ડ઼	-	డ఼	ಡ಼	-	ੜ	𑆝𑇊	𑌡𑌼	𑐜𑑆	𑖚𑗀	-	-	-	𑠖𑠺	𑂚 𑂚	𑚪	-	ฑ๎	ཌ༹	-	ṛ	-	-	-	.D R	-	-	Dx
+ConsonantRrha	ଢ଼ ଢ଼	ढ़ ढ़	ঢ় ঢ়	ઢ઼	-	ఢ఼	ಢ಼	-	ਢ਼	𑆞𑇊	𑌢𑌼	𑐝𑑆	𑖛𑗀	-	-	-	𑠗𑠺	𑂜 𑂜	𑚗𑚷	-	ฒ๎	ཌྷ༹	-	ṛh	-	-	-	.Dh Rh	-	-	Dhx
+ConsonantYa	ୟ	य़ य़	য় য়	ય઼	-	య఼	ಯ಼	-	ਯ਼	𑆪𑇊	𑌯𑌼	𑐫𑑆	𑖧𑗀	-	-	-	𑠣𑠺	𑂨𑂺	𑚣𑚷	-	ย๎	ཡ༹	-	ẏ	-	-	-	-	-	-	Y yx
+ConsonantZa	ଜ଼	ज़ ज़	জ়	જ઼	-	జ఼	ಜ಼	-	ਜ਼ ਜ਼	𑆘𑇊	𑌜𑌼	𑐖𑑆	𑖕𑗀	-	-	-	𑠑𑠺	𑂔𑂺	𑚑𑚷	-	ช๎	ཛ༹	-	z	-	-	-	z	-	-	z jx
+MarkAnusvara	ଂ	ं	ং	ં	ஂ	ం	ಂ	ം	ਂ ੰ	𑆁	𑌂	𑑄	𑖽	𑰽	𑧞	𑘽	𑠷	𑂁	𑚫	ං	ํ	ཾ	ṁ ṃ	ṁ	ṃ	M	M	M .n .m	.m	M	M m~
+MarkVisarga	ଃ	ः	ঃ	ઃ	ஃ	ః	ಃ	ഃ	ਃ	𑆂	𑌃	𑑅	𑖾	𑰾	𑧟	𑘾	𑠸	𑂂	𑚬	ඃ	ะ	ཿ	ḥ	ḥ	ḥ	H	H	H	.h	H	H
+MarkCandrabindu	ଁ	ँ	ঁ	ઁ	-	ఁ	ಁ	ഁ	ਁ	𑆀	𑌁	𑑃	𑖼	𑰼	(𑧞)	(𑘽)	(𑠷)	𑂀	(𑚫)	ඁ	(ํ)	ྃ	m̐	m̐	m̐	~	.N	.N	~m /	z	~M ~m
+MarkVirama	୍	्	্	્	்	్	್	്	੍	𑇀	𑍍	𑑂	𑖿	𑰿	𑧠	𑘿	𑠹	𑂹	𑚶	්	ฺ ์	྄	-	-	-	-	-	-	-	-	-
+MarkAvagraha	ଽ	ऽ	ঽ	ઽ	-	ఽ	ಽ ऽ	ഽ	-	𑇁	𑌽	𑑇	-	𑱀	𑧡	-	-	-	-	-	ฯ	྅	'	'	'	`	'	.a	.a	Z	& ~ @av
+MarkNukta	଼	़	়	઼	-	఼	಼	-	਼	𑇊	𑌼	𑑆	𑗀	-	-	-	𑠺	𑂺	𑚷	-	๎	༹	-	-	-	-	-	-	-	-	-
+MarkVerticalLineAbove	॑	॑	॑	॑	॑	॑	॑	॑	॑	॑	॑	॑	॑	॑	॑	॑	॑	॑	॑	॑	่	॑	́ ̍	́ ̍	́ ̍	/	/	'	'	'	#
+MarkLineBelow	॒	॒	॒	॒	॒	॒	॒	॒	॒	॒	॒	॒	॒	॒	॒	॒	॒	॒	॒	॒	้	॒	̱ ̠	̱ ̠	̱ ̠	\ \\	_	_	_	_	q ~q
+MarkDoubleVerticalAbove	᳚	᳚	᳚	᳚	᳚	᳚	᳚	᳚	᳚	᳚	᳚	᳚	᳚	᳚	᳚	᳚	᳚	᳚	᳚	᳚	๋	᳚	́̀	́̀	́̀	^^	~	'' ~	'' ~	~	$
+MarkTripleVerticalAbove	᳛	᳛	᳛	᳛	᳛	᳛	᳛	᳛	᳛	᳛	᳛ ᳛᳛	᳛ ᳛᳛	᳛	᳛ ᳛᳛	᳛ ᳛᳛	᳛ ᳛᳛	᳛ ᳛᳛	᳛ ᳛᳛	᳛ ᳛᳛	᳛	๋๋	᳛	́̀̀	́̀̀	́̀̀	^^^	~~	''' ~~	''' ~~	~~	-
+MarkJihvamuliya	-	-	-	-	-	-	ೱ	-	-	𑇂	-	𑑠	-	-	-	-	-	-	-	-	(หํ)	ྈ	-	-	-	-	-	-	-	-	-
+MarkUpadhmaniya	-	-	-	-	-	-	ೲ	-	-	𑇃	-	𑑡	-	-	-	-	-	-	-	-	(ผํ)	ྉ	-	-	-	-	-	-	-	-	-
+MarkSvarita	-	-	-	-	-	-	॓	-	-	-	-	-	-	-	-	-	-	-	-	-	๊	-	̀	-	̀	^	^	^	^	^	qq
+MarkKampa	-	-	-	-	-	-	-	-	-	᳐	᳐	᳐	᳐	᳐	᳐	᳐	᳐	᳐	᳐	-	-	-	-	-	-	-	-	-	-	-	-
+MarkPrachaya	-	-	-	-	-	-	-	-	-	᳒	᳒	᳒	᳒	᳒	᳒	᳒	᳒	᳒	᳒	-	-	-	-	-	-	-	-	-	-	-	-
+MarkNihshvasa	-	-	-	-	-	-	-	-	-	᳓	᳓	᳓	᳓	᳓	᳓	᳓	᳓	᳓	᳓	-	-	-	-	-	-	-	-	-	-	-	-
+MarkYajurDirghaSvarita	-	-	-	-	-	-	-	-	-	᳜	᳜	᳜	᳜	᳜	᳜	᳜	᳜	᳜	᳜	-	-	-	-	-	-	-	-	-	-	-	-
+MarkRigPushpika	-	-	-	-	-	-	-	-	-	ᳩ	ᳩ	ᳩ	ᳩ	ᳩ	ᳩ	ᳩ	ᳩ	ᳩ	ᳩ	-	-	-	-	-	-	-	-	-	-	-	-
+MarkSamaAryamana	-	-	-	-	-	-	-	-	-	ᳲ	ᳲ	ᳲ	ᳲ	ᳲ	ᳲ	ᳲ	ᳲ	ᳲ	ᳲ	-	-	-	-	-	-	-	-	-	-	-	-
+MarkSamaVairaja	-	-	-	-	-	-	-	-	-	ᳳ	ᳳ	ᳳ	ᳳ	ᳳ	ᳳ	ᳳ	ᳳ	ᳳ	ᳳ	-	-	-	-	-	-	-	-	-	-	-	-
+MarkPluta	-	-	-	-	-	-	-	-	-	-	𑍝	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+MarkSiddham	-	-	-	-	-	-	-	-	-	-	-	-	𑗁	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+MarkSiddhamEnd	-	-	-	-	-	-	-	-	-	-	-	-	𑗉	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+MarkHeadstroke	-	-	-	-	-	-	-	-	-	-	-	-	-	-	𑧣	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+MarkGap	-	-	-	-	-	-	-	-	-	-	-	-	-	-	𑧤	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+OmSymbol	-	-	-	-	-	-	-	-	-	𑇄	𑍐	𑑉	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+Digit0	୦	०	০	૦	௦	౦	೦	൦	੦	𑇐	௦	𑑐	0	𑱐	೦	𑙐	०	०	𑛀	0 ෦	๐	༠	0	0	0	0	0	0	0	0	0
+Digit1	୧	१	১	૧	௧	౧	೧	൧	੧	𑇑	௧	𑑑	1	𑱑	೧	𑙑	१	१	𑛁	1 ෧	๑	༡	1	1	1	1	1	1	1	1	1
+Digit2	୨	२	২	૨	௨	౨	೨	൨	੨	𑇒	௨	𑑒	2	𑱒	೨	𑙒	२	२	𑛂	2 ෨	๒	༢	2	2	2	2	2	2	2	2	2
+Digit3	୩	३	৩	૩	௩	౩	೩	൩	੩	𑇓	௩	𑑓	3	𑱓	೩	𑙓	३	३	𑛃	3 ෩	๓	༣	3	3	3	3	3	3	3	3	3
+Digit4	୪	४	৪	૪	௪	౪	೪	൪	੪	𑇔	௪	𑑔	4	𑱔	೪	𑙔	४	४	𑛄	4 ෪	๔	༤	4	4	4	4	4	4	4	4	4
+Digit5	୫	५	৫	૫	௫	౫	೫	൫	੫	𑇕	௫	𑑕	5	𑱕	೫	𑙕	५	५	𑛅	5 ෫	๕	༥	5	5	5	5	5	5	5	5	5
+Digit6	୬	६	৬	૬	௬	౬	೬	൬	੬	𑇖	௬	𑑖	6	𑱖	೬	𑙖	६	६	𑛆	6 ෬	๖	༦	6	6	6	6	6	6	6	6	6
+Digit7	୭	७	৭	૭	௭	౭	೭	൭	੭	𑇗	௭	𑑗	7	𑱗	೭	𑙗	७	७	𑛇	7 ෭	๗	༧	7	7	7	7	7	7	7	7	7
+Digit8	୮	८	৮	૮	௮	౮	೮	൮	੮	𑇘	௮	𑑘	8	𑱘	೮	𑙘	८	८	𑛈	8 ෮	๘	༨	8	8	8	8	8	8	8	8	8
+Digit9	୯	९	৯	૯	௯	౯	೯	൯	੯	𑇙	௯	𑑙	9	𑱙	೯	𑙙	९	९	𑛉	9 ෯	๙	༩	9	9	9	9	9	9	9	9	9

@@ -44,7 +44,7 @@ fn letters_with_several_forms_are_read() {
             "അവൻ കാൽ അവൾ ധർമ്മം",
             "malayalam",
             "iso15919",
-            "avan kāl avaḻ dharmmaṁ",
+            "avan kāl avaḷ dharmmaṁ",
         ),
         ("സൌ സൗ", "malayalam", "iast", "sau sau"),
         ("ਪੰਜਾਬੀ", "gurmukhi", "iso15919", "paṁjābī"),

@@ -75,14 +75,14 @@ mappings:
     ConsonantSs: ष
     ConsonantS: स
     ConsonantH: ह
-    ConsonantQa: क़
-    ConsonantZa: ज़
-    ConsonantFa: फ़
-    ConsonantGha: ग़
-    ConsonantKha: ख़
-    ConsonantRra: ड़
-    ConsonantRrha: ढ़
-    ConsonantYa: य़
+    ConsonantQa: ["क़", "क़"]
+    ConsonantZa: ["ज़", "ज़"]
+    ConsonantFa: ["फ़", "फ़"]
+    ConsonantGha: ["ग़", "ग़"]
+    ConsonantKha: ["ख़", "ख़"]
+    ConsonantRra: ["ड़", "ड़"]
+    ConsonantRrha: ["ढ़", "ढ़"]
+    ConsonantYa: ["य़", "य़"]
   marks:
     MarkAnusvara: ं
     MarkVisarga: ः

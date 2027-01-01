@@ -156,6 +156,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     assert_eq!(shlesha.transliterate("kaate", "my_scheme", "devanagari")?, "काटे");
     assert_eq!(shlesha.transliterate("kaathe", "my_scheme", "telugu")?, "కాతే");
 
+    assert_eq!(shlesha.transliterate("काटे", "devanagari", "my_scheme")?, "kaate");
+
     let info = shlesha.get_schema_info("my_scheme").unwrap();
     assert!(info.is_runtime_loaded);
 
@@ -164,7 +166,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-Text can be converted from such a scheme to the built-in scripts, but not yet to it.
+Text converts from such a scheme and to it. A sound that the scheme has no spelling for is written as
+the name of its token, as in [What a script cannot write](#what-a-script-cannot-write).
 
 The names of the tokens are those in the schemas in [`schemas/`](schemas): `ConsonantT`, `Th`, `D`,
 `Dh` and `N` are the retroflex consonants, `ConsonantTt`, `Tth`, `Dd`, `Ddh` and `Nn` the dental
@@ -178,8 +181,11 @@ ones, and `VowelE` and `VowelO` are short, `VowelEe` and `VowelOo` long.
 | Remove one, or all | `remove_schema(name)`, `clear_runtime_schemas()` | `removeSchema(name)`, `clearRuntimeSchemas()` |
 
 To add a script to the library itself, put its schema in `schemas/` and build: `build.rs` makes a
-converter of every schema that has one of the two targets. Such a schema can also have a section
-`output_only`, for sounds that are written with the letter of another, like v in Bengali.
+converter of every schema that has one of the two targets. Add its letters to `tests/letters.tsv`
+too: the tests compare each script with that table, from text to tokens and from tokens to text.
+
+Any schema can have a section `output_only`, for sounds that are written with the letter of another,
+like v in Bengali.
 
 ## How it works
 

@@ -89,6 +89,14 @@ mappings:
     # Aspirate
     ConsonantH: "𑖮"
     ConsonantLl: "𑖩𑗀"
+    ConsonantQa: "𑖎𑗀"
+    ConsonantKha: "𑖏𑗀"
+    ConsonantGha: "𑖐𑗀"
+    ConsonantZa: "𑖕𑗀"
+    ConsonantRra: "𑖚𑗀"
+    ConsonantRrha: "𑖛𑗀"
+    ConsonantFa: "𑖣𑗀"
+    ConsonantYa: "𑖧𑗀"
     
     # Retroflex liquid
     # ConsonantLl: (no distinct character in Siddham)

@@ -1,6 +1,7 @@
 use crate::modules::core::unknown_handler::{TransliterationMetadata, TransliterationResult};
 use crate::modules::hub::{HubError, HubInput};
 use rustc_hash::FxHashMap;
+use schema_tokenizer::SchemaTokenizer;
 use std::borrow::Cow;
 use thiserror::Error;
 
@@ -158,16 +159,10 @@ static ACCENTED_VOWEL_MATCHER: Lazy<AhoCorasick> =
 
 /// Set the accents of Roman vowels apart, since the schemas list them as combining marks.
 /// An accent that the scheme does not list is left joined: there `é` is foreign text.
-fn detach_accents<'a>(input: &'a str, scheme: &dyn TokenConverter) -> Cow<'a, str> {
+fn detach_accents(input: &str, lists: impl Fn(&str) -> bool) -> Cow<'_, str> {
     if input.is_ascii() || !ACCENTED_VOWEL_MATCHER.is_match(input) {
         return Cow::Borrowed(input);
     }
-    let lists = |accent| {
-        !scheme
-            .string_to_tokens(accent)
-            .iter()
-            .any(HubToken::is_unknown)
-    };
     let (acute, grave) = (lists("\u{301}"), lists("\u{300}"));
     if !acute && !grave {
         return Cow::Borrowed(input);
@@ -369,7 +364,13 @@ impl TokenConverterRegistry {
         if let Some(&converter_index) = self.script_to_converter.get(script) {
             let converter = &self.converters[converter_index];
             let tokens = if converter.is_alphabet() {
-                converter.string_to_tokens(&detach_accents(input, converter.as_ref()))
+                let lists = |accent: &str| {
+                    !converter
+                        .string_to_tokens(accent)
+                        .iter()
+                        .any(HubToken::is_unknown)
+                };
+                converter.string_to_tokens(&detach_accents(input, lists))
             } else {
                 let script = converter.script_name();
                 let tokens = converter.string_to_tokens(&split_ligatures(input, script));
@@ -503,20 +504,13 @@ impl ScriptConverterRegistry {
             return self.converters[converter_index].to_hub(&canonical_script, input);
         }
 
-        // Fallback: use runtime schema from registry as source
-        if let Some(registry) = schema_registry {
-            let lookup_name = if canonical_script != script {
-                canonical_script.as_str()
+        // A schema loaded at run time
+        if let Some(schema) = self.runtime_schema(script, schema_registry) {
+            return Ok(if schema.is_alphabet() {
+                schema.tokenize(&detach_accents(input, |accent| schema.lists(accent)))
             } else {
-                resolved_script
-            };
-            // Also try the original script name
-            let tokenizer = registry
-                .tokenizer(lookup_name)
-                .or_else(|| registry.tokenizer(script));
-            if let Some(tokenizer) = tokenizer {
-                return Ok(tokenizer.tokenize(input));
-            }
+                schema.tokenize(input)
+            });
         }
 
         Err(ConverterError::ConversionFailed {
@@ -571,10 +565,45 @@ impl ScriptConverterRegistry {
             return self.converters[converter_index].from_hub(&canonical_script, hub_input);
         }
 
+        // A schema loaded at run time
+        if let Some(schema) = self.runtime_schema(script, schema_registry) {
+            let (HubFormat::AlphabetTokens(tokens) | HubFormat::AbugidaTokens(tokens)) = hub_input;
+            return Ok(schema.write(tokens));
+        }
+
         Err(ConverterError::ConversionFailed {
             script: script.to_string(),
             reason: "No converter found for script".to_string(),
         })
+    }
+
+    /// The converter of a schema loaded at run time, by its name or an alias
+    fn runtime_schema<'a>(
+        &self,
+        script: &str,
+        schema_registry: Option<&'a crate::modules::registry::SchemaRegistry>,
+    ) -> Option<&'a SchemaTokenizer> {
+        let registry = schema_registry?;
+        let canonical = self.resolve_script_alias_with_registry(script, schema_registry);
+        registry
+            .tokenizer(&canonical)
+            .or_else(|| registry.tokenizer(script))
+    }
+
+    /// Whether a script takes the tokens of Roman schemes or those of Indic scripts.
+    /// `None` if it is not known.
+    pub(crate) fn is_alphabet_script(
+        &self,
+        script: &str,
+        schema_registry: &crate::modules::registry::SchemaRegistry,
+    ) -> Option<bool> {
+        let aliased = schema_registry.find_schema_by_alias(script);
+        let name = aliased.map_or(script, |schema| &schema.name);
+        if self.token_converters.supports_script(name) {
+            return Some(self.token_converters.is_alphabet_script(name));
+        }
+        self.runtime_schema(script, Some(schema_registry))
+            .map(SchemaTokenizer::is_alphabet)
     }
 
     /// Convert text from any supported script to hub format with metadata collection

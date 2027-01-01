@@ -1,7 +1,10 @@
-//! Tokenizer for schemas loaded at run time: the counterpart of the generated converters.
+//! Converter for schemas loaded at run time: the counterpart of the generated converters.
 
 use super::spellings::Spellings;
-use crate::modules::hub::{AbugidaToken, AlphabetToken, HubFormat, HubToken, UnknownText};
+use super::BracketedNames;
+use crate::modules::hub::{
+    AbugidaToken, AlphabetToken, HubFormat, HubToken, HubTokenSequence, UnknownText,
+};
 use crate::modules::registry::Schema;
 use rustc_hash::FxHashMap;
 
@@ -10,6 +13,8 @@ pub(crate) struct SchemaTokenizer {
     spellings: Spellings,
     /// The token of each spelling
     tokens: Vec<HubToken>,
+    /// The preferred spelling of each token
+    written: FxHashMap<HubToken, String>,
 }
 
 impl SchemaTokenizer {
@@ -33,18 +38,43 @@ impl SchemaTokenizer {
             .map(|(spelling, name)| (spelling, token(name, spelling, is_alphabet)))
             .unzip();
         let spellings = Spellings::new(spellings);
+        let written = (schema.mappings.iter().chain(&schema.output_only))
+            .filter_map(|(name, spelling)| Some((named(name, is_alphabet)?, spelling.clone())))
+            .collect();
 
         Self {
             is_alphabet,
             spellings,
             tokens,
+            written,
         }
+    }
+
+    pub(crate) fn is_alphabet(&self) -> bool {
+        self.is_alphabet
+    }
+
+    /// Whether the schema has this spelling
+    pub(crate) fn lists(&self, spelling: &str) -> bool {
+        let found = self.spellings.longest_at_start(spelling);
+        found.is_some_and(|(_, length)| length == spelling.len())
     }
 
     pub(crate) fn tokenize(&self, input: &str) -> HubFormat {
         let mut tokens = Vec::with_capacity(input.len() / if self.is_alphabet { 1 } else { 3 } + 1);
+        let mut brackets = BracketedNames::new(input);
         let mut rest = input;
         while let Some(character) = rest.chars().next() {
+            // The name of a token, as `write` leaves it
+            if character == '[' {
+                if let Some(name) = brackets.name_at(input.len() - rest.len()) {
+                    if let Some(token) = named(name, self.is_alphabet) {
+                        tokens.push(token);
+                        rest = &rest[name.len() + 2..];
+                        continue;
+                    }
+                }
+            }
             let length = if let Some((index, length)) = self.spellings.longest_at_start(rest) {
                 tokens.push(self.tokens[index].clone());
                 length
@@ -61,6 +91,24 @@ impl SchemaTokenizer {
             HubFormat::AbugidaTokens(tokens)
         }
     }
+
+    /// A token that the schema does not list is written as its name in brackets
+    pub(crate) fn write(&self, tokens: &HubTokenSequence) -> String {
+        let mut output = String::with_capacity(tokens.len() * if self.is_alphabet { 2 } else { 3 });
+        for token in tokens {
+            match (self.written.get(token), token) {
+                (Some(spelling), _) => output.push_str(spelling),
+                (
+                    None,
+                    HubToken::Alphabet(AlphabetToken::Unknown(text))
+                    | HubToken::Abugida(AbugidaToken::Unknown(text)),
+                ) => output.push_str(text),
+                (None, HubToken::Alphabet(token)) => output.push_str(&format!("[{token}]")),
+                (None, HubToken::Abugida(token)) => output.push_str(&format!("[{token}]")),
+            }
+        }
+        output
+    }
 }
 
 fn unknown(text: UnknownText, is_alphabet: bool) -> HubToken {
@@ -71,12 +119,15 @@ fn unknown(text: UnknownText, is_alphabet: bool) -> HubToken {
     }
 }
 
+fn named(name: &str, is_alphabet: bool) -> Option<HubToken> {
+    if is_alphabet {
+        name.parse().ok().map(HubToken::Alphabet)
+    } else {
+        name.parse().ok().map(HubToken::Abugida)
+    }
+}
+
 /// The token of that name, or where there is none, the spelling as foreign text
 fn token(name: &str, spelling: &str, is_alphabet: bool) -> HubToken {
-    let token = if is_alphabet {
-        name.parse().map(HubToken::Alphabet)
-    } else {
-        name.parse().map(HubToken::Abugida)
-    };
-    token.unwrap_or_else(|_| unknown(spelling.into(), is_alphabet))
+    named(name, is_alphabet).unwrap_or_else(|| unknown(spelling.into(), is_alphabet))
 }

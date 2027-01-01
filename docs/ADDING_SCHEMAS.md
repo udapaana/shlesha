@@ -8,7 +8,8 @@ This guide explains how to add new transliteration schemas to Shlesha. Schemas c
 1. Create a YAML file in the `/schemas/` directory
 2. Define metadata and mappings using the appropriate tokens
 3. Run `cargo build` to generate code
-4. Test your new schema
+4. Add a column with its letters to `tests/letters.tsv`, from a source other than the schema
+5. Run `cargo test`: every letter is tested from text to tokens and from tokens to text
 
 ### Runtime Schema
 1. Create a YAML file anywhere
@@ -385,9 +386,8 @@ codegen:
 ## Runtime Schema Limitations
 
 ### Performance
-- Runtime schemas are slower than compile-time schemas
-- Each conversion rebuilds the token mappings
-- No Aho-Corasick optimization for pattern matching
+- Runtime schemas are somewhat slower than compile-time schemas
+- The tables of a schema are made once, when it is first used
 
 ### Validation
 - Basic validation only (required fields, valid script types)
@@ -395,6 +395,8 @@ codegen:
 - Errors discovered at runtime
 
 ### Features
+- Text converts both from and to a runtime schema
+- `output_only` gives spellings that are written but read as another token
 - No direct converter generation
 - Always routes through hub
 - Cannot override built-in schemas

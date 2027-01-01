@@ -90,6 +90,14 @@ mappings:
     ConsonantSs: "ษ"      # ṣa
     ConsonantS: "ส"       # sa
     ConsonantH: "ห"       # ha
+    ConsonantQa: "ก๎"
+    ConsonantKha: "ข๎"
+    ConsonantGha: "ค๎"
+    ConsonantZa: "ช๎"
+    ConsonantRra: "ฑ๎"
+    ConsonantRrha: "ฒ๎"
+    ConsonantFa: "ผ๎"
+    ConsonantYa: "ย๎"
 
   marks:
     MarkAnusvara: "ํ"      # anusvāra (nikhahit)

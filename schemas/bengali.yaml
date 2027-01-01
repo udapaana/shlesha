@@ -76,6 +76,11 @@ mappings:
     ConsonantRra: ["ড়", "ড়"]
     ConsonantRrha: ["ঢ়", "ঢ়"]
     ConsonantYa: ["য়", "য়"]
+    ConsonantQa: "ক়"
+    ConsonantKha: "খ়"
+    ConsonantGha: "গ়"
+    ConsonantZa: "জ়"
+    ConsonantFa: "ফ়"
 
   marks:
     MarkAnusvara: "ং"

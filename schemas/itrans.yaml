@@ -12,13 +12,13 @@ mappings:
     VowelA: "a"
     VowelAa: ["aa", "A"]  # prefer "aa" over "A" for output
     VowelI: "i"
-    VowelIi: ["ii", "I"]  # prefer "ii" over "I" for output
+    VowelIi: ["ii", "I", "ee"]
     VowelU: "u"
     VowelUu: ["uu", "U"]  # prefer "uu" over "U" for output
-    VowelR: "R"
-    VowelRr: "RR"
-    VowelL: "lR"  # Use only "lR" for vocalic L to avoid conflict with retroflex consonant
-    VowelLl: ["lRR", "LL"]  # prefer "lRR" over "LL" for output
+    VowelR: ["RRi", "R^i"]
+    VowelRr: ["RRI", "R^I"]
+    VowelL: ["LLi", "L^i"]
+    VowelLl: ["LLI", "L^I"]
     VowelEe: "e"
     VowelAi: "ai"
     VowelOo: "o"
@@ -30,8 +30,8 @@ mappings:
     ConsonantG: "g"
     ConsonantGh: "gh"
     ConsonantNg: ["~N", "N^"]  # prefer "~N" over "N^" for output
-    ConsonantC: "c"   # canonical form
-    ConsonantCh: ["ch", "Ch", "chh"]  # prefer "ch" for output
+    ConsonantC: ["ch", "c"]
+    ConsonantCh: ["Ch", "chh"]
     ConsonantJ: "j"
     ConsonantJh: "jh"
     ConsonantNy: ["~n", "JN"]  # prefer "~n" over "JN" for output
@@ -53,15 +53,23 @@ mappings:
     ConsonantY: "y"
     ConsonantR: "r"
     ConsonantL: "l"
-    ConsonantV: "v"
+    ConsonantV: ["v", "w"]
     ConsonantLl: "L"
     ConsonantSh: "sh"
-    ConsonantSs: ["Sh", "shh"]  # prefer "Sh" over "shh" for output
+    ConsonantSs: ["Sh", "shh"]
     ConsonantS: "s"
     ConsonantH: "h"
+    # Letters with a nukta
+    ConsonantQa: "q"
+    ConsonantKha: "K"
+    ConsonantGha: "G"
+    ConsonantZa: "z"
+    ConsonantFa: "f"
+    ConsonantRra: [".D", "R"]
+    ConsonantRrha: [".Dh", "Rh"]
 
   marks:
-    MarkAnusvara: ["M", ".n"]
+    MarkAnusvara: ["M", ".n", ".m"]
     MarkVisarga: "H"
     MarkCandrabindu: ".N"
     MarkAvagraha: ".a"
@@ -71,8 +79,8 @@ mappings:
     MarkVerticalLineAbove: "'"     # acute accent
     MarkLineBelow: "_"   # grave accent
     MarkSvarita: "^"    # caret for svarita
-    MarkDoubleVerticalAbove: "~"  # double svarita
-    MarkTripleVerticalAbove: "~~" # triple svarita
+    MarkDoubleVerticalAbove: ["''", "~"]   # two of the sign for ॑, since ~n is ñ
+    MarkTripleVerticalAbove: ["'''", "~~"]
 
   special:
     # SpecialOm: ["OM", "AUM"]  # prefer "OM" for output - no token yet

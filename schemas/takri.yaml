@@ -84,6 +84,13 @@ mappings:
     # Additional consonants
     ConsonantRra: "𑚪"  # RRA
     ConsonantLl: "𑚥𑚷"
+    ConsonantQa: "𑚊𑚷"
+    ConsonantKha: "𑚋𑚷"
+    ConsonantGha: "𑚌𑚷"
+    ConsonantZa: "𑚑𑚷"
+    ConsonantRrha: "𑚗𑚷"
+    ConsonantFa: "𑚟𑚷"
+    ConsonantYa: "𑚣𑚷"
 
   marks:
     MarkAnusvara: "𑚫"
