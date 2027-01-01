@@ -57,18 +57,18 @@ mappings:
     ConsonantNy: "𑐘"
     
     # Retroflex stops
-    ConsonantTt: "𑐚"
-    ConsonantTth: "𑐛"
-    ConsonantDd: "𑐜"
-    ConsonantDdh: "𑐝"
-    ConsonantNn: "𑐞"
+    ConsonantTt: "𑐟"
+    ConsonantTth: "𑐠"
+    ConsonantDd: "𑐡"
+    ConsonantDdh: "𑐢"
+    ConsonantNn: "𑐣"
     
     # Dental stops
-    ConsonantT: "𑐟"
-    ConsonantTh: "𑐠"
-    ConsonantD: "𑐡"
-    ConsonantDh: "𑐢"
-    ConsonantN: "𑐣"
+    ConsonantT: "𑐚"
+    ConsonantTh: "𑐛"
+    ConsonantD: "𑐜"
+    ConsonantDh: "𑐝"
+    ConsonantN: "𑐞"
     
     # Labial stops
     ConsonantP: "𑐥"
@@ -92,13 +92,13 @@ mappings:
     ConsonantH: "𑐴"
     
     # Retroflex liquid
-    ConsonantLl: "𑐭"
+    ConsonantLl: "𑐮𑑆"
 
   marks:
-    MarkAnusvara: "𑑂"
-    MarkVisarga: "𑑃"
-    MarkCandrabindu: "𑑄"
-    MarkVirama: "𑑅"
+    MarkAnusvara: "𑑄"
+    MarkVisarga: "𑑅"
+    MarkCandrabindu: "𑑃"
+    MarkVirama: "𑑂"
     MarkNukta: "𑑆"
     MarkAvagraha: "𑑇"
 
@@ -107,7 +107,7 @@ mappings:
     MarkVerticalLineAbove: "॑"
     MarkLineBelow: "॒"
     MarkDoubleVerticalAbove: "᳚"
-    MarkTripleVerticalAbove: "᳛᳛"
+    MarkTripleVerticalAbove: ["᳛", "᳛᳛"]
     # Additional Vedic marks
     MarkKampa: "\u1CD0"      # ᳐
     MarkPrachaya: "\u1CD2"   # ᳒

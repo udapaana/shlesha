@@ -1,58 +1,125 @@
-# Sinhala Script Schema
 metadata:
   name: "sinhala"
   script_type: "brahmic"
   has_implicit_a: true
+  description: "Sinhala (සිංහල) script used for the Sinhala language, and for Pali and Sanskrit"
+  aliases: ["si"]
+
+target: "abugida_tokens"
+
+# The vowels æ and ǣ (ඇ ඈ) and the prenasalized consonants (ඟ ඦ ඬ ඳ ඹ) have no token yet and
+# are left as they are. There is no avagraha. Numbers are written with European digits today;
+# the old Sinhala digits are read too. ඥ (jña) and the joiner in conjuncts are written apart
+# before the letters are read, see `split_ligatures` in src/modules/script_converter/mod.rs.
 
 mappings:
   vowels:
-    "අ": "अ"    # a
-    "ආ": "आ"    # ā
-    "ඇ": "ऍ"    # æ (Sinhala-specific)
-    "ඈ": "ऑ"    # ǣ (Sinhala-specific)
-    "ඉ": "इ"    # i
-    "ඊ": "ई"    # ī
-    "උ": "उ"    # u
-    "ඌ": "ऊ"    # ū
-  
-  consonants:
-    "ක": "क"    # ka
-    "ඛ": "ख"    # kha
-    "ග": "ग"    # ga
-    "ඝ": "घ"    # gha
-    "ඞ": "ङ"    # ṅa
-    "ඟ": "ग"    # ṅga (prenasalized, unique to Sinhala)
-    "ච": "च"    # ca
-    "ඡ": "छ"    # cha
-    "ජ": "ज"    # ja
-    "ඣ": "झ"    # jha
-    "ඤ": "ञ"    # ña
-  
+    VowelA: "අ"
+    VowelAa: "ආ"
+    VowelI: "ඉ"
+    VowelIi: "ඊ"
+    VowelU: "උ"
+    VowelUu: "ඌ"
+    VowelR: "ඍ"
+    VowelRr: "ඎ"
+    VowelL: "ඏ"
+    VowelLl: "ඐ"
+    VowelE: "එ"
+    VowelEe: "ඒ"
+    VowelAi: "ඓ"
+    VowelO: "ඔ"
+    VowelOo: "ඕ"
+    VowelAu: "ඖ"
+
   vowel_signs:
-    "ා": "ा"    # ā
-    "ැ": "ॅ"    # æ (Sinhala-specific)
-    "ි": "ि"    # i
-    "ී": "ी"    # ī
-    "ු": "ु"    # u
-    "ූ": "ू"    # ū
-  
+    VowelSignAa: "ා"
+    VowelSignI: "ි"
+    VowelSignIi: "ී"
+    VowelSignU: "ු"
+    VowelSignUu: "ූ"
+    VowelSignR: "ෘ"
+    VowelSignRr: "ෲ"
+    VowelSignL: "ෟ"
+    VowelSignLl: "ෳ"
+    VowelSignE: "ෙ"
+    VowelSignEe: "ේ"
+    VowelSignAi: "ෛ"
+    VowelSignO: "ො"
+    VowelSignOo: "ෝ"
+    VowelSignAu: "ෞ"
+
+  consonants:
+    # Velar
+    ConsonantK: "ක"
+    ConsonantKh: "ඛ"
+    ConsonantG: "ග"
+    ConsonantGh: "ඝ"
+    ConsonantNg: "ඞ"
+
+    # Palatal
+    ConsonantC: "ච"
+    ConsonantCh: "ඡ"
+    ConsonantJ: "ජ"
+    ConsonantJh: "ඣ"
+    ConsonantNy: "ඤ"
+
+    # Retroflex
+    ConsonantT: "ට"
+    ConsonantTh: "ඨ"
+    ConsonantD: "ඩ"
+    ConsonantDh: "ඪ"
+    ConsonantN: "ණ"
+
+    # Dental
+    ConsonantTt: "ත"
+    ConsonantTth: "ථ"
+    ConsonantDd: "ද"
+    ConsonantDdh: "ධ"
+    ConsonantNn: "න"
+
+    # Labial
+    ConsonantP: "ප"
+    ConsonantPh: "ඵ"
+    ConsonantB: "බ"
+    ConsonantBh: "භ"
+    ConsonantM: "ම"
+
+    # Semivowels and liquids
+    ConsonantY: "ය"
+    ConsonantR: "ර"
+    ConsonantL: "ල"
+    ConsonantV: "ව"
+    ConsonantLl: "ළ"
+
+    # Sibilants and aspirate
+    ConsonantSh: "ශ"
+    ConsonantSs: "ෂ"
+    ConsonantS: "ස"
+    ConsonantH: "හ"
+
   marks:
-    "ං": "ं"    # anusvara
-    "ඃ": "ः"    # visarga
-    "්": "्"    # virama/al-lakuna
+    MarkAnusvara: "ං"
+    MarkVisarga: "ඃ"
+    MarkCandrabindu: "ඁ"
+    MarkVirama: "්"
 
   vedic:
-    # MarkVerticalLineAbove: (unmarked - udatta is the default tone)
     MarkLineBelow: "॒"
     MarkVerticalLineAbove: "॑"
     MarkDoubleVerticalAbove: "᳚"
     MarkTripleVerticalAbove: "᳛"
-  
+
   digits:
-    "෧": "१"    # 1
-    "෨": "२"    # 2
-    "෩": "३"    # 3
+    Digit0: ["0", "෦"]
+    Digit1: ["1", "෧"]
+    Digit2: ["2", "෨"]
+    Digit3: ["3", "෩"]
+    Digit4: ["4", "෪"]
+    Digit5: ["5", "෫"]
+    Digit6: ["6", "෬"]
+    Digit7: ["7", "෭"]
+    Digit8: ["8", "෮"]
+    Digit9: ["9", "෯"]
 
 codegen:
-  mapping_type: "char_hashmap"
-  processor_type: "indic_standard"
+  processor_type: "indic_token_based"

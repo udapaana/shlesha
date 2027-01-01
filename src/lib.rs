@@ -29,6 +29,11 @@
 //! println!("{}", result); // "dharma"
 //! ```
 
+/// Runs the Rust examples of the README as tests
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+pub struct ReadmeExamples;
+
 pub mod modules;
 
 // ToString/FromStr implementations are now in modules/hub/token_string_impl.rs

@@ -2,114 +2,135 @@ metadata:
   name: "gurmukhi"
   script_type: "brahmic"
   has_implicit_a: true
-  description: "Gurmukhi (ਗੁਰਮੁਖੀ) script used for Punjabi language"
+  description: "Gurmukhi (ਗੁਰਮੁਖੀ) script used for the Punjabi language"
+  aliases: ["pa"]
+
+target: "abugida_tokens"
+
+# Gurmukhi has no vocalic r and l, no ṣa and no avagraha: these are preserved as tokens.
+# Both nasal signs, bindi (ਂ) and tippi (ੰ), are read as anusvara; bindi is written.
+# Addak (ੱ), which doubles the next consonant, has no token and is left as it is.
+# Letters with a nukta are listed in the normalized spelling first, then as one character.
 
 mappings:
   vowels:
-    "ਅ": "अ"    # a
-    "ਆ": "आ"    # ā
-    "ਇ": "इ"    # i
-    "ਈ": "ई"    # ī
-    "ਉ": "उ"    # u
-    "ਊ": "ऊ"    # ū
-    "ਏ": "ए"    # e
-    "ਐ": "ऐ"    # ai
-    "ਓ": "ओ"    # o
-    "ਔ": "औ"    # au
+    VowelA: "ਅ"
+    VowelAa: "ਆ"
+    VowelI: "ਇ"
+    VowelIi: "ਈ"
+    VowelU: "ਉ"
+    VowelUu: "ਊ"
+    VowelEe: "ਏ"
+    VowelAi: "ਐ"
+    VowelOo: "ਓ"
+    VowelAu: "ਔ"
 
   vowel_signs:
-    "ਾ": "ा"    # ā (kanna)
-    "ਿ": "ि"    # i (sihari)
-    "ੀ": "ी"    # ī (bihari)
-    "ੁ": "ु"    # u (aunkar)
-    "ੂ": "ू"    # ū (dulainkar)
-    "ੇ": "े"    # e (lavan)
-    "ੈ": "ै"    # ai (dulavan)
-    "ੋ": "ो"    # o (hora)
-    "ੌ": "ौ"    # au (kanaura)
+    VowelSignAa: "ਾ"
+    VowelSignI: "ਿ"
+    VowelSignIi: "ੀ"
+    VowelSignU: "ੁ"
+    VowelSignUu: "ੂ"
+    VowelSignEe: "ੇ"
+    VowelSignAi: "ੈ"
+    VowelSignOo: "ੋ"
+    VowelSignAu: "ੌ"
 
   consonants:
     # Velar
-    "ਕ": "क"    # ka
-    "ਖ": "ख"    # kha
-    "ਗ": "ग"    # ga
-    "ਘ": "घ"    # gha
-    "ਙ": "ङ"    # ṅa
-    
+    ConsonantK: "ਕ"
+    ConsonantKh: "ਖ"
+    ConsonantG: "ਗ"
+    ConsonantGh: "ਘ"
+    ConsonantNg: "ਙ"
+
     # Palatal
-    "ਚ": "च"    # ca
-    "ਛ": "छ"    # cha
-    "ਜ": "ज"    # ja
-    "ਝ": "झ"    # jha
-    "ਞ": "ञ"    # ña
-    
+    ConsonantC: "ਚ"
+    ConsonantCh: "ਛ"
+    ConsonantJ: "ਜ"
+    ConsonantJh: "ਝ"
+    ConsonantNy: "ਞ"
+
     # Retroflex
-    "ਟ": "ट"    # ṭa
-    "ਠ": "ठ"    # ṭha
-    "ਡ": "ड"    # ḍa
-    "ਢ": "ढ"    # ḍha
-    "ਣ": "ण"    # ṇa
-    
+    ConsonantT: "ਟ"
+    ConsonantTh: "ਠ"
+    ConsonantD: "ਡ"
+    ConsonantDh: "ਢ"
+    ConsonantN: "ਣ"
+
     # Dental
-    "ਤ": "त"    # ta
-    "ਥ": "थ"    # tha
-    "ਦ": "द"    # da
-    "ਧ": "ध"    # dha
-    "ਨ": "न"    # na
-    
+    ConsonantTt: "ਤ"
+    ConsonantTth: "ਥ"
+    ConsonantDd: "ਦ"
+    ConsonantDdh: "ਧ"
+    ConsonantNn: "ਨ"
+
     # Labial
-    "ਪ": "प"    # pa
-    "ਫ": "फ"    # pha
-    "ਬ": "ब"    # ba
-    "ਭ": "भ"    # bha
-    "ਮ": "म"    # ma
-    
+    ConsonantP: "ਪ"
+    ConsonantPh: "ਫ"
+    ConsonantB: "ਬ"
+    ConsonantBh: "ਭ"
+    ConsonantM: "ਮ"
+
     # Semivowels and liquids
-    "ਯ": "य"    # ya
-    "ਰ": "र"    # ra
-    "ਲ": "ल"    # la
-    "ਵ": "व"    # va
-    "ੜ": "ळ"    # ḷa (retroflex la)
-    
+    ConsonantY: "ਯ"
+    ConsonantR: "ਰ"
+    ConsonantL: "ਲ"
+    ConsonantV: "ਵ"
+    ConsonantLl: ["ਲ਼", "ਲ਼"]
+
     # Sibilants and aspirate
-    "ਸ": "स"    # sa
-    "ਹ": "ह"    # ha
+    ConsonantSh: ["ਸ਼", "ਸ਼"]
+    ConsonantS: "ਸ"
+    ConsonantH: "ਹ"
+
+    # Letters written with a nukta
+    ConsonantKha: ["ਖ਼", "ਖ਼"]
+    ConsonantGha: ["ਗ਼", "ਗ਼"]
+    ConsonantZa: ["ਜ਼", "ਜ਼"]
+    ConsonantFa: ["ਫ਼", "ਫ਼"]
+    ConsonantQa: "ਕ਼"
+    ConsonantRra: "ੜ"
+    ConsonantRrha: "ਢ਼"
+    ConsonantYa: "ਯ਼"
 
   marks:
-    "ਂ": "ं"    # bindi (anusvara)
-    "ਃ": "ः"    # visarga
-    "ਁ": "ँ"    # adak bindi (candrabindu)
-    "਼": "़"    # nukta
-    "੍": "्"    # halant (virama)
+    MarkAnusvara: ["ਂ", "ੰ"]
+    MarkVisarga: "ਃ"
+    MarkCandrabindu: "ਁ"
+    MarkNukta: "਼"
+    MarkVirama: "੍"
 
   vedic:
-    # MarkVerticalLineAbove: (unmarked - udatta is the default tone)
     MarkLineBelow: "॒"
     MarkVerticalLineAbove: "॑"
     MarkDoubleVerticalAbove: "᳚"
     MarkTripleVerticalAbove: "᳛"
 
-  special:
-    # Nukta forms (Persian/Arabic sounds)
-    "ਸ਼": "श"    # śa (sha)
-    "ਖ਼": "ख़"    # ḵẖa (khha)
-    "ਗ਼": "ग़"    # ġa (ghha)
-    "ਜ਼": "ज़"    # za
-    "ਫ਼": "फ़"    # fa
-    "ਲ਼": "ऴ"    # ḷa
-
   digits:
-    "੦": "०"    # 0
-    "੧": "१"    # 1
-    "੨": "२"    # 2
-    "੩": "३"    # 3
-    "੪": "४"    # 4
-    "੫": "५"    # 5
-    "੬": "६"    # 6
-    "੭": "७"    # 7
-    "੮": "८"    # 8
-    "੯": "९"    # 9
+    Digit0: "੦"
+    Digit1: "੧"
+    Digit2: "੨"
+    Digit3: "੩"
+    Digit4: "੪"
+    Digit5: "੫"
+    Digit6: "੬"
+    Digit7: "੭"
+    Digit8: "੮"
+    Digit9: "੯"
+
+# Written for a sound that has no letter of its own. On input these read as what they usually
+# stand for.
+output_only:
+  VowelR: "ਰਿ"
+  VowelRr: "ਰੀ"
+  VowelL: "ਲਿ"
+  VowelLl: "ਲੀ"
+  VowelSignR: "੍ਰਿ"
+  VowelSignRr: "੍ਰੀ"
+  VowelSignL: "੍ਲਿ"
+  VowelSignLl: "੍ਲੀ"
+  ConsonantSs: "ਸ਼"
 
 codegen:
-  mapping_type: "char_hashmap"
-  processor_type: "indic_standard"
+  processor_type: "indic_token_based"

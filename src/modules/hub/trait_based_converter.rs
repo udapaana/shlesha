@@ -90,9 +90,17 @@ impl TraitBasedConverter {
                             result.push(HubToken::Alphabet(AlphabetToken::Unknown(s.clone())));
                         }
                     } else {
-                        // Unknown token type - preserve
+                        // Foreign text, or another token such as a digit
                         if let AbugidaToken::Unknown(s) = abugida_token {
                             result.push(HubToken::Alphabet(AlphabetToken::Unknown(s.clone())));
+                        } else if let Some(alphabet_token) = abugida_token.to_alphabet() {
+                            result.push(HubToken::Alphabet(alphabet_token));
+                        } else {
+                            // A symbol that Roman schemes lack: keep its name
+                            let name = format!("[{abugida_token}]");
+                            result.push(HubToken::Alphabet(AlphabetToken::Unknown(
+                                name.as_str().into(),
+                            )));
                         }
                     }
                 }
@@ -192,17 +200,27 @@ impl TraitBasedConverter {
                             // In Indic scripts, yogavaha marks come before vedic accents
                             // If we're converting from Roman (where it's accent + yogavaha)
                             // to Indic (where it's yogavaha + accent), we need to check ahead
-                            if current_token.is_vedic_accent() && i + 1 < tokens.len() {
-                                if let HubToken::Alphabet(next_token) = &tokens[i + 1] {
+                            if current_token.is_vedic_accent() {
+                                let accents = tokens[i..]
+                                    .iter()
+                                    .take_while(|token| token.is_vedic_accent())
+                                    .count();
+                                if let Some(HubToken::Alphabet(next_token)) =
+                                    tokens.get(i + accents)
+                                {
                                     if next_token.is_yogavaha() {
-                                        // Convert and push yogavaha first
+                                        // Yogavaha first, then all the accents before it
                                         if let Some(abugida_yogavaha) = next_token.to_abugida() {
                                             result.push(HubToken::Abugida(abugida_yogavaha));
                                         }
-                                        // Then push the vedic accent
-                                        result.push(current_token);
-                                        // Skip the next token since we already processed it
-                                        i += 2;
+                                        for accent in &tokens[i..i + accents] {
+                                            if let HubToken::Alphabet(accent) = accent {
+                                                if let Some(accent) = accent.to_abugida() {
+                                                    result.push(HubToken::Abugida(accent));
+                                                }
+                                            }
+                                        }
+                                        i += accents + 1;
                                         continue;
                                     }
                                 }

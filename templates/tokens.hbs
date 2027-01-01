@@ -248,11 +248,11 @@ impl AbugidaToken {
         )
     }
     
+    /// Nasalization and breath after a vowel. Not avagraha, which stands for a vowel of its own
     pub fn is_yogavaha(&self) -> bool {
         matches!(self,
-{{#each abugida_marks}}
-            AbugidaToken::{{this}}{{#unless @last}} |{{/unless}}
-{{/each}}
+            AbugidaToken::MarkAnusvara | AbugidaToken::MarkVisarga | AbugidaToken::MarkCandrabindu
+            | AbugidaToken::MarkJihvamuliya | AbugidaToken::MarkUpadhmaniya
         )
     }
 }
@@ -308,11 +308,10 @@ impl AlphabetToken {
         )
     }
     
+    /// Nasalization and breath after a vowel. Not avagraha, which stands for a vowel of its own
     pub fn is_yogavaha(&self) -> bool {
         matches!(self,
-{{#each alphabet_marks}}
-            AlphabetToken::{{this}}{{#unless @last}} |{{/unless}}
-{{/each}}
+            AlphabetToken::MarkAnusvara | AlphabetToken::MarkVisarga | AlphabetToken::MarkCandrabindu
         )
     }
 }

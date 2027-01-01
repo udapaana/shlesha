@@ -3,6 +3,7 @@ metadata:
   script_type: "brahmic"
   has_implicit_a: true
   description: "Bengali (বাংলা) script used for Bengali and other languages"
+  aliases: ["bn"]
 
 target: "abugida_tokens"
 
@@ -18,10 +19,10 @@ mappings:
     VowelRr: "ৠ"
     VowelL: "ঌ"
     VowelLl: "ৡ"
-    VowelE: "এ"
     VowelAi: "ঐ"
-    VowelO: "ও"
     VowelAu: "ঔ"
+    VowelEe: "এ"
+    VowelOo: "ও"
 
   vowel_signs:
     VowelSignAa: "া"
@@ -33,10 +34,10 @@ mappings:
     VowelSignRr: "ৄ"
     VowelSignL: "ৢ"
     VowelSignLl: "ৣ"
-    VowelSignE: "ে"
     VowelSignAi: "ৈ"
-    VowelSignO: "ো"
     VowelSignAu: "ৌ"
+    VowelSignEe: "ে"
+    VowelSignOo: "ো"
 
   consonants:
     ConsonantK: "ক"
@@ -71,11 +72,18 @@ mappings:
     ConsonantSs: "ষ"
     ConsonantS: "স"
     ConsonantH: "হ"
+    ConsonantLl: "ল়"
+    ConsonantRra: ["ড়", "ড়"]
+    ConsonantRrha: ["ঢ়", "ঢ়"]
+    ConsonantYa: ["য়", "য়"]
 
   marks:
     MarkAnusvara: "ং"
     MarkVisarga: "ঃ"
     MarkVirama: "্"
+    MarkCandrabindu: "ঁ"
+    MarkNukta: "়"
+    MarkAvagraha: "ঽ"
 
   vedic:
     # MarkVerticalLineAbove: (unmarked - udatta is the default tone)
@@ -95,6 +103,15 @@ mappings:
     Digit7: "৭"
     Digit8: "৮"
     Digit9: "৯"
+
+# Written for a sound that has no letter of its own. On input these read as what they usually
+# stand for.
+output_only:
+  VowelE: "এ"
+  VowelSignE: "ে"
+  VowelO: "ও"
+  VowelSignO: "ো"
+  ConsonantV: "ব"
 
 codegen:
   processor_type: "indic_token_based"

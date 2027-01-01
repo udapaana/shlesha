@@ -31,6 +31,7 @@ mappings:
     VowelSignAi: "𑂶"
     VowelSignOo: "𑂷"
     VowelSignAu: "𑂸"
+    VowelSignR: "𑃂"
 
   consonants:
     # Velar stops
@@ -48,25 +49,25 @@ mappings:
     ConsonantNy: "𑂖"
     
     # Retroflex stops
-    ConsonantTt: "𑂗"
-    ConsonantTth: "𑂘"
-    ConsonantDd: "𑂙"
-    ConsonantDdh: "𑂚"
-    ConsonantNn: "𑂛"
+    ConsonantTt: "𑂞"
+    ConsonantTth: "𑂟"
+    ConsonantDd: "𑂠"
+    ConsonantDdh: "𑂡"
+    ConsonantNn: "𑂢"
     
     # Dental stops
-    ConsonantT: "𑂜"
-    ConsonantTh: "𑂝"
-    ConsonantD: "𑂞"
-    ConsonantDh: "𑂟"
-    ConsonantN: "𑂠"
+    ConsonantT: "𑂗"
+    ConsonantTh: "𑂘"
+    ConsonantD: "𑂙"
+    ConsonantDh: "𑂛"
+    ConsonantN: "𑂝"
     
     # Labial stops
-    ConsonantP: "𑂡"
-    ConsonantPh: "𑂢"
-    ConsonantB: "𑂣"
-    ConsonantBh: "𑂤"
-    ConsonantM: "𑂥"
+    ConsonantP: "𑂣"
+    ConsonantPh: "𑂤"
+    ConsonantB: "𑂥"
+    ConsonantBh: "𑂦"
+    ConsonantM: "𑂧"
     
     # Semivowels
     ConsonantY: "𑂨"
@@ -81,6 +82,7 @@ mappings:
     
     # Aspirate
     ConsonantH: "𑂯"
+    ConsonantLl: "𑂪𑂺"
 
   marks:
     MarkAnusvara: "𑂁"
@@ -88,14 +90,13 @@ mappings:
     MarkCandrabindu: "𑂀"
     MarkVirama: "𑂹"
     MarkNukta: "𑂺"
-    MarkAvagraha: "𑂽"
 
   vedic:
     # Using Devanagari Vedic marks as Kaithi uses them
     MarkVerticalLineAbove: "॑"
     MarkLineBelow: "॒"
     MarkDoubleVerticalAbove: "᳚"
-    MarkTripleVerticalAbove: "᳛᳛"
+    MarkTripleVerticalAbove: ["᳛", "᳛᳛"]
     # Additional Vedic marks
     MarkKampa: "\u1CD0"      # ᳐
     MarkPrachaya: "\u1CD2"   # ᳒
@@ -122,6 +123,17 @@ mappings:
     PuncDanda: "𑃀"
     PuncDoubleDanda: "𑃁"
     PuncAbbreviation: "॰"
+
+# Written for a sound that has no letter of its own. On input these read as what they usually
+# stand for.
+output_only:
+  VowelR: "𑂩𑂱"
+  VowelRr: "𑂩𑂲"
+  VowelL: "𑂪𑂱"
+  VowelLl: "𑂪𑂲"
+  VowelSignRr: "𑂹𑂩𑂲"
+  VowelSignL: "𑂹𑂪𑂱"
+  VowelSignLl: "𑂹𑂪𑂲"
 
 codegen:
   processor_type: "indic_converter"

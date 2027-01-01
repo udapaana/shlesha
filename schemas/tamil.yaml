@@ -3,6 +3,7 @@ metadata:
   name: "tamil"
   script_type: "brahmic"
   has_implicit_a: true
+  aliases: ["ta"]
 
 target: "abugida_tokens"
 
@@ -21,11 +22,11 @@ mappings:
     VowelOo: "ஓ"
     VowelAu: "ஔ"
     
-    # Vocalic vowels - typically rendered as combinations in Tamil
-    VowelR: "ரி"   # ri combination
-    VowelRr: "ரீ"  # rī combination
-    VowelL: "லி"   # li combination  
-    VowelLl: "லீ"  # lī combination
+    # Vocalic r and l, marked with ʼ (U+02BC) so that they differ from ரு and லு
+    VowelR: "ருʼ"
+    VowelRr: "ரூʼ"
+    VowelL: "லுʼ"
+    VowelLl: "லூʼ"
 
   vowel_signs:
     VowelSignAa: "ா"
@@ -40,11 +41,11 @@ mappings:
     VowelSignOo: "ோ"
     VowelSignAu: "ௌ"
     
-    # Vocalic vowel signs - different from independent vowels
-    VowelSignR: "ிர"   # ri sign combination
-    VowelSignRr: "ீர"  # rī sign combination
-    VowelSignL: "ில"   # li sign combination
-    VowelSignLl: "ீல"  # lī sign combination
+    # Vocalic r and l after a consonant
+    VowelSignR: "்ருʼ"
+    VowelSignRr: "்ரூʼ"
+    VowelSignL: "்லுʼ"
+    VowelSignLl: "்லூʼ"
 
   consonants:
     ConsonantK: "க"

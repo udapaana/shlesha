@@ -107,7 +107,7 @@ mappings:
     MarkLineBelow: "॒"
     MarkVerticalLineAbove: "॑"   # In modern Devanagari, ॑ marks svarita (high tone)
     MarkDoubleVerticalAbove: "᳚"
-    MarkTripleVerticalAbove: "᳛᳛"
+    MarkTripleVerticalAbove: ["᳛", "᳛᳛"]
     # Additional Vedic marks
     MarkKampa: "\u1CD0"      # ᳐
     MarkPrachaya: "\u1CD2"   # ᳒
@@ -118,16 +118,16 @@ mappings:
     MarkSamaVairaja: "\u1CF3"   # ᳳ
 
   digits:
-    Digit0: "𑍦"
-    Digit1: "𑍧"
-    Digit2: "𑍨"
-    Digit3: "𑍩"
-    Digit4: "𑍪"
-    Digit5: "𑍫"
-    Digit6: "𑍬"
-    Digit7: "𑍭"
-    Digit8: "𑍮"
-    Digit9: "𑍯"
+    Digit0: "௦"
+    Digit1: "௧"
+    Digit2: "௨"
+    Digit3: "௩"
+    Digit4: "௪"
+    Digit5: "௫"
+    Digit6: "௬"
+    Digit7: "௭"
+    Digit8: "௮"
+    Digit9: "௯"
 
   punctuation:
     # Grantha-specific punctuation
@@ -139,7 +139,7 @@ mappings:
     # Grantha OM symbol
     OmSymbol: "𑍐"
     # Grantha-specific marks
-    MarkPluta: "𑍱"  # For elongated vowels
+    MarkPluta: "𑍝"
 
 codegen:
   processor_type: "indic_converter"

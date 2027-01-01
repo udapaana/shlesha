@@ -62,6 +62,15 @@ mappings:
     ConsonantSs: "ṣ"
     ConsonantS: "s"
     ConsonantH: "h"
+    # Nukta consonants
+    ConsonantQa: "q"
+    ConsonantZa: "z"
+    ConsonantFa: "f"
+    ConsonantGha: "ġ"
+    ConsonantKha: "ḵ"
+    ConsonantRra: "ṛ"
+    ConsonantRrha: "ṛh"
+    ConsonantYa: "ẏ"
 
   marks:
     MarkAnusvara: "ṁ"
@@ -75,14 +84,6 @@ mappings:
     MarkLineBelow: ["̱", "̠"]           # combining macron below, combining minus sign below
     MarkDoubleVerticalAbove: "́̀"       # combining acute + grave  
     MarkTripleVerticalAbove: "́̀̀"      # combining acute + double grave
-
-  special:
-    # Nukta consonants (for Perso-Arabic loanwords)
-    ConsonantQa: "q"
-    ConsonantZa: "z" 
-    ConsonantFa: "f"
-    ConsonantGha: "ġ"
-    ConsonantKha: "ḵ"
 
   digits:
     Digit0: "0"

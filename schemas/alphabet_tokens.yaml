@@ -67,6 +67,9 @@ mappings:
     ConsonantFa: "[ConsonantFa]"
     ConsonantGha: "[ConsonantGha]"
     ConsonantKha: "[ConsonantKha]"
+    ConsonantRra: "[ConsonantRra]"
+    ConsonantRrha: "[ConsonantRrha]"
+    ConsonantYa: "[ConsonantYa]"
 
   marks:
     MarkAnusvara: "[MarkAnusvara]"

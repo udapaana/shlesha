@@ -62,6 +62,8 @@ mappings:
   marks:
     MarkAnusvara: ".m"
     MarkVisarga: ".h"
+    MarkCandrabindu: "~m"
+    MarkAvagraha: ".a"
 
   vedic:
     # Vedic accent marks

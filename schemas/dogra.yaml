@@ -27,10 +27,12 @@ mappings:
     VowelSignIi: "𑠮"
     VowelSignU: "𑠯"
     VowelSignUu: "𑠰"
-    VowelSignEe: "𑠱"
-    VowelSignAi: "𑠲"
-    VowelSignOo: "𑠳"
-    VowelSignAu: "𑠴"
+    VowelSignEe: "𑠳"
+    VowelSignAi: "𑠴"
+    VowelSignOo: "𑠵"
+    VowelSignAu: "𑠶"
+    VowelSignR: "𑠱"
+    VowelSignRr: "𑠲"
 
   consonants:
     # Velar stops
@@ -48,18 +50,18 @@ mappings:
     ConsonantNy: "𑠓"
     
     # Retroflex stops
-    ConsonantTt: "𑠔"
-    ConsonantTth: "𑠕"
-    ConsonantDd: "𑠖"
-    ConsonantDdh: "𑠗"
-    ConsonantNn: "𑠘"
+    ConsonantTt: "𑠙"
+    ConsonantTth: "𑠚"
+    ConsonantDd: "𑠛"
+    ConsonantDdh: "𑠜"
+    ConsonantNn: "𑠝"
     
     # Dental stops
-    ConsonantT: "𑠙"
-    ConsonantTh: "𑠚"
-    ConsonantD: "𑠛"
-    ConsonantDh: "𑠜"
-    ConsonantN: "𑠝"
+    ConsonantT: "𑠔"
+    ConsonantTh: "𑠕"
+    ConsonantD: "𑠖"
+    ConsonantDh: "𑠗"
+    ConsonantN: "𑠘"
     
     # Labial stops
     ConsonantP: "𑠞"
@@ -81,20 +83,20 @@ mappings:
     
     # Aspirate
     ConsonantH: "𑠪"
+    ConsonantLl: "𑠥𑠺"
 
   marks:
-    MarkAnusvara: "𑠫"
-    MarkVisarga: "𑠷"
-    MarkVirama: "𑠸"
-    MarkNukta: "𑠻"
-    MarkAvagraha: "𑠹"
+    MarkAnusvara: "𑠷"
+    MarkVisarga: "𑠸"
+    MarkVirama: "𑠹"
+    MarkNukta: "𑠺"
 
   vedic:
     # Using Devanagari Vedic marks as Dogra uses them
     MarkVerticalLineAbove: "॑"
     MarkLineBelow: "॒"
     MarkDoubleVerticalAbove: "᳚"
-    MarkTripleVerticalAbove: "᳛᳛"
+    MarkTripleVerticalAbove: ["᳛", "᳛᳛"]
     # Additional Vedic marks
     MarkKampa: "\u1CD0"      # ᳐
     MarkPrachaya: "\u1CD2"   # ᳒
@@ -105,22 +107,33 @@ mappings:
     MarkSamaVairaja: "\u1CF3"   # ᳳ
 
   digits:
-    Digit0: "𑡐"
-    Digit1: "𑡑"
-    Digit2: "𑡒"
-    Digit3: "𑡓"
-    Digit4: "𑡔"
-    Digit5: "𑡕"
-    Digit6: "𑡖"
-    Digit7: "𑡗"
-    Digit8: "𑡘"
-    Digit9: "𑡙"
+    Digit0: "०"
+    Digit1: "१"
+    Digit2: "२"
+    Digit3: "३"
+    Digit4: "४"
+    Digit5: "५"
+    Digit6: "६"
+    Digit7: "७"
+    Digit8: "८"
+    Digit9: "९"
 
   punctuation:
     # Dogra punctuation
     PuncDanda: "।"
     PuncDoubleDanda: "॥"
-    PuncAbbreviation: "𑠺"
+    PuncAbbreviation: "𑠻"
+
+# Written for a sound that has no letter of its own. On input these read as what they usually
+# stand for.
+output_only:
+  MarkCandrabindu: "𑠷"
+  VowelR: "𑠤𑠭"
+  VowelRr: "𑠤𑠮"
+  VowelL: "𑠥𑠭"
+  VowelLl: "𑠥𑠮"
+  VowelSignL: "𑠹𑠥𑠭"
+  VowelSignLl: "𑠹𑠥𑠮"
 
 codegen:
   processor_type: "indic_converter"
