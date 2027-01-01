@@ -40,7 +40,8 @@ mappings:
     VowelSignO: "ొ"    # o (short) 
     VowelSignOo: "ో"    # ō (long)
     VowelSignAu: "ౌ"    # au
-    # Telugu doesn't have vocalic L signs - these will be preserved as tokens
+    VowelSignL: "ౢ"
+    VowelSignLl: "ౣ"
 
   consonants:
     # Velar

@@ -101,14 +101,10 @@ mappings:
     MarkVisarga: "ಃ"
     MarkVirama: "್"
     MarkCandrabindu: "ಁ"
-    MarkAvagraha: "ऽ"  # Borrowed from Devanagari
+    MarkAvagraha: ["ಽ", "ऽ"]
     MarkNukta: "಼"
     MarkJihvamuliya: "ೱ"
     MarkUpadhmaniya: "ೲ"
-
-  special:
-    SpecialKs: "ಕ್ಷ"
-    SpecialJny: "ಜ್ಞ"
 
   digits:
     Digit0: "೦"
@@ -125,6 +121,8 @@ mappings:
   vedic:
     MarkVerticalLineAbove: "॑"     # Borrowed from Devanagari
     MarkLineBelow: "॒"   # Borrowed from Devanagari
+    MarkDoubleVerticalAbove: "᳚"
+    MarkTripleVerticalAbove: "᳛"
     MarkSvarita: "॓"    # Borrowed from Devanagari
 
 codegen:

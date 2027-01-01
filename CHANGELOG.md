@@ -20,6 +20,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ISO 15919 has them as `ṛ`, `ṛh` and `ẏ`; other schemes, which have no letter for them, write the
   name of the token.
 - **ISO 15919 `q`, `z`, `f`, `ġ` and `ḵ`** are consonants: `za` gave ज़अ and now gives ज़.
+- **Wrong letters in nine historical scripts**: in Bhaiksuki, Dogra, Kaithi, Modi, Nandinagari, Newa,
+  Sharada, Siddham and Takri, the dental and retroflex consonants were exchanged (in Sharada all
+  but the nasals), and in most of them the virama, anusvara, visarga, avagraha or digits were other
+  characters. All letters now agree with their names in Unicode. **Text in these scripts made with
+  an earlier version is wrong; make it again from its source.**
+- **WX**: `t T d D` are retroflex and `w W x X` dental, and ṣ is `R`; it was the reverse, and ṣ was
+  `z`. ḷ is `lY`, ḹ is `LV`. Text in WX made with an earlier version is wrong too.
+- **Bengali and Gujarati** write ए and ओ, and Bengali व, which gave names of tokens: देव is দেব and
+  દેવ. Both have avagraha, candrabindu and nukta, Bengali ळ, ड़, ढ़ and य़, and Gujarati ऌ and ॡ.
+- **Kannada**: ಕ್ಷ and ಜ್ಞ were lost in Roman schemes and not read in the others. ಧರ್ಮಕ್ಷೇತ್ರ gave
+  `dharmaetra`. Avagraha is ಽ; the Devanagari one is read too.
+- **Thai** writes क as ก (it was ค, the letter of ग), and the vowels เ ไ โ before their consonant.
+  Virama is the dot below (ฺ); the former sign is read too.
+- **Avagraha and candrabindu** in ITRANS (`.a`, `.N`), Velthuis (`.a`, `~m`), WX (`Z`, `z`) and
+  Kolkata, and candrabindu in SLP1 (`~`). ITRANS `.N` was read as anusvara.
+- **The vowel signs of ऌ and ॡ** in Telugu, of ऋ and ॠ in Dogra, and of ऋ in Kaithi. A vocalic r or l
+  for which Gurmukhi, Takri, Kaithi, Dogra, Siddham or Nandinagari has no letter is written like रि
+  or लि.
+- **Vedic accents** read from a Roman scheme stay with their vowel. An accent before avagraha moved
+  behind it (रो॑ऽती came back as रोऽ॑ती), and of two accents before a visarga one did.
+- **SLP1** writes and reads anudatta as `\`, one backslash: `a\gnim`. It wrote two and did not read
+  one; two are still read.
+- **Triple svarita** (᳛) was written twice in eight scripts.
+- **Tamil** writes ऋ, ॠ, ऌ and ॡ as ருʼ, ரூʼ, லுʼ and லூʼ. It wrote them as ரி, ரீ, லி and லீ, so that रि was
+  read as ऋ: அக³்நிர்ஹி came back as अग्नृ्हि.
+- **Thai** หํ is हं, and ผํ is फं; they were read as jihvamuliya and upadhmaniya.
+- **Kannada** has the double and triple svarita (᳚ ᳛).
+- **Symbols that Roman schemes lack**, such as the Om of Sharada, are written as their name; they
+  were lost.
 - **The short names `bn`, `gu`, `ta` and `te`** work as a target, and `or`, `od`, `pa`, `ml`, `si`
   and `hk` with their scripts.
 - **README**: its examples run, and those in Rust are now tested. It named a Python class and an
@@ -28,6 +57,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Rust API: `AlphabetToken` has `ConsonantRra`, `ConsonantRrha` and `ConsonantYa`, for the letters
   above. A `match` on all its variants needs them.
+- Schemas built into the library can have a section `output_only`: spellings that are written for a
+  token, but read as another.
+
+### Removed
+- Rust API: `SpecialKs`, `SpecialJny` and `ConsonantRr` of `AbugidaToken`. The first two stood for two
+  consonants, the third is `ConsonantRra`.
 
 ## [0.6.0] - 2026-12-31
 

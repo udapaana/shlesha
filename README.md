@@ -109,13 +109,15 @@ Use the name or an alias, in lowercase.
 
 ### What a script cannot write
 
-- **A sound the target has no letter for** is written as its name in brackets, and read back from
-  it, so that nothing is lost: कृ in Gurmukhi is `ਕ[VowelSignR]`.
+- **A sound that shares a letter with another** is written with that letter, as is usual in the
+  script, and cannot be told from it afterwards: v and b in Bengali, short and long e in Bengali
+  and Gujarati, ऋ and रि in Gurmukhi, Takri, Kaithi and Dogra (the last two only where they have no
+  letter for it).
+- **Any other sound the target has no letter for** is written as its name in brackets, and read
+  back from it: ऽ in Gurmukhi is `[MarkAvagraha]`, short e in IAST `[VowelE]`.
 - **Text foreign to the source script** is left as it is. That includes some letters used for
-  modern languages only: ഴ and റ of Malayalam, ੱ of Gurmukhi, and the vowels ඇ and ඈ and the
-  prenasalized consonants of Sinhala.
-- **Bengali and Gujarati** do not yet write the long e and o of the other scripts, nor Bengali the
-  v: देव gives `দ[VowelSignEe][ConsonantV]` and `દ[VowelSignEe]વ`.
+  modern languages only: ഴ and റ of Malayalam, ள and ற of Tamil, ఱ of Telugu, ੱ of Gurmukhi, and
+  the vowels ඇ and ඈ and the prenasalized consonants of Sinhala.
 
 `transliterate_with_metadata` exists too, but at present its list of unknown tokens is always empty.
 
@@ -176,7 +178,8 @@ ones, and `VowelE` and `VowelO` are short, `VowelEe` and `VowelOo` long.
 | Remove one, or all | `remove_schema(name)`, `clear_runtime_schemas()` | `removeSchema(name)`, `clearRuntimeSchemas()` |
 
 To add a script to the library itself, put its schema in `schemas/` and build: `build.rs` makes a
-converter of every schema that has one of the two targets.
+converter of every schema that has one of the two targets. Such a schema can also have a section
+`output_only`, for sounds that are written with the letter of another, like v in Bengali.
 
 ## How it works
 

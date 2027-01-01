@@ -48,18 +48,18 @@ mappings:
     ConsonantNy: "𑚓"
     
     # Retroflex stops
-    ConsonantTt: "𑚔"
-    ConsonantTth: "𑚕"
-    ConsonantDd: "𑚖"
-    ConsonantDdh: "𑚗"
-    ConsonantNn: "𑚘"
+    ConsonantTt: "𑚙"
+    ConsonantTth: "𑚚"
+    ConsonantDd: "𑚛"
+    ConsonantDdh: "𑚜"
+    ConsonantNn: "𑚝"
     
     # Dental stops
-    ConsonantT: "𑚙"
-    ConsonantTh: "𑚚"
-    ConsonantD: "𑚛"
-    ConsonantDh: "𑚜"
-    ConsonantN: "𑚝"
+    ConsonantT: "𑚔"
+    ConsonantTh: "𑚕"
+    ConsonantD: "𑚖"
+    ConsonantDh: "𑚗"
+    ConsonantN: "𑚘"
     
     # Labial stops
     ConsonantP: "𑚞"
@@ -82,21 +82,21 @@ mappings:
     ConsonantH: "𑚩"
     
     # Additional consonants
-    ConsonantRr: "𑚪"  # RRA
-    ConsonantSs: "𑚫"  # SSA
+    ConsonantRra: "𑚪"  # RRA
+    ConsonantLl: "𑚥𑚷"
 
   marks:
-    MarkAnusvara: "𑚬"
-    MarkVisarga: "𑚷"
+    MarkAnusvara: "𑚫"
+    MarkVisarga: "𑚬"
     MarkVirama: "𑚶"
-    MarkNukta: "𑚸"
+    MarkNukta: "𑚷"
 
   vedic:
     # Using Devanagari Vedic marks as Takri uses them
     MarkVerticalLineAbove: "॑"
     MarkLineBelow: "॒"
     MarkDoubleVerticalAbove: "᳚"
-    MarkTripleVerticalAbove: "᳛᳛"
+    MarkTripleVerticalAbove: ["᳛", "᳛᳛"]
     # Additional Vedic marks
     MarkKampa: "\u1CD0"      # ᳐
     MarkPrachaya: "\u1CD2"   # ᳒
@@ -123,6 +123,20 @@ mappings:
     PuncDanda: "।"
     PuncDoubleDanda: "॥"
     PuncAbbreviation: "॰"
+
+# Written for a sound that has no letter of its own. On input these read as what they usually
+# stand for.
+output_only:
+  MarkCandrabindu: "𑚫"
+  VowelR: "𑚤𑚮"
+  VowelRr: "𑚤𑚯"
+  VowelL: "𑚥𑚮"
+  VowelLl: "𑚥𑚯"
+  VowelSignR: "𑚶𑚤𑚮"
+  VowelSignRr: "𑚶𑚤𑚯"
+  VowelSignL: "𑚶𑚥𑚮"
+  VowelSignLl: "𑚶𑚥𑚯"
+  ConsonantSs: "𑚋"
 
 codegen:
   processor_type: "indic_converter"

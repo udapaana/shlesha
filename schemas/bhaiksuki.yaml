@@ -19,7 +19,6 @@ mappings:
     VowelR: "𑰆"
     VowelRr: "𑰇"
     VowelL: "𑰈"
-    VowelLl: "𑰉"
     VowelEe: "𑰊"
     VowelAi: "𑰋"
     VowelOo: "𑰌"
@@ -34,7 +33,6 @@ mappings:
     VowelSignR: "𑰴"
     VowelSignRr: "𑰵"
     VowelSignL: "𑰶"
-    VowelSignLl: "𑰷"
     VowelSignEe: "𑰸"
     VowelSignAi: "𑰹"
     VowelSignOo: "𑰺"
@@ -56,18 +54,18 @@ mappings:
     ConsonantNy: "𑰗"
     
     # Retroflex stops
-    ConsonantTt: "𑰘"
-    ConsonantTth: "𑰙"
-    ConsonantDd: "𑰚"
-    ConsonantDdh: "𑰛"
-    ConsonantNn: "𑰜"
+    ConsonantTt: "𑰝"
+    ConsonantTth: "𑰞"
+    ConsonantDd: "𑰟"
+    ConsonantDdh: "𑰠"
+    ConsonantNn: "𑰡"
     
     # Dental stops
-    ConsonantT: "𑰝"
-    ConsonantTh: "𑰞"
-    ConsonantD: "𑰟"
-    ConsonantDh: "𑰠"
-    ConsonantN: "𑰡"
+    ConsonantT: "𑰘"
+    ConsonantTh: "𑰙"
+    ConsonantD: "𑰚"
+    ConsonantDh: "𑰛"
+    ConsonantN: "𑰜"
     
     # Labial stops
     ConsonantP: "𑰢"
@@ -91,19 +89,18 @@ mappings:
     ConsonantH: "𑰮"
 
   marks:
-    MarkAnusvara: "𑰼"
-    MarkVisarga: "𑰽"
-    MarkCandrabindu: "𑰾"
+    MarkAnusvara: "𑰽"
+    MarkVisarga: "𑰾"
+    MarkCandrabindu: "𑰼"
     MarkVirama: "𑰿"
-    MarkNukta: "𑱀"
-    MarkAvagraha: "𑱁"
+    MarkAvagraha: "𑱀"
 
   vedic:
     # Using Devanagari Vedic marks as Bhaiksuki uses them
     MarkVerticalLineAbove: "॑"
     MarkLineBelow: "॒"
     MarkDoubleVerticalAbove: "᳚"
-    MarkTripleVerticalAbove: "᳛᳛"
+    MarkTripleVerticalAbove: ["᳛", "᳛᳛"]
     # Additional Vedic marks
     MarkKampa: "\u1CD0"      # ᳐
     MarkPrachaya: "\u1CD2"   # ᳒
@@ -130,6 +127,13 @@ mappings:
     PuncDanda: "𑱂"
     PuncDoubleDanda: "𑱃"
     PuncAbbreviation: "॰"
+
+# Written for a sound that has no letter of its own. On input these read as what they usually
+# stand for.
+output_only:
+  VowelLl: "𑰈"
+  VowelSignLl: "𑰶"
+  ConsonantLl: "𑰩"
 
 codegen:
   processor_type: "indic_converter"

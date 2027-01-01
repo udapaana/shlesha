@@ -57,17 +57,17 @@ mappings:
     ConsonantNy: "𑆚"
     
     # Retroflex stops
-    ConsonantTt: "𑆛"
-    ConsonantTth: "𑆜"
-    ConsonantDd: "𑆝"
-    ConsonantDdh: "𑆞"
+    ConsonantTt: "𑆠"
+    ConsonantTth: "𑆡"
+    ConsonantDd: "𑆢"
+    ConsonantDdh: "𑆣"
     ConsonantN: "𑆟"
     
     # Dental stops
-    ConsonantT: "𑆠"
-    ConsonantTh: "𑆡"
-    ConsonantD: "𑆢"
-    ConsonantDh: "𑆣"
+    ConsonantT: "𑆛"
+    ConsonantTh: "𑆜"
+    ConsonantD: "𑆝"
+    ConsonantDh: "𑆞"
     ConsonantNn: "𑆤"
     
     # Labial stops
@@ -102,8 +102,8 @@ mappings:
     MarkNukta: "𑇊"
     MarkAvagraha: "𑇁"
     # Vedic-specific marks in Sharada
-    MarkJihvamuliya: "𑇅"
-    MarkUpadhmaniya: "𑇆"
+    MarkJihvamuliya: "𑇂"
+    MarkUpadhmaniya: "𑇃"
 
   vedic:
     # Using Devanagari Vedic marks as Sharada uses them

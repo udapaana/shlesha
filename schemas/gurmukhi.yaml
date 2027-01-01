@@ -119,5 +119,18 @@ mappings:
     Digit8: "੮"
     Digit9: "੯"
 
+# Written for a sound that has no letter of its own. On input these read as what they usually
+# stand for.
+output_only:
+  VowelR: "ਰਿ"
+  VowelRr: "ਰੀ"
+  VowelL: "ਲਿ"
+  VowelLl: "ਲੀ"
+  VowelSignR: "੍ਰਿ"
+  VowelSignRr: "੍ਰੀ"
+  VowelSignL: "੍ਲਿ"
+  VowelSignLl: "੍ਲੀ"
+  ConsonantSs: "ਸ਼"
+
 codegen:
   processor_type: "indic_token_based"

@@ -1,7 +1,7 @@
 use handlebars::Handlebars;
 use rustc_hash::FxHashMap;
 use serde_json::json;
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::env;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -57,6 +57,8 @@ struct ScriptSchema {
     metadata: ScriptMetadata,
     target: Option<String>, // "alphabet_tokens" or "abugida_tokens" (optional for legacy schemas)
     mappings: TokenMappings,
+    /// Spellings for sounds without a letter of their own: written, but not read as that token
+    output_only: Option<BTreeMap<String, String>>,
     #[allow(dead_code)]
     codegen: Option<CodegenConfig>,
 }
@@ -1188,6 +1190,19 @@ fn generate_token_based_converter(
             .collect();
         mappings.push(json!({
             "category": "Digits",
+            "entries": entries
+        }));
+    }
+
+    if let Some(ref output_only) = schema.output_only {
+        let entries: Vec<_> = output_only
+            .iter()
+            .map(|(token, spelling)| {
+                json!({ "token": token, "preferred": spelling, "all_inputs": [] })
+            })
+            .collect();
+        mappings.push(json!({
+            "category": "Output only",
             "entries": entries
         }));
     }

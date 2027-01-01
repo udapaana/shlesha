@@ -258,6 +258,9 @@ fn prop_devanagari_roundtrip(text: String) -> TestResult {
             // Devanagari block (U+0900-U+097F) + Extended (U+A8E0-U+A8FF)
             (code >= 0x0900 && code <= 0x097F) || (code >= 0xA8E0 && code <= 0xA8FF)
         })
+        // Bengali and Gujarati have no short e and o, and Bengali writes v as b. A nukta joins the
+        // letter before it to another one. tests/script_letters_tests.rs covers these.
+        .filter(|c| !"ऎऒ\u{946}\u{94a}व\u{93c}".contains(*c))
         .take(50) // Limit length for test performance
         .collect();
 

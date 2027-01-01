@@ -61,8 +61,10 @@ mappings:
     ConsonantH: "h"
 
   marks:
-    MarkAnusvara: ["M", ".N", ".n"]  # prefer "M" for output
+    MarkAnusvara: ["M", ".n"]
     MarkVisarga: "H"
+    MarkCandrabindu: ".N"
+    MarkAvagraha: ".a"
 
   vedic:
     # Vedic accent marks

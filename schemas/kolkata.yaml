@@ -22,6 +22,7 @@ mappings:
     VowelAi: "ai"
     VowelOo: "o"
     VowelAu: "au"
+    VowelLl: "ḹ"
 
   consonants:
     ConsonantK: "k"
@@ -57,10 +58,13 @@ mappings:
     ConsonantSs: "ṣ"
     ConsonantS: "s"
     ConsonantH: "h"
+    ConsonantLl: "ḻ"
 
   marks:
     MarkAnusvara: "ṃ"
     MarkVisarga: "ḥ"
+    MarkCandrabindu: "m̐"
+    MarkAvagraha: "'"
     
   vedic:
     # Vedic accent marks (Unicode combining diacritics)

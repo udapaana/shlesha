@@ -216,6 +216,56 @@ fn split_ligatures<'a>(input: &'a str, script: &str) -> Cow<'a, str> {
     output
 }
 
+/// Thai writes e, ai and o before their consonant, and au around it. Put such a sign after the
+/// consonant, as in the other scripts.
+fn thai_signs_after_consonants(tokens: HubTokenSequence) -> HubTokenSequence {
+    use AbugidaToken::{VowelSignAa, VowelSignAi, VowelSignAu, VowelSignEe, VowelSignOo};
+    let mut output = Vec::with_capacity(tokens.len());
+    let mut tokens = tokens.into_iter().peekable();
+    while let Some(token) = tokens.next() {
+        let before = matches!(
+            token,
+            HubToken::Abugida(VowelSignEe | VowelSignAi | VowelSignOo)
+        );
+        match tokens.next_if(|next| before && next.is_consonant()) {
+            Some(consonant) => {
+                output.push(consonant);
+                let around = token == HubToken::Abugida(VowelSignEe)
+                    && tokens
+                        .next_if(|next| *next == HubToken::Abugida(VowelSignAa))
+                        .is_some();
+                output.push(if around {
+                    HubToken::Abugida(VowelSignAu)
+                } else {
+                    token
+                });
+            }
+            None => output.push(token),
+        }
+    }
+    output
+}
+
+/// The reverse of [`thai_signs_after_consonants`]
+fn thai_signs_before_consonants(tokens: &HubTokenSequence) -> HubTokenSequence {
+    use AbugidaToken::{VowelSignAa, VowelSignAi, VowelSignAu, VowelSignEe, VowelSignOo};
+    let mut output: HubTokenSequence = Vec::with_capacity(tokens.len() + 1);
+    for token in tokens {
+        let after_consonant = output.last().is_some_and(HubToken::is_consonant);
+        match token {
+            HubToken::Abugida(VowelSignEe | VowelSignAi | VowelSignOo) if after_consonant => {
+                output.insert(output.len() - 1, token.clone());
+            }
+            HubToken::Abugida(VowelSignAu) if after_consonant => {
+                output.insert(output.len() - 1, HubToken::Abugida(VowelSignEe));
+                output.push(HubToken::Abugida(VowelSignAa));
+            }
+            _ => output.push(token.clone()),
+        }
+    }
+    output
+}
+
 /// Finds the names in the `[TokenName]` notation. It remembers the next closing bracket, so that
 /// a text with many opening ones is not searched to its end for each.
 struct BracketedNames<'a> {
@@ -321,7 +371,13 @@ impl TokenConverterRegistry {
             let tokens = if converter.is_alphabet() {
                 converter.string_to_tokens(&detach_accents(input, converter.as_ref()))
             } else {
-                converter.string_to_tokens(&split_ligatures(input, converter.script_name()))
+                let script = converter.script_name();
+                let tokens = converter.string_to_tokens(&split_ligatures(input, script));
+                if script == "thai" {
+                    thai_signs_after_consonants(tokens)
+                } else {
+                    tokens
+                }
             };
             return Ok(tokens);
         }
@@ -339,8 +395,12 @@ impl TokenConverterRegistry {
     ) -> Result<String, ConverterError> {
         // Try direct script name first
         if let Some(&converter_index) = self.script_to_converter.get(script) {
-            let output = self.converters[converter_index].tokens_to_string(tokens);
-            return Ok(output);
+            let converter = &self.converters[converter_index];
+            return Ok(if converter.script_name() == "thai" {
+                converter.tokens_to_string(&thai_signs_before_consonants(tokens))
+            } else {
+                converter.tokens_to_string(tokens)
+            });
         }
 
         Err(ConverterError::ConversionFailed {

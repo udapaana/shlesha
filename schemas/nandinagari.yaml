@@ -18,8 +18,6 @@ mappings:
     VowelUu: "𑦥"
     VowelR: "𑦦"
     VowelRr: "𑦧"
-    VowelL: "𑦨"
-    VowelLl: "𑦩"
     VowelEe: "𑦪"
     VowelAi: "𑦫"
     VowelOo: "𑦬"
@@ -33,8 +31,6 @@ mappings:
     VowelSignUu: "𑧕"
     VowelSignR: "𑧖"
     VowelSignRr: "𑧗"
-    VowelSignL: "𑧘"
-    VowelSignLl: "𑧙"
     VowelSignEe: "𑧚"
     VowelSignAi: "𑧛"
     VowelSignOo: "𑧜"
@@ -56,18 +52,18 @@ mappings:
     ConsonantNy: "𑦷"
     
     # Retroflex stops
-    ConsonantTt: "𑦸"
-    ConsonantTth: "𑦹"
-    ConsonantDd: "𑦺"
-    ConsonantDdh: "𑦻"
-    ConsonantNn: "𑦼"
+    ConsonantTt: "𑦽"
+    ConsonantTth: "𑦾"
+    ConsonantDd: "𑦿"
+    ConsonantDdh: "𑧀"
+    ConsonantNn: "𑧁"
     
     # Dental stops
-    ConsonantT: "𑦽"
-    ConsonantTh: "𑦾"
-    ConsonantD: "𑦿"
-    ConsonantDh: "𑧀"
-    ConsonantN: "𑧁"
+    ConsonantT: "𑦸"
+    ConsonantTh: "𑦹"
+    ConsonantD: "𑦺"
+    ConsonantDh: "𑦻"
+    ConsonantN: "𑦼"
     
     # Labial stops
     ConsonantP: "𑧂"
@@ -96,17 +92,15 @@ mappings:
   marks:
     MarkAnusvara: "𑧞"
     MarkVisarga: "𑧟"
-    MarkCandrabindu: "𑧠"
-    MarkVirama: "𑧡"
-    MarkNukta: "𑧢"
-    MarkAvagraha: "𑧣"
+    MarkVirama: "𑧠"
+    MarkAvagraha: "𑧡"
 
   vedic:
     # Using Devanagari Vedic marks as Nandinagari uses them
     MarkVerticalLineAbove: "॑"
     MarkLineBelow: "॒"
     MarkDoubleVerticalAbove: "᳚"
-    MarkTripleVerticalAbove: "᳛᳛"
+    MarkTripleVerticalAbove: ["᳛", "᳛᳛"]
     # Additional Vedic marks
     MarkKampa: "\u1CD0"      # ᳐
     MarkPrachaya: "\u1CD2"   # ᳒
@@ -117,16 +111,16 @@ mappings:
     MarkSamaVairaja: "\u1CF3"   # ᳳ
 
   digits:
-    Digit0: "𑧰"
-    Digit1: "𑧱"
-    Digit2: "𑧲"
-    Digit3: "𑧳"
-    Digit4: "𑧴"
-    Digit5: "𑧵"
-    Digit6: "𑧶"
-    Digit7: "𑧷"
-    Digit8: "𑧸"
-    Digit9: "𑧹"
+    Digit0: "೦"
+    Digit1: "೧"
+    Digit2: "೨"
+    Digit3: "೩"
+    Digit4: "೪"
+    Digit5: "೫"
+    Digit6: "೬"
+    Digit7: "೭"
+    Digit8: "೮"
+    Digit9: "೯"
 
   punctuation:
     # Nandinagari punctuation
@@ -137,7 +131,16 @@ mappings:
   special:
     # Nandinagari special marks
     MarkGap: "𑧤"  # Gap filler
-    MarkHeadstroke: "𑧥"  # Headstroke
+    MarkHeadstroke: "𑧣"
+
+# Written for a sound that has no letter of its own. On input these read as what they usually
+# stand for.
+output_only:
+  MarkCandrabindu: "𑧞"
+  VowelL: "𑧉𑧒"
+  VowelLl: "𑧉𑧓"
+  VowelSignL: "𑧠𑧉𑧒"
+  VowelSignLl: "𑧠𑧉𑧓"
 
 codegen:
   processor_type: "indic_converter"

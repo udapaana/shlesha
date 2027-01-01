@@ -18,10 +18,12 @@ mappings:
     VowelR: "ઋ"
     VowelRr: "ૠ"
     # Gujarati doesn't have distinct vocalic L characters - these will be preserved as tokens
-    VowelE: "એ"
     VowelAi: "ઐ"
-    VowelO: "ઓ"
     VowelAu: "ઔ"
+    VowelEe: "એ"
+    VowelOo: "ઓ"
+    VowelL: "ઌ"
+    VowelLl: "ૡ"
 
   vowel_signs:
     VowelSignAa: "ા"
@@ -32,10 +34,12 @@ mappings:
     VowelSignR: "ૃ"
     VowelSignRr: "ૄ"
     # Gujarati doesn't have distinct vocalic L signs - these will be preserved as tokens
-    VowelSignE: "ે"
     VowelSignAi: "ૈ"
-    VowelSignO: "ો"
     VowelSignAu: "ૌ"
+    VowelSignEe: "ે"
+    VowelSignOo: "ો"
+    VowelSignL: "ૢ"
+    VowelSignLl: "ૣ"
 
   consonants:
     ConsonantK: "ક"
@@ -77,6 +81,9 @@ mappings:
     MarkAnusvara: "ં"
     MarkVisarga: "ઃ"
     MarkVirama: "્"
+    MarkCandrabindu: "ઁ"
+    MarkNukta: "઼"
+    MarkAvagraha: "ઽ"
 
   vedic:
     # MarkVerticalLineAbove: (unmarked - udatta is the default tone)
@@ -96,6 +103,14 @@ mappings:
     Digit7: "૭"
     Digit8: "૮"
     Digit9: "૯"
+
+# Written for a sound that has no letter of its own. On input these read as what they usually
+# stand for.
+output_only:
+  VowelE: "એ"
+  VowelSignE: "ે"
+  VowelO: "ઓ"
+  VowelSignO: "ો"
 
 codegen:
   processor_type: "indic_token_based"

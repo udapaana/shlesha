@@ -65,11 +65,12 @@ mappings:
     MarkAnusvara: "M"
     MarkVisarga: "H"
     MarkAvagraha: "`"    # avagraha (ऽ) - using backtick to avoid escaping issues
+    MarkCandrabindu: "~"
     
   vedic:
     # Vedic accent marks
     MarkVerticalLineAbove: "/"     # udatta (raised/high pitch)
-    MarkLineBelow: "\\\\"   # anudatta (not raised/low pitch) - escaped backslash  
+    MarkLineBelow: ["\\", "\\\\"]   # anudatta: one backslash; two, written until 0.6.1, are read too
     MarkSvarita: "^"    # svarita (high falling pitch)
     MarkDoubleVerticalAbove: "^^"  # double svarita
     MarkTripleVerticalAbove: "^^^" # triple svarita
