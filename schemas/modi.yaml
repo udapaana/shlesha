@@ -92,6 +92,15 @@ mappings:
     
     # Retroflex liquid
     ConsonantLl: "𑘯"
+    # Letters with a nukta
+    ConsonantQa: "𑘎²"
+    ConsonantKha: "𑘏²"
+    ConsonantGha: "𑘐²"
+    ConsonantZa: "𑘕²"
+    ConsonantRra: "𑘚²"
+    ConsonantRrha: "𑘛²"
+    ConsonantFa: "𑘣²"
+    ConsonantYa: "𑘧²"
 
   marks:
     MarkAnusvara: "𑘽"

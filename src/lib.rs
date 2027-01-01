@@ -358,11 +358,11 @@ mod tests {
 
         // Level 3: Roman script with unknown characters (IAST → Devanagari)
         let result = transliterator
-            .transliterate("dharmaqx", "iast", "devanagari")
+            .transliterate("dharmawx", "iast", "devanagari")
             .unwrap();
-        // q and x are not part of IAST, so they pass through unchanged
+        // w and x are not part of IAST, so they pass through unchanged
         // Note: "dharma" has implicit 'a' after both 'r' and 'm', so no virama
-        assert_eq!(result, "धर्मqx");
+        assert_eq!(result, "धर्मwx");
 
         // Test metadata collection with unknown characters
         let result = transliterator

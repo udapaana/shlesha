@@ -1,0 +1,251 @@
+//! What stands between two letters that would be read as another if they were written together:
+//! अइ is `a:i` in Roman, as ISO 15919 has it, since `ai` is ऐ. In Indic scripts a zero-width
+//! non-joiner does the same for a virama and a vowel, where the vowel is written with a consonant.
+//!
+//! An empty unknown token stands between Roman letters for an order that they alone do not show:
+//! a consonant with virama before an independent vowel (क्ऋ, not कृ), and an accent before an
+//! anusvara, candrabindu or visarga.
+//!
+//! A text can have such characters itself, so one that stands there is written once more.
+
+use crate::modules::hub::{AbugidaToken, AlphabetToken, HubToken, HubTokenSequence, UnknownText};
+use std::borrow::Cow;
+
+const ROMAN: &str = ":";
+const INDIC: &str = "\u{200C}";
+
+/// The pairs of tokens of a script that run together
+pub struct Separators {
+    is_alphabet: bool,
+    /// Whether any letters of the script run together
+    is_needed: bool,
+    /// For the index of each token, a bit for the index of each that cannot follow it
+    rows: Vec<[u64; 4]>,
+    /// Three tokens that run together where the first two do not: L, L and i are ळ्ळि, but `LLi` is
+    /// ऌ in ITRANS. The separator stands before the third.
+    threes: Vec<[usize; 3]>,
+}
+
+fn index(token: &HubToken) -> Option<usize> {
+    match token {
+        HubToken::Alphabet(token) => token.index(),
+        HubToken::Abugida(token) => token.index(),
+    }
+}
+
+impl Separators {
+    /// `write` gives the spelling of a token, and `longest` the length of the longest spelling
+    /// that a text starts with. `spellings` are all that the schema reads.
+    pub(crate) fn new(
+        is_alphabet: bool,
+        write: impl Fn(&HubToken) -> Option<String>,
+        spellings: &[&str],
+        longest: impl Fn(&str) -> Option<usize>,
+    ) -> Self {
+        let all: Vec<HubToken> = if is_alphabet {
+            AlphabetToken::ALL
+                .iter()
+                .cloned()
+                .map(HubToken::Alphabet)
+                .collect()
+        } else {
+            AbugidaToken::ALL
+                .iter()
+                .cloned()
+                .map(HubToken::Abugida)
+                .collect()
+        };
+        let mut rows = vec![[0; 4]; all.len()];
+        let written: Vec<(usize, HubToken, String)> = (all.into_iter().enumerate())
+            .filter_map(|(index, token)| write(&token).map(|text| (index, token, text)))
+            .collect();
+        let mut text = String::new();
+        for (row, first, start) in &written {
+            text.clone_from(start);
+            for (column, second, end) in &written {
+                let may_meet = is_alphabet
+                    || *first == HubToken::Abugida(AbugidaToken::MarkVirama) && second.is_vowel()
+                    || first.is_vedic_accent() && second.is_vedic_accent();
+                if !may_meet {
+                    continue;
+                }
+                text.truncate(start.len());
+                text.push_str(end);
+                if longest(&text) != Some(start.len()) {
+                    rows[*row][column / 64] |= 1 << (column % 64);
+                }
+            }
+        }
+        let mut threes = Vec::new();
+        for spelling in spellings.iter().filter(|_| is_alphabet) {
+            for (first, _, start) in &written {
+                let Some(after_first) = spelling.strip_prefix(start.as_str()) else {
+                    continue;
+                };
+                for (second, _, middle) in &written {
+                    let Some(rest) = after_first.strip_prefix(middle.as_str()) else {
+                        continue;
+                    };
+                    if rest.is_empty() || rows[*first][second / 64] >> (second % 64) & 1 == 1 {
+                        continue;
+                    }
+                    let thirds = written.iter().filter(|(_, _, end)| end.starts_with(rest));
+                    threes.extend(thirds.map(|(third, _, _)| [*first, *second, *third]));
+                }
+            }
+        }
+        Self {
+            is_alphabet,
+            is_needed: is_alphabet || rows.iter().flatten().any(|bits| *bits != 0),
+            rows,
+            threes,
+        }
+    }
+
+    fn run_together(&self, first: &HubToken, second: &HubToken) -> bool {
+        match (index(first), index(second)) {
+            (Some(row), Some(column)) => self.rows[row][column / 64] >> (column % 64) & 1 == 1,
+            _ => false,
+        }
+    }
+
+    /// Whether a token needs a separator before it, after these
+    fn is_read_otherwise(&self, before: &[HubToken], next: &HubToken) -> bool {
+        let Some((last, before)) = before.split_last() else {
+            return false;
+        };
+        self.run_together(last, next)
+            || !self.threes.is_empty()
+                && before.last().is_some_and(|first| {
+                    match (index(first), index(last), index(next)) {
+                        (Some(first), Some(second), Some(third)) => {
+                            self.threes.contains(&[first, second, third])
+                        }
+                        _ => false,
+                    }
+                })
+    }
+
+    /// Whether the order of the two can need an empty token
+    fn can_be_apart(&self, first: &HubToken, second: &HubToken) -> bool {
+        self.is_alphabet
+            && ((first.is_consonant() && second.is_vowel())
+                || (first.is_vedic_accent() && second.is_yogavaha()))
+    }
+
+    fn separator(&self) -> HubToken {
+        if self.is_alphabet {
+            HubToken::Alphabet(AlphabetToken::Unknown(ROMAN.into()))
+        } else {
+            HubToken::Abugida(AbugidaToken::Unknown(INDIC.into()))
+        }
+    }
+
+    /// Whether a separator has to be written, or stands in the text itself
+    fn has_place(&self, tokens: &HubTokenSequence) -> bool {
+        let mut before = None;
+        for (place, token) in tokens.iter().enumerate() {
+            let next = index(token);
+            match (before, next) {
+                (Some(row), Some(column)) => {
+                    let row: &[u64; 4] = &self.rows[row];
+                    let together = row[column / 64] >> (column % 64) & 1 == 1;
+                    if together
+                        || !self.threes.is_empty()
+                            && self.is_read_otherwise(&tokens[..place], token)
+                    {
+                        return true;
+                    }
+                }
+                (_, None) => {
+                    if matches!(token.as_unknown_string(), Some("" | ROMAN | INDIC)) {
+                        return true;
+                    }
+                }
+                _ => {}
+            }
+            before = next;
+        }
+        false
+    }
+
+    /// The tokens to write, with the separators
+    pub(crate) fn insert<'a>(&self, tokens: &'a HubTokenSequence) -> Cow<'a, HubTokenSequence> {
+        if !self.is_needed || !self.has_place(tokens) {
+            return Cow::Borrowed(tokens);
+        }
+        let separator = self.separator();
+        let mut output: HubTokenSequence = Vec::with_capacity(tokens.len() + 8);
+        let mut position = 0;
+        while position < tokens.len() {
+            let token = &tokens[position];
+            output.push(token.clone());
+            position += 1;
+            let between = tokens[position..]
+                .iter()
+                .take_while(|token| **token == separator || is_empty(token))
+                .count();
+            let Some(next) = tokens.get(position + between) else {
+                continue;
+            };
+            let written = tokens[position..position + between]
+                .iter()
+                .filter(|token| **token == separator)
+                .count();
+            let together = self.is_read_otherwise(&tokens[..position], next);
+            let apart = self.can_be_apart(token, next);
+            if !together && !apart {
+                continue;
+            }
+            let more = match written {
+                0 => usize::from(between > 0 && apart),
+                _ => written + usize::from(apart),
+            };
+            output.extend(std::iter::repeat_n(
+                separator.clone(),
+                usize::from(together) + more,
+            ));
+            position += between;
+        }
+        Cow::Owned(output)
+    }
+
+    /// The tokens that were read from a text, without the separators
+    pub(crate) fn remove(&self, tokens: HubTokenSequence, text: &str) -> HubTokenSequence {
+        let written = if self.is_alphabet { ROMAN } else { INDIC };
+        if !self.is_needed || !text.contains(written) {
+            return tokens;
+        }
+        let separator = self.separator();
+        let mut output: HubTokenSequence = Vec::with_capacity(tokens.len());
+        let mut tokens = tokens.into_iter().peekable();
+        while let Some(token) = tokens.next() {
+            if token != separator {
+                output.push(token);
+                continue;
+            }
+            let mut count = 1;
+            while tokens.next_if_eq(&separator).is_some() {
+                count += 1;
+            }
+            if let (Some(first), Some(second)) = (output.last(), tokens.peek()) {
+                let apart = self.can_be_apart(first, second);
+                count -= usize::from(self.is_read_otherwise(&output, second));
+                if apart && count > 0 {
+                    count -= 1;
+                    if count == 0 {
+                        output.push(HubToken::Alphabet(AlphabetToken::Unknown(
+                            UnknownText::from(""),
+                        )));
+                    }
+                }
+            }
+            output.extend(std::iter::repeat_n(separator.clone(), count));
+        }
+        output
+    }
+}
+
+fn is_empty(token: &HubToken) -> bool {
+    token.as_unknown_string().is_some_and(str::is_empty)
+}

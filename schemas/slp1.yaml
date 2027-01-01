@@ -60,6 +60,15 @@ mappings:
     ConsonantS: "s"
     ConsonantH: "h"
     ConsonantLl: "L"  # Vedic ḷ
+    # Letters with a nukta
+    ConsonantQa: "k0"
+    ConsonantKha: "K0"
+    ConsonantGha: "g0"
+    ConsonantZa: "j0"
+    ConsonantRra: "q0"
+    ConsonantRrha: "Q0"
+    ConsonantFa: "P0"
+    ConsonantYa: "y0"
 
   marks:
     MarkAnusvara: "M"

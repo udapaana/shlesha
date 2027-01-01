@@ -4,6 +4,12 @@ use super::{AbugidaToken, AlphabetToken, HubError, HubToken, HubTokenSequence};
 /// Uses an optimized state machine approach instead of stack-based processing
 pub struct TraitBasedConverter;
 
+/// An empty token, for an order of letters that Roman schemes do not show by themselves:
+/// see `script_converter/separators.rs`
+fn apart() -> HubToken {
+    HubToken::Alphabet(AlphabetToken::Unknown("".into()))
+}
+
 impl TraitBasedConverter {
     /// Convert abugida tokens to alphabet tokens using state machine approach
     pub fn abugida_to_alphabet(tokens: &HubTokenSequence) -> Result<HubTokenSequence, HubError> {
@@ -48,6 +54,10 @@ impl TraitBasedConverter {
                         }
                     } else if abugida_token.is_virama() {
                         // Virama consumed - skip it (implicit 'a' already suppressed above)
+                        if tokens.get(i + 1).is_some_and(HubToken::is_vowel) {
+                            // क् and ऋ, not कृ
+                            result.push(apart());
+                        }
                     } else if abugida_token.is_vowel_sign() {
                         // Convert vowel sign to corresponding vowel
                         if let Some(vowel) = abugida_token.sign_to_vowel() {
@@ -65,6 +75,13 @@ impl TraitBasedConverter {
                     } else if abugida_token.is_mark() {
                         if let Some(alphabet_mark) = abugida_token.to_alphabet() {
                             let current_token = HubToken::Alphabet(alphabet_mark);
+                            if current_token.is_yogavaha()
+                                && result.last().is_some_and(HubToken::is_vedic_accent)
+                            {
+                                // Already in the order of Roman schemes: keep it from being
+                                // taken for the usual one of Indic scripts
+                                result.push(apart());
+                            }
 
                             // In Roman scripts, vedic accents come before yogavaha marks
                             // If we're converting from Indic (where it's yogavaha + accent)
@@ -72,7 +89,11 @@ impl TraitBasedConverter {
                             // and the previous token was yogavaha
                             if current_token.is_vedic_accent() && !result.is_empty() {
                                 if let Some(last_token) = result.last() {
-                                    if last_token.is_yogavaha() {
+                                    let kept_apart = result
+                                        .iter()
+                                        .nth_back(1)
+                                        .is_some_and(|token| *token == apart());
+                                    if last_token.is_yogavaha() && !kept_apart {
                                         // Pop the yogavaha, push vedic accent, then push yogavaha back
                                         let yogavaha = result.pop().unwrap();
                                         result.push(current_token);
@@ -231,7 +252,10 @@ impl TraitBasedConverter {
                             result.push(HubToken::Abugida(AbugidaToken::Unknown(s.clone())));
                         }
                     } else if let AlphabetToken::Unknown(s) = alphabet_token {
-                        result.push(HubToken::Abugida(AbugidaToken::Unknown(s.clone())));
+                        // An empty one has kept apart the tokens around it
+                        if !s.is_empty() {
+                            result.push(HubToken::Abugida(AbugidaToken::Unknown(s.clone())));
+                        }
                     } else {
                         // Other tokens - try direct mapping
                         if let Some(abugida_token) = alphabet_token.to_abugida() {

@@ -231,8 +231,8 @@ fn an_accent_stays_with_its_vowel() {
 #[test]
 fn tamil_superscripts_stand_after_the_vowel_sign() {
     let signs = "ग गा गि गी गु गू गृ गॄ गॢ गॣ गॆ गे गै गॊ गो गौ ग् गं गः गी॒ गां॑";
-    let tamil = "க³ கா³ கி³ கீ³ கு³ கூ³ க்³ருʼ க்³ரூʼ க்³லுʼ க்³லூʼ கெ³ கே³ கை³ கொ³ கோ³ கௌ³ க்³ க³ஂ \
-                 க³ஃ கீ³॒ கா³ஂ॑";
+    let tamil = "க³ கா³ கி³ கீ³ கு³ கூ³ க்³ருʼ க்³ரூʼ க்³லுʼ க்³லூʼ கெ³ கே³ கை³ கொ³ கோ³ கௌ³ க்³ கஂ³ \
+                 க³ஃ கீ॒³ காஂ॑³";
     check(&[
         (signs, "devanagari", "tamil", tamil),
         (tamil, "tamil", "devanagari", signs),
@@ -246,6 +246,8 @@ fn tamil_superscripts_stand_after_the_vowel_sign() {
         ),
         // As it was written until 0.7.0
         ("க³ீதா ப³ுத³்த⁴ிஃ", "tamil", "devanagari", "गीता बुद्धिः"),
+        // As it was written in 0.7.1
+        ("க³ஂ கீ³॒ கா³ஂ॑ ப்³ருʼஂ", "tamil", "devanagari", "गं गी॒ गां॑ बृं"),
         // Not with a consonant that has no such letter
         ("மா² 5²", "tamil", "iast", "mā² 5²"),
     ]);
@@ -254,7 +256,7 @@ fn tamil_superscripts_stand_after_the_vowel_sign() {
 #[test]
 fn sounds_that_share_a_letter_are_told_apart() {
     for (devanagari, script, word) in [
-        ("देवः विष्णु बीज", "bengali", "দেব²ঃ বি²ষ্ণু বীজ"),
+        ("देवः विष्णु बीज", "bengali", "দেবঃ² বি²ষ্ণু বীজ"),
         ("कॊ को", "gujarati", "કોʼ કો"),
         (
             "विष्णु शिव षष्ठी ऋषि रिपु कृ क्रि",
@@ -265,15 +267,87 @@ fn sounds_that_share_a_letter_are_told_apart() {
         ("ळि लि", "bhaiksuki", "𑰩𑰰² 𑰩𑰰"),
         ("देवाँ देवां", "modi", "𑘟𑘹𑘪𑘰𑘽ʼ 𑘟𑘹𑘪𑘰𑘽"),
         ("हं हँ", "thai", "หํ หํʼ"),
+        ("विं वाँ व॒", "bengali", "বিং² বাঁ² ব॒²"),
+        ("षः बृं", "gurmukhi", "ਸ਼ਃ² ਬ੍ਰਿਂʼ"),
+        ("बृं ब्रिँ बृँ", "takri", "𑚠𑚶𑚤𑚮𑚫ʼ 𑚠𑚶𑚤𑚮𑚫ʼʼ 𑚠𑚶𑚤𑚮𑚫ʼʼʼ"),
     ] {
         check(&[
             (devanagari, "devanagari", script, word),
             (word, script, "devanagari", devanagari),
         ]);
     }
+    // As it was written in 0.7.1
+    check(&[
+        ("বি²ং ব²ঃ বা²ঁ ব²॒", "bengali", "devanagari", "विं वः वाँ व॒"),
+        ("ਸ਼²ਃ ਬ੍ਰਿʼਂ", "gurmukhi", "devanagari", "षः बृं"),
+        ("𑚠𑚶𑚤𑚮ʼ𑚫 𑚊𑚫ʼ", "takri", "devanagari", "बृं कँ"),
+    ]);
     // Text without the signs reads as before
     check(&[
         ("দেবঃ", "bengali", "devanagari", "देबः"),
         ("ਕ੍ਰਿ", "gurmukhi", "devanagari", "क्रि"),
+    ]);
+}
+
+#[test]
+fn letters_with_a_nukta_are_written_with_letters() {
+    // क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़ as single characters, as they come back
+    let devanagari = "\u{958} \u{959} \u{95a} \u{95b} \u{95c} \u{95d} \u{95e} \u{95f}";
+    for (script, letters) in [
+        ("iast", "qa ḵa ġa za r̤a r̤ha fa ẏa"),
+        ("kolkata", "qa ḵa ġa za r̤a r̤ha fa ẏa"),
+        ("slp1", "k0a K0a g0a j0a q0a Q0a P0a y0a"),
+        ("harvard_kyoto", "kxa khxa gxa jxa Dxa Dhxa phxa yxa"),
+        ("velthuis", "qa .kha .ga za Ra Rha fa .ya"),
+        ("wx", "kZa KZa gZa jZa dZa DZa PZa yZa"),
+        ("itrans", "qa Ka Ga za .Da .Dha fa Ya"),
+        ("tamil", "கʼ க²ʼ க³ʼ ஜʼ ட³ʼ ட⁴ʼ ப²ʼ யʼ"),
+        ("malayalam", "ക² ഖ² ഗ² ജ² ഡ² ഢ² ഫ² യ²"),
+        ("modi", "𑘎² 𑘏² 𑘐² 𑘕² 𑘚² 𑘛² 𑘣² 𑘧²"),
+    ] {
+        check(&[
+            (devanagari, "devanagari", script, letters),
+            (letters, script, "devanagari", devanagari),
+        ]);
+    }
+    check(&[("प\u{95d}ना", "devanagari", "iast", "par̤hanā")]);
+}
+
+#[test]
+fn letters_that_would_read_as_another_are_kept_apart() {
+    for (devanagari, script, roman) in [
+        ("प्रउगम्", "iast", "pra:ugam"),
+        ("क्ह ख", "iast", "k:ha kha"),
+        ("क्ह ख", "iso15919", "k:ha kha"),
+        ("स्ह श", "itrans", "s:ha sha"),
+        ("र्ऋ रृ", "iast", "r:ṛ rṛ"),
+        ("क्ऌ कॢ", "iast", "k:ḷ kḷ"),
+        ("ल्ऋ लृ ऌ", "harvard_kyoto", "l::R l:R lR"),
+        ("ळ्ळि ळ्ळ ऌ", "itrans", "LL:i LLa LLi"),
+        ("ओ१ ऒ", "slp1", "o:1 o1"),
+        ("अ॒॒", "baraha", "aq:q"),
+        ("अ॒॒", "slp1", "a\\:\\"),
+        ("अ॒ँ अँ॒", "iast", "a̱:m̐ a̱m̐"),
+        ("र्ऋ रृ", "tamil", "ர்\u{200c}ருʼ ர்ருʼ"),
+        ("र्ऋ रृ", "thai", "รฺ\u{200c}ฤ รฺฤ"),
+        // A colon or a non-joiner of the text itself
+        ("अ:इ राम:", "iast", "a::i rāma:"),
+        ("र्\u{200c}ऋ", "tamil", "ர்\u{200c}\u{200c}ருʼ"),
+    ] {
+        check(&[
+            (devanagari, "devanagari", script, roman),
+            (roman, script, "devanagari", devanagari),
+        ]);
+    }
+    // Versions up to 0.6.1 wrote an anudatta of SLP1 as two characters
+    check(&[("a\\\\", "slp1", "devanagari", "अ॒")]);
+}
+
+#[test]
+fn iast_and_iso_15919_read_each_others_letters_and_the_double_line() {
+    check(&[
+        ("viṣṇō̎ḥ", "iso15919", "devanagari", "विष्णोः᳚"),
+        ("ma̠yūkhai̎ḥ", "iast", "devanagari", "म॒यूखैः᳚"),
+        ("kr̥ṣṇēna dēvō", "iast", "devanagari", "कृष्णेन देवो"),
     ]);
 }

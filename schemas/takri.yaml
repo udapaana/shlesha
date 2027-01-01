@@ -110,7 +110,7 @@ mappings:
     MarkVirama: "𑚶"
     MarkNukta: "𑚷"
     # Shares its letter with another sound; the sign tells them apart, as in Tamil
-    MarkCandrabindu: "𑚫ʼ"
+    MarkCandrabindu: ["𑚫ʼʼ", "𑚫ʼ"]
 
   vedic:
     # Using Devanagari Vedic marks as Takri uses them

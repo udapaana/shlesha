@@ -274,7 +274,7 @@ fn prop_ascii_preservation(ascii_chars: String, script1: String, script2: String
     // Filter to only simple ASCII letters and spaces that won't form Sanskrit patterns
     let ascii_chars: String = ascii_chars
         .chars()
-        .filter(|c| "bcdfgjklmnpqstvwxyz ".contains(*c)) // Exclude vowels and Sanskrit consonants
+        .filter(|c| "bcdgjklmnpstvwxy ".contains(*c)) // Exclude vowels, and q, z and f, which are letters with a nukta
         .take(10) // Keep it short to avoid accidental patterns
         .collect();
 

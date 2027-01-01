@@ -96,6 +96,15 @@ mappings:
     ConsonantSs: "ෂ"
     ConsonantS: "ස"
     ConsonantH: "හ"
+    # Letters with a nukta
+    ConsonantQa: "ක²"
+    ConsonantKha: "ඛ²"
+    ConsonantGha: "ග²"
+    ConsonantZa: "ජ²"
+    ConsonantRra: "ඩ²"
+    ConsonantRrha: "ඪ²"
+    ConsonantFa: "ඵ²"
+    ConsonantYa: "ය²"
 
   marks:
     MarkAnusvara: "ං"

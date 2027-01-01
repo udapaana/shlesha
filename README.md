@@ -111,10 +111,13 @@ Use the name or an alias, in lowercase.
 
 - **A sound that shares a letter with another** is written with that letter and a sign, as is done for
   Sanskrit in Tamil, and read back from it: `²`, `³` or `⁴` on a consonant and `ʼ` on a vowel or
-  nasal. ग in Tamil is க³, व in Bengali ব² (ब is ব), ष in Gurmukhi ਸ਼² (श is ਸ਼), and ऋ in
-  Gurmukhi and Takri रि with `ʼ`. The superscript stands after the vowel sign or virama: गी is கீ³.
+  nasal (in Tamil also on क़ and the like). ग in Tamil is க³, व in Bengali ব² (ब is ব), ष in Gurmukhi ਸ਼² (श is ਸ਼), and ऋ in
+  Gurmukhi and Takri रि with `ʼ`. The signs stand at the end of the syllable: गी is கீ³, दं தஂ³.
   Text without these signs is read as the letter usually sounds. For ordinary spelling, take the
   characters `²³⁴ʼ` out of the output; the sounds can then no longer be told apart.
+- **Two letters that would read as a third** have a separator between them, and only then: `:` in
+  Roman schemes (प्रउगम् is `pra:ugam`, क्ह is `k:ha`) and a zero-width non-joiner in Indic scripts. See
+  [`docs/EXTENDED_SCRIPTS.md`](docs/EXTENDED_SCRIPTS.md).
 - **Any other sound the target has no letter for** is written as its name in brackets, and read
   back from it: ऽ in Gurmukhi is `[MarkAvagraha]`, short e in IAST `[VowelE]`.
 - **Text foreign to the source script** is left as it is. That includes some letters used for

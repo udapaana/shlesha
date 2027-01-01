@@ -94,6 +94,15 @@ mappings:
     
     # Retroflex liquid
     ConsonantLl: "𑧏"
+    # Letters with a nukta
+    ConsonantQa: "𑦮²"
+    ConsonantKha: "𑦯²"
+    ConsonantGha: "𑦰²"
+    ConsonantZa: "𑦵²"
+    ConsonantRra: "𑦺²"
+    ConsonantRrha: "𑦻²"
+    ConsonantFa: "𑧃²"
+    ConsonantYa: "𑧇²"
 
   marks:
     MarkAnusvara: "𑧞"
@@ -101,7 +110,7 @@ mappings:
     MarkVirama: "𑧠"
     MarkAvagraha: "𑧡"
     # Shares its letter with another sound; the sign tells them apart, as in Tamil
-    MarkCandrabindu: "𑧞ʼ"
+    MarkCandrabindu: ["𑧞ʼʼ", "𑧞ʼ"]
 
   vedic:
     # Using Devanagari Vedic marks as Nandinagari uses them

@@ -84,6 +84,15 @@ mappings:
     ConsonantBh: "ப⁴"   # bha
     ConsonantSh: "ஶ"    # śa (distinct character)
     ConsonantSs: "ஷ"    # ṣa (distinct character)
+    # Letters with a nukta
+    ConsonantQa: "கʼ"
+    ConsonantKha: "க²ʼ"
+    ConsonantGha: "க³ʼ"
+    ConsonantZa: "ஜʼ"
+    ConsonantRra: "ட³ʼ"
+    ConsonantRrha: "ட⁴ʼ"
+    ConsonantFa: "ப²ʼ"
+    ConsonantYa: "யʼ"
 
   marks:
     MarkAnusvara: "ஂ"
