@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-31
+
 ### Changed
 The letters of six schemes and scripts now agree with their published tables. **Text made with an
 earlier version differs from text made with this one**; what was written before is still read, except
