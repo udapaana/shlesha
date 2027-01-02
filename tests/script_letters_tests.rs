@@ -348,6 +348,7 @@ fn letters_that_would_read_as_another_are_kept_apart() {
             "1.:ga.ne\"sa 1.:kha.n.da 1.ca",
         ),
         ("राम.अ राम. अ", "itrans", "raama.:a raama. a"),
+        ("(ग्म्) ꣳ (ग्ग्) ꣴ", "iast", "(:gm) (gm) (:gg) (gg)"),
         // A colon or a non-joiner of the text itself
         ("अ:इ राम:", "iast", "a::i rāma:"),
         ("र्\u{200c}ऋ", "tamil", "ர்\u{200c}\u{200c}ருʼ"),

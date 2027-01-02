@@ -7,10 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
-- **The two signs for the anusvara of the Taittiriyas**, ꣳ (`MarkCandrabinduVirama`) and ꣴ
-  (`MarkDoubleCandrabinduVirama`, before a conjunct). Indic scripts write the signs themselves, Roman
-  schemes `(gm)` and `(gg)`, as Baraha texts do. A run-time schema can map its own spellings to them.
+## [0.7.2] - 2027-01-01
 
 ### Fixed
 - **Letters that would read as another are kept apart** (#62), by `:` in Roman schemes and a zero-width
@@ -30,8 +27,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Malayalam, Sinhala, Modi, Nandinagari and Bhaiksuki write the letter without the dot, with a sign. The
   names are still read.
 - IAST reads `ē ō r̥ r̥̄` (#49).
+- **The two signs for the anusvara of the Taittiriyas**, ꣳ (`MarkCandrabinduVirama`) and ꣴ
+  (`MarkDoubleCandrabinduVirama`, before a conjunct). Indic scripts write the signs themselves, Roman
+  schemes `(gm)` and `(gg)`, as Baraha texts do. A run-time schema can map its own spellings to them.
 
 ### Changed
+- ꣳ and ꣴ were foreign text before and are letters now, as are `(gm)` and `(gg)` in Roman schemes. A bracketed
+  (ग्म्) is written `(:gm)`. In Rust, the enums `AbugidaToken` and `AlphabetToken` have two more variants.
 - These Roman spellings were foreign text before and are letters now: `q`, `z` and `f` in IAST, for
   example, and in SLP1 a consonant with the digit 0 after it (`k0`).
 - ँ in Dogra, Nandinagari and Takri is the anusvara with `ʼʼ`. One `ʼ` is still read, but not after a
