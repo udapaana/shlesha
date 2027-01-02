@@ -8,7 +8,6 @@ use crate::modules::hub::{
 };
 use crate::modules::registry::Schema;
 use rustc_hash::FxHashMap;
-use std::borrow::Cow;
 use std::sync::OnceLock;
 
 pub(crate) struct SchemaTokenizer {
@@ -121,8 +120,15 @@ impl SchemaTokenizer {
     /// A token that the schema does not list is written as its name in brackets
     pub(crate) fn write(&self, tokens: &HubTokenSequence) -> String {
         let mut output = String::with_capacity(tokens.len() * if self.is_alphabet { 2 } else { 3 });
-        let tokens: Cow<HubTokenSequence> = self.separators().insert(tokens);
-        for token in tokens.iter() {
+        self.separators()
+            .write(tokens, &mut output, |tokens, output| {
+                self.push(tokens, output)
+            });
+        output
+    }
+
+    fn push(&self, tokens: &[HubToken], output: &mut String) {
+        for token in tokens {
             match (self.written.get(token), token) {
                 (Some(spelling), _) => output.push_str(spelling),
                 (
@@ -134,7 +140,6 @@ impl SchemaTokenizer {
                 (None, HubToken::Abugida(token)) => output.push_str(&format!("[{token}]")),
             }
         }
-        output
     }
 }
 

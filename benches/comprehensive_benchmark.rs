@@ -366,12 +366,65 @@ fn bench_tamil_one_way(c: &mut Criterion) {
     benchmark_conversion_set(c, "tamil_one_way", TAMIL_ONE_WAY);
 }
 
+/// 60,000 letters and signs in no regular order, with a few places that need a separator. Repeated
+/// sentences are faster than real texts, since the processor learns to predict them.
+fn varied_text() -> String {
+    const CONSONANTS: &[&str] = &[
+        "क", "ख", "ग", "च", "ज", "ट", "ण", "त", "थ", "द", "ध", "न", "प", "ब", "भ", "म", "य", "र",
+        "ल", "व", "श", "ष", "स", "ह",
+    ];
+    const ENDINGS: &[&str] = &[
+        "", "", "", "ा", "ि", "ी", "ु", "े", "ो", "ं", "ः", "्य", "्र", "॑", "॒", " ", " ",
+    ];
+    let mut state = 1u32;
+    let mut pick = |from: &[&'static str]| {
+        state = state.wrapping_mul(1664525).wrapping_add(1013904223);
+        from[(state >> 16) as usize % from.len()]
+    };
+    let mut text = String::new();
+    for syllable in 0..35_000 {
+        // Read as थ in Roman schemes without a separator
+        if syllable % 300 == 0 {
+            text.push_str("त्ह");
+        }
+        text.push_str(pick(CONSONANTS));
+        text.push_str(pick(ENDINGS));
+    }
+    text.chars().take(60_000).collect()
+}
+
+fn bench_varied_text(c: &mut Criterion) {
+    let transliterator = Shlesha::new();
+    let varied = varied_text();
+    let mut group = c.benchmark_group("varied_text");
+    for (from_script, to_script) in [
+        ("devanagari", "telugu"),
+        ("devanagari", "tamil"),
+        ("devanagari", "iast"),
+        ("iast", "devanagari"),
+        ("slp1", "iast"),
+    ] {
+        let text = transliterator
+            .transliterate(&varied, "devanagari", from_script)
+            .unwrap();
+        group.throughput(Throughput::Elements(text.chars().count() as u64));
+        group.bench_function(format!("{from_script}_to_{to_script}"), |b| {
+            b.iter(|| {
+                transliterator
+                    .transliterate(black_box(&text), from_script, to_script)
+                    .unwrap()
+            })
+        });
+    }
+    group.finish();
+}
+
 criterion_group!(
     name = benches;
     config = Criterion::default()
         .measurement_time(Duration::from_secs(5))
         .sample_size(50);
-    targets = bench_hub_conversions, bench_indic_to_roman, bench_roman_to_indic, bench_roman_to_roman, bench_indic_to_indic, bench_tamil_one_way
+    targets = bench_hub_conversions, bench_indic_to_roman, bench_roman_to_indic, bench_roman_to_roman, bench_indic_to_indic, bench_tamil_one_way, bench_varied_text
 );
 
 criterion_main!(benches);

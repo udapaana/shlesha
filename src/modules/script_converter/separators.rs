@@ -13,6 +13,7 @@
 
 use crate::modules::hub::{AbugidaToken, AlphabetToken, HubToken, HubTokenSequence, UnknownText};
 use std::borrow::Cow;
+use std::ops::Range;
 
 const ROMAN: &str = ":";
 const INDIC: &str = "\u{200C}";
@@ -36,6 +37,7 @@ pub struct Separators {
     written: Vec<String>,
 }
 
+#[inline]
 fn index(token: &HubToken) -> Option<usize> {
     match token {
         HubToken::Alphabet(token) => token.index(),
@@ -199,120 +201,165 @@ impl Separators {
         }
     }
 
-    /// Whether a separator has to be written, or stands in the text itself
-    fn has_place(&self, tokens: &HubTokenSequence) -> bool {
-        let mut before = None;
-        for (place, token) in tokens.iter().enumerate() {
-            let next = index(token);
-            match (before, next) {
-                (Some(row), Some(column)) => {
-                    let row: &[u64; 4] = &self.rows[row];
-                    let together = row[column / 64] >> (column % 64) & 1 == 1;
-                    if together
-                        || self.ends_three[column]
-                            && self.is_read_otherwise(&tokens[..place], token)
-                    {
-                        return true;
-                    }
-                }
-                (_, None)
-                    if matches!(token.as_unknown_string(), Some("" | ROMAN | INDIC))
-                        || self.is_read_with_foreign(token, &tokens[place + 1..]) =>
-                {
-                    return true;
-                }
-                _ => {}
-            }
-            before = next;
+    fn is_separator(&self, token: &HubToken) -> bool {
+        token.as_unknown_string() == Some(self.text())
+    }
+
+    fn text(&self) -> &'static str {
+        if self.is_alphabet {
+            ROMAN
+        } else {
+            INDIC
         }
-        false
+    }
+
+    /// Where separators have to be written. Most texts have few such places or none.
+    fn places(&self, tokens: &[HubToken]) -> Vec<Place> {
+        let mut places = Vec::new();
+        if !self.is_needed {
+            return places;
+        }
+        let mut position = 0;
+        let mut row = tokens.first().and_then(index);
+        while let Some(next) = tokens.get(position + 1) {
+            let start = position + 1;
+            let column = index(next);
+            let together = match (row, column) {
+                // Two letters, as nearly everywhere
+                (Some(row), Some(column)) => {
+                    self.rows[row][column / 64] >> (column % 64) & 1 == 1
+                        || self.ends_three[column] && self.is_read_otherwise(&tokens[..start], next)
+                }
+                (None, Some(_)) => self.is_read_with_foreign(&tokens[position], &tokens[start..]),
+                (_, None) if !is_empty(next) && !self.is_separator(next) => false,
+                // Separators or empty tokens of the text itself
+                _ => {
+                    let between = tokens[start..]
+                        .iter()
+                        .take_while(|token| is_empty(token) || self.is_separator(token));
+                    position = start + between.count();
+                    if position == tokens.len() {
+                        break;
+                    }
+                    places.extend(self.instead_of(tokens, start..position));
+                    row = index(&tokens[position]);
+                    continue;
+                }
+            };
+            if together {
+                places.push(Place {
+                    instead_of: start..start,
+                    separators: 1,
+                });
+            }
+            position = start;
+            row = column;
+        }
+        places
+    }
+
+    /// What to write for the separators and empty tokens of the text that stand between two
+    /// others. `None` leaves them as they are.
+    fn instead_of(&self, tokens: &[HubToken], between: Range<usize>) -> Option<Place> {
+        let (before, next) = (&tokens[..between.start], &tokens[between.end]);
+        let token = before.last()?;
+        let together = self.is_read_otherwise(before, next)
+            || self.is_read_with_foreign(token, &tokens[between.end..]);
+        let apart = self.can_be_apart(token, next);
+        if !together && !apart {
+            return None;
+        }
+        let written = tokens[between.clone()].iter();
+        let written = written.filter(|token| self.is_separator(token)).count();
+        Some(Place {
+            instead_of: between,
+            separators: usize::from(together) + written + usize::from(apart),
+        })
+    }
+
+    /// Write the tokens with the separators. `write` adds those between two separators.
+    pub(crate) fn write(
+        &self,
+        tokens: &[HubToken],
+        output: &mut String,
+        write: impl Fn(&[HubToken], &mut String),
+    ) {
+        let mut position = 0;
+        for place in self.places(tokens) {
+            write(&tokens[position..place.instead_of.start], output);
+            output.extend(std::iter::repeat_n(self.text(), place.separators));
+            position = place.instead_of.end;
+        }
+        write(&tokens[position..], output);
     }
 
     /// The tokens to write, with the separators
     pub(crate) fn insert<'a>(&self, tokens: &'a HubTokenSequence) -> Cow<'a, HubTokenSequence> {
-        if !self.is_needed || !self.has_place(tokens) {
+        let places = self.places(tokens);
+        if places.is_empty() {
             return Cow::Borrowed(tokens);
         }
-        let separator = self.separator();
-        let mut output: HubTokenSequence = Vec::with_capacity(tokens.len() + 8);
+        let mut output: HubTokenSequence = Vec::with_capacity(tokens.len() + places.len());
         let mut position = 0;
-        while position < tokens.len() {
-            let token = &tokens[position];
-            output.push(token.clone());
-            position += 1;
-            let between = tokens[position..]
-                .iter()
-                .take_while(|token| **token == separator || is_empty(token))
-                .count();
-            let Some(next) = tokens.get(position + between) else {
-                output.extend_from_slice(&tokens[position..]);
-                break;
-            };
-            let written = tokens[position..position + between]
-                .iter()
-                .filter(|token| **token == separator)
-                .count();
-            let together = self.is_read_otherwise(&tokens[..position], next)
-                || self.is_read_with_foreign(token, &tokens[position + between..]);
-            let apart = self.can_be_apart(token, next);
-            if !together && !apart {
-                output.extend_from_slice(&tokens[position..position + between]);
-                position += between;
-                continue;
-            }
-            let more = match written {
-                0 => usize::from(between > 0 && apart),
-                _ => written + usize::from(apart),
-            };
-            output.extend(std::iter::repeat_n(
-                separator.clone(),
-                usize::from(together) + more,
-            ));
-            position += between;
+        for place in places {
+            output.extend_from_slice(&tokens[position..place.instead_of.start]);
+            output.extend(std::iter::repeat_n(self.separator(), place.separators));
+            position = place.instead_of.end;
         }
+        output.extend_from_slice(&tokens[position..]);
         Cow::Owned(output)
     }
 
     /// The tokens that were read from a text, without the separators
-    pub(crate) fn remove(&self, tokens: HubTokenSequence, text: &str) -> HubTokenSequence {
-        let written = if self.is_alphabet { ROMAN } else { INDIC };
-        if !self.is_needed || !text.contains(written) {
+    pub(crate) fn remove(&self, mut tokens: HubTokenSequence, text: &str) -> HubTokenSequence {
+        if !self.is_needed || !text.contains(self.text()) {
             return tokens;
         }
-        let separator = self.separator();
-        let mut output: HubTokenSequence = Vec::with_capacity(tokens.len());
+        // What is kept moves to the front, which is never longer than what was read
+        let mut kept = 0;
         let mut position = 0;
-        while let Some(token) = tokens.get(position) {
-            if *token != separator {
-                output.push(token.clone());
+        while position < tokens.len() {
+            if !self.is_separator(&tokens[position]) {
+                tokens.swap(kept, position);
+                kept += 1;
                 position += 1;
                 continue;
             }
             let run = tokens[position..]
                 .iter()
-                .take_while(|token| **token == separator);
+                .take_while(|token| self.is_separator(token));
             let mut count = run.count();
             position += count;
-            let after = &tokens[position..];
+            let (output, after) = (&tokens[..kept], &tokens[position..]);
+            let mut is_apart = false;
             if let (Some(first), Some(second)) = (output.last(), after.first()) {
-                let apart = self.can_be_apart(first, second);
                 count -= usize::from(
-                    self.is_read_otherwise(&output, second)
+                    self.is_read_otherwise(output, second)
                         || self.is_read_with_foreign(first, after),
                 );
-                if apart && count > 0 {
+                if self.can_be_apart(first, second) && count > 0 {
                     count -= 1;
-                    if count == 0 {
-                        output.push(HubToken::Alphabet(AlphabetToken::Unknown(
-                            UnknownText::from(""),
-                        )));
-                    }
+                    is_apart = count == 0;
                 }
             }
-            output.extend(std::iter::repeat_n(separator.clone(), count));
+            if is_apart {
+                tokens[kept] = HubToken::Alphabet(AlphabetToken::Unknown(UnknownText::from("")));
+                kept += 1;
+            }
+            for _ in 0..count {
+                tokens[kept] = self.separator();
+                kept += 1;
+            }
         }
-        output
+        tokens.truncate(kept);
+        tokens
     }
+}
+
+/// Where separators are written, in place of the tokens of the text that stand there
+struct Place {
+    instead_of: Range<usize>,
+    separators: usize,
 }
 
 fn is_empty(token: &HubToken) -> bool {

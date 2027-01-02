@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.1] - 2027-01-01
+
+### Fixed
+- **Roman schemes and Tamil are written in 30 to 45% less time** when a text needs a separator, as nearly all
+  long texts do. 0.7.2 and 0.8.0 copied the whole text for it: 60,000 characters of SLP1 to IAST took 2.8 ms,
+  and take 1.5 ms. The output is the same.
+- `PERFORMANCE.md` gives the speed for varied text. It was measured with repeated sentences, which are faster.
+
 ## [0.8.0] - 2027-01-01
 
 ### Fixed
