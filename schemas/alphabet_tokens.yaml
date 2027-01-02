@@ -80,6 +80,8 @@ mappings:
     MarkLineBelow: "[MarkLineBelow]"                    # ॒ (U+0952)
     MarkDoubleVerticalAbove: "[MarkDoubleVerticalAbove]" # ᳚ (U+1CDA)
     MarkTripleVerticalAbove: "[MarkTripleVerticalAbove]" # ᳛ (U+1CDB)
+    MarkCandrabinduVirama: "[MarkCandrabinduVirama]"  # ꣳ (U+A8F3): the anusvara of the Taittiriyas before a single ś, ṣ, s, h or r
+    MarkDoubleCandrabinduVirama: "[MarkDoubleCandrabinduVirama]"  # ꣴ (U+A8F4): the same before a conjunct
 
   special:
     # No special tokens in AlphabetToken

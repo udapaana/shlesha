@@ -109,6 +109,8 @@ mappings:
     # Add missing marks to complete coverage
     MarkNukta: "఼"    # Telugu nukta (U+0C3C)
     # Telugu doesn't have Vedic accent marks - these will be preserved as tokens
+    MarkCandrabinduVirama: "ꣳ"  # ꣳ (U+A8F3): the anusvara of the Taittiriyas before a single ś, ṣ, s, h or r
+    MarkDoubleCandrabinduVirama: "ꣴ"  # ꣴ (U+A8F4): the same before a conjunct
 
   vedic:
     # MarkVerticalLineAbove: (unmarked - udatta is the default tone)

@@ -75,6 +75,8 @@ ConsonantZa	ଜ଼	ज़ ज़	জ়	જ઼	ஜʼ	జ఼	ಜ಼	ജ²	ਜ਼ ਜ਼
 MarkAnusvara	ଂ	ं	ং	ં	ஂ	ం	ಂ	ം	ਂ ੰ	𑆁	𑌂	𑑄	𑖽	𑰽	𑧞	𑘽	𑠷	𑂁	𑚫	ං	ํ	ཾ	ṁ ṃ	ṁ	ṃ	M	M	M .n .m	.m	M	M m~
 MarkVisarga	ଃ	ः	ঃ	ઃ	ஃ	ః	ಃ	ഃ	ਃ	𑆂	𑌃	𑑅	𑖾	𑰾	𑧟	𑘾	𑠸	𑂂	𑚬	ඃ	ะ	ཿ	ḥ	ḥ	ḥ	H	H	H	.h	H	H
 MarkCandrabindu	ଁ	ँ	ঁ	ઁ	-	ఁ	ಁ	ഁ	ਁ	𑆀	𑌁	𑑃	𑖼	𑰼	𑧞ʼʼ 𑧞ʼ	𑘽ʼ	𑠷ʼʼ 𑠷ʼ	𑂀	𑚫ʼʼ 𑚫ʼ	ඁ	ํʼ	ྃ	m̐	m̐	m̐	~	.N	.N	~m /	z	~M ~m
+MarkCandrabinduVirama	ꣳ	ꣳ	ꣳ	ꣳ	ꣳ	ꣳ	ꣳ	ꣳ	ꣳ	ꣳ	ꣳ	ꣳ	ꣳ	ꣳ	ꣳ	ꣳ	ꣳ	ꣳ	ꣳ	ꣳ	ꣳ	ꣳ	(gm)	(gm)	(gm)	(gm)	(gm)	(gm)	(gm)	(gm)	(gm)
+MarkDoubleCandrabinduVirama	ꣴ	ꣴ	ꣴ	ꣴ	ꣴ	ꣴ	ꣴ	ꣴ	ꣴ	ꣴ	ꣴ	ꣴ	ꣴ	ꣴ	ꣴ	ꣴ	ꣴ	ꣴ	ꣴ	ꣴ	ꣴ	ꣴ	(gg)	(gg)	(gg)	(gg)	(gg)	(gg)	(gg)	(gg)	(gg)
 MarkVirama	୍	्	্	્	்	్	್	്	੍	𑇀	𑍍	𑑂	𑖿	𑰿	𑧠	𑘿	𑠹	𑂹	𑚶	්	ฺ ์	྄	-	-	-	-	-	-	-	-	-
 MarkAvagraha	ଽ	ऽ	ঽ	ઽ	-	ఽ	ಽ ऽ	ഽ	-	𑇁	𑌽	𑑇	-	𑱀	𑧡	-	-	-	-	-	ฯ	྅	'	'	'	`	'	.a	.a	Z	& ~ @av
 MarkNukta	଼	़	়	઼	-	఼	಼	-	਼	𑇊	𑌼	𑑆	𑗀	-	-	-	𑠺	𑂺	𑚷	-	๎	༹	-	-	-	-	-	-	-	-	-

@@ -216,6 +216,8 @@ fn joined(script: &Script, first: &Letter, second: &Letter) -> String {
         && !matches!(
             second.name,
             "MarkAvagraha"
+                | "MarkCandrabinduVirama"
+                | "MarkDoubleCandrabinduVirama"
                 | "MarkJihvamuliya"
                 | "MarkUpadhmaniya"
                 | "MarkSiddham"
