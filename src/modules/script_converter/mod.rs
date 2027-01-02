@@ -303,10 +303,18 @@ pub trait TokenConverter: Send + Sync {
     fn tokens_to_string(&self, tokens: &HubTokenSequence) -> String;
 
     /// Whether the schema has this spelling
-    fn lists(&self, spelling: &str) -> bool;
+    fn lists(&self, spelling: &str) -> bool {
+        let tokens = self.string_to_tokens(spelling);
+        !tokens.iter().any(HubToken::is_unknown)
+    }
 
-    /// What keeps letters apart that run together in this script
-    fn separators(&self) -> &Separators;
+    /// What keeps letters apart that run together in this script. Converters made from schemas
+    /// have it.
+    #[doc(hidden)]
+    #[allow(private_interfaces)]
+    fn separators(&self) -> Option<&Separators> {
+        None
+    }
 
     /// Get the script name this converter handles
     fn script_name(&self) -> &'static str;
@@ -381,7 +389,10 @@ impl TokenConverterRegistry {
                 input
             };
             let tokens = converter.string_to_tokens(&input);
-            let tokens = converter.separators().remove(tokens, &input);
+            let tokens = match converter.separators() {
+                Some(separators) => separators.remove(tokens, &input),
+                None => tokens,
+            };
             let tokens = match converter.script_name() {
                 "thai" => thai_signs_after_consonants(tokens),
                 _ => tokens,
@@ -403,7 +414,10 @@ impl TokenConverterRegistry {
         // Try direct script name first
         if let Some(&converter_index) = self.script_to_converter.get(script) {
             let converter = &self.converters[converter_index];
-            let tokens = converter.separators().insert(tokens);
+            let tokens = match converter.separators() {
+                Some(separators) => separators.insert(tokens),
+                None => Cow::Borrowed(tokens),
+            };
             let output = match converter.script_name() {
                 "thai" => converter.tokens_to_string(&thai_signs_before_consonants(&tokens)),
                 _ => converter.tokens_to_string(&tokens),

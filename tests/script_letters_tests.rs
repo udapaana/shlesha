@@ -16,7 +16,6 @@ fn check(cases: &[(&str, &str, &str, &str)]) {
 
 #[test]
 fn words_convert_both_ways() {
-    let shlesha = Shlesha::new();
     for (devanagari, script, word) in [
         ("धर्म", "malayalam", "ധര്മ"),
         ("कृष्णः", "malayalam", "കൃഷ്ണഃ"),
@@ -342,6 +341,13 @@ fn letters_that_would_read_as_another_are_kept_apart() {
         ("अ॒ँ अँ॒", "iast", "a̱:m̐ a̱m̐"),
         ("र्ऋ रृ", "tamil", "ர்\u{200c}ருʼ ர்ருʼ"),
         ("र्ऋ रृ", "thai", "รฺ\u{200c}ฤ รฺฤ"),
+        // A full stop and a letter, where the two are another letter
+        (
+            "१.गणेश १.खण्ड १.च",
+            "velthuis",
+            "1.:ga.ne\"sa 1.:kha.n.da 1.ca",
+        ),
+        ("राम.अ राम. अ", "itrans", "raama.:a raama. a"),
         // A colon or a non-joiner of the text itself
         ("अ:इ राम:", "iast", "a::i rāma:"),
         ("र्\u{200c}ऋ", "tamil", "ர்\u{200c}\u{200c}ருʼ"),
@@ -362,4 +368,59 @@ fn iast_and_iso_15919_read_each_others_letters_and_the_double_line() {
         ("ma̠yūkhai̎ḥ", "iast", "devanagari", "म॒यूखैः᳚"),
         ("kr̥ṣṇēna dēvō", "iast", "devanagari", "कृष्णेन देवो"),
     ]);
+}
+
+#[test]
+fn long_runs_of_separators_take_linear_time() {
+    let shlesha = Shlesha::new();
+    let start = std::time::Instant::now();
+    for (character, target) in [(":", "iast"), ("\u{200c}", "tamil")] {
+        for end in ["", "क", "इ"] {
+            let text = format!("क{}{end}", character.repeat(200_000));
+            let output = shlesha.transliterate(&text, "devanagari", target).unwrap();
+            let back = shlesha
+                .transliterate(&output, target, "devanagari")
+                .unwrap();
+            assert!(back == text);
+        }
+    }
+    assert!(start.elapsed().as_secs() < 20);
+}
+
+#[test]
+fn words_of_other_languages_get_no_separators() {
+    for scheme in ["iast", "itrans", "velthuis", "baraha", "harvard_kyoto"] {
+        check(&[(
+            "Show Chapter a.out x@avi.com http://g.co",
+            "devanagari",
+            scheme,
+            "Show Chapter a.out x@avi.com http://g.co",
+        )]);
+    }
+}
+
+/// A converter written outside the crate has only the methods of 0.7.1
+#[test]
+fn a_converter_of_ones_own_needs_no_separators() {
+    use shlesha::modules::hub::{AlphabetToken, HubToken, HubTokenSequence};
+    use shlesha::modules::script_converter::{TokenConverter, TokenConverterRegistry};
+    struct Own;
+    impl TokenConverter for Own {
+        fn string_to_tokens(&self, input: &str) -> HubTokenSequence {
+            vec![HubToken::Alphabet(AlphabetToken::ConsonantK); input.len()]
+        }
+        fn tokens_to_string(&self, tokens: &HubTokenSequence) -> String {
+            "k".repeat(tokens.len())
+        }
+        fn script_name(&self) -> &'static str {
+            "own"
+        }
+        fn is_alphabet(&self) -> bool {
+            true
+        }
+    }
+    let mut registry = TokenConverterRegistry::new();
+    registry.register_converter(Box::new(Own));
+    let tokens = registry.convert_to_tokens("own", "ab").unwrap();
+    assert_eq!(registry.convert_from_tokens("own", &tokens).unwrap(), "kk");
 }

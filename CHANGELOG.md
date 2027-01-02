@@ -17,7 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   non-joiner in Indic scripts: प्रउगम् in IAST is **`pra:ugam`**, where it was `praugam` and came back as
   प्रौगम्; क्ह is `k:ha`, not `kha`, which is ख. Other text has no separator. Every pair of letters now comes
   back from every script, and every three from Roman schemes. A `:` in Roman text is read as a separator
-  where the letters around it would otherwise run together (`a:i`), and as a colon elsewhere.
+  where the letters around it would otherwise run together (`a:i`), and as a colon elsewhere. A full stop
+  before a letter that it would be read with has one too: १.गणेश in Velthuis is `1.:ga.ne"sa`.
 - **`²` `³` `⁴` `ʼ` no longer cut off an anusvara, candrabindu, visarga or accent** (#63): विं in Bengali is
   **বিং²**, not বি²ং, and दं in Tamil தஂ³. The order of 0.7.1 is still read.
 - IAST, ISO 15919 and Kolkata read the combining double line, U+030E (#45): viṣṇō̎ḥ is विष्णोः᳚.

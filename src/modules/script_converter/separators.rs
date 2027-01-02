@@ -6,6 +6,9 @@
 //! a consonant with virama before an independent vowel (क्ऋ, not कृ), and an accent before an
 //! anusvara, candrabindu or visarga.
 //!
+//! A separator also stands between foreign text and a letter that would be read as one: `.` and g
+//! in Velthuis, where `.g` is ग़.
+//!
 //! A text can have such characters itself, so one that stands there is written once more.
 
 use crate::modules::hub::{AbugidaToken, AlphabetToken, HubToken, HubTokenSequence, UnknownText};
@@ -24,6 +27,11 @@ pub struct Separators {
     /// Three tokens that run together where the first two do not: L, L and i are ळ्ळि, but `LLi` is
     /// ऌ in ITRANS. The separator stands before the third.
     threes: Vec<[usize; 3]>,
+    /// The spellings that start with a character that is foreign text by itself, without it: in
+    /// Velthuis, `.g` is a letter, so that a full stop before g needs a separator
+    after_foreign: Vec<(char, String)>,
+    /// How the tokens are written, by index
+    written: Vec<String>,
 }
 
 fn index(token: &HubToken) -> Option<usize> {
@@ -94,7 +102,24 @@ impl Separators {
                 }
             }
         }
+        let after_foreign = (spellings.iter().filter(|_| is_alphabet))
+            .filter_map(|spelling| {
+                let first = spelling.chars().next()?;
+                // Not letters: words of another language stay as they are
+                if first.is_alphanumeric() {
+                    return None;
+                }
+                let (alone, rest) = spelling.split_at(first.len_utf8());
+                (!rest.is_empty() && longest(alone).is_none()).then(|| (first, rest.to_string()))
+            })
+            .collect();
+        let mut texts = vec![String::new(); rows.len()];
+        for (index, _, text) in written {
+            texts[index] = text;
+        }
         Self {
+            after_foreign,
+            written: texts,
             is_alphabet,
             is_needed: is_alphabet || rows.iter().flatten().any(|bits| *bits != 0),
             rows,
@@ -107,6 +132,32 @@ impl Separators {
             (Some(row), Some(column)) => self.rows[row][column / 64] >> (column % 64) & 1 == 1,
             _ => false,
         }
+    }
+
+    /// Whether foreign text and the tokens after it would be read as a letter
+    fn is_read_with_foreign(&self, foreign: &HubToken, after: &[HubToken]) -> bool {
+        let mut characters = foreign.as_unknown_string().unwrap_or("").chars();
+        let (Some(first), None) = (characters.next(), characters.next()) else {
+            return false;
+        };
+        let before_letter = after.first().is_some_and(|token| index(token).is_some());
+        if !before_letter || !self.after_foreign.iter().any(|(start, _)| *start == first) {
+            return false;
+        }
+        let separator = self.separator();
+        let mut text = String::new();
+        // No such spelling takes more than four tokens: `@av`, `(gm)`
+        for (place, token) in after.iter().take(4).enumerate() {
+            let kept_apart = place > 0 && self.run_together(&after[place - 1], token);
+            if kept_apart || *token == separator || is_empty(token) {
+                break;
+            }
+            match index(token) {
+                Some(index) => text.push_str(&self.written[index]),
+                None => text.push_str(token.as_unknown_string().unwrap_or("")),
+            }
+        }
+        (self.after_foreign.iter()).any(|(start, rest)| *start == first && text.starts_with(rest))
     }
 
     /// Whether a token needs a separator before it, after these
@@ -158,7 +209,9 @@ impl Separators {
                     }
                 }
                 (_, None) => {
-                    if matches!(token.as_unknown_string(), Some("" | ROMAN | INDIC)) {
+                    if matches!(token.as_unknown_string(), Some("" | ROMAN | INDIC))
+                        || self.is_read_with_foreign(token, &tokens[place + 1..])
+                    {
                         return true;
                     }
                 }
@@ -186,15 +239,19 @@ impl Separators {
                 .take_while(|token| **token == separator || is_empty(token))
                 .count();
             let Some(next) = tokens.get(position + between) else {
-                continue;
+                output.extend_from_slice(&tokens[position..]);
+                break;
             };
             let written = tokens[position..position + between]
                 .iter()
                 .filter(|token| **token == separator)
                 .count();
-            let together = self.is_read_otherwise(&tokens[..position], next);
+            let together = self.is_read_otherwise(&tokens[..position], next)
+                || self.is_read_with_foreign(token, &tokens[position + between..]);
             let apart = self.can_be_apart(token, next);
             if !together && !apart {
+                output.extend_from_slice(&tokens[position..position + between]);
+                position += between;
                 continue;
             }
             let more = match written {
@@ -218,19 +275,25 @@ impl Separators {
         }
         let separator = self.separator();
         let mut output: HubTokenSequence = Vec::with_capacity(tokens.len());
-        let mut tokens = tokens.into_iter().peekable();
-        while let Some(token) = tokens.next() {
-            if token != separator {
-                output.push(token);
+        let mut position = 0;
+        while let Some(token) = tokens.get(position) {
+            if *token != separator {
+                output.push(token.clone());
+                position += 1;
                 continue;
             }
-            let mut count = 1;
-            while tokens.next_if_eq(&separator).is_some() {
-                count += 1;
-            }
-            if let (Some(first), Some(second)) = (output.last(), tokens.peek()) {
+            let run = tokens[position..]
+                .iter()
+                .take_while(|token| **token == separator);
+            let mut count = run.count();
+            position += count;
+            let after = &tokens[position..];
+            if let (Some(first), Some(second)) = (output.last(), after.first()) {
                 let apart = self.can_be_apart(first, second);
-                count -= usize::from(self.is_read_otherwise(&output, second));
+                count -= usize::from(
+                    self.is_read_otherwise(&output, second)
+                        || self.is_read_with_foreign(first, after),
+                );
                 if apart && count > 0 {
                     count -= 1;
                     if count == 0 {

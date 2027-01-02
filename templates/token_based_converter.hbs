@@ -117,8 +117,8 @@ impl crate::modules::script_converter::TokenConverter for {{struct_name}} {
         found.is_some_and(|(_, length)| length == spelling.len())
     }
 
-    fn separators(&self) -> &Separators {
-        &{{uppercase script_name}}_SEPARATORS
+    fn separators(&self) -> Option<&Separators> {
+        Some(&{{uppercase script_name}}_SEPARATORS)
     }
 
     fn string_to_tokens(&self, input: &str) -> crate::modules::hub::tokens::HubTokenSequence {
