@@ -60,6 +60,7 @@ mappings:
     ConsonantS: "s"
     ConsonantH: "h"
     # Letters with a nukta
+    ConsonantYa: "Y"
     ConsonantQa: "q"
     ConsonantKha: "K"
     ConsonantGha: "G"

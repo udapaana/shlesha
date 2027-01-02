@@ -6,8 +6,7 @@ pub struct {{struct_name}};
 
 // All spellings of the schema, for longest-match tokenization: "dh" before "d" and "h" in Roman,
 // precomposed characters in Indic scripts
-static {{uppercase script_name}}_SPELLINGS: Lazy<Spellings> = Lazy::new(|| {
-    Spellings::new([
+static {{uppercase script_name}}_TEXTS: &[&str] = &[
         {{#each mappings}}
         {{#each entries}}
         {{#each all_inputs}}
@@ -15,8 +14,10 @@ static {{uppercase script_name}}_SPELLINGS: Lazy<Spellings> = Lazy::new(|| {
         {{/each}}
         {{/each}}
         {{/each}}
-    ])
-});
+];
+
+static {{uppercase script_name}}_SPELLINGS: Lazy<Spellings> =
+    Lazy::new(|| Spellings::new({{uppercase script_name}}_TEXTS.iter().copied()));
 
 // The token of each spelling, in the same order
 static {{uppercase script_name}}_TOKENS: &[{{#if is_alphabet}}AlphabetToken{{else}}AbugidaToken{{/if}}] = &[
@@ -28,6 +29,21 @@ static {{uppercase script_name}}_TOKENS: &[{{#if is_alphabet}}AlphabetToken{{els
         {{/each}}
         {{/each}}
 ];
+
+static {{uppercase script_name}}_SEPARATORS: Lazy<Separators> = Lazy::new(|| {
+    Separators::new(
+        {{is_alphabet}},
+        |token| match token {
+            HubToken::{{#if is_alphabet}}Alphabet{{else}}Abugida{{/if}}(token) => {{struct_name}}::token_text(token).map(str::to_string),
+            _ => None,
+        },
+        {{uppercase script_name}}_TEXTS,
+        |text| {
+            let found = {{uppercase script_name}}_SPELLINGS.longest_at_start(text);
+            found.map(|(_, length)| length)
+        },
+    )
+});
 
 impl {{struct_name}} {
     pub fn new() -> Self {
@@ -96,6 +112,15 @@ impl crate::modules::script_converter::TokenConverter for {{struct_name}} {
         {{is_alphabet}}
     }
     
+    fn lists(&self, spelling: &str) -> bool {
+        let found = {{uppercase script_name}}_SPELLINGS.longest_at_start(spelling);
+        found.is_some_and(|(_, length)| length == spelling.len())
+    }
+
+    fn separators(&self) -> Option<&Separators> {
+        Some(&{{uppercase script_name}}_SEPARATORS)
+    }
+
     fn string_to_tokens(&self, input: &str) -> crate::modules::hub::tokens::HubTokenSequence {
         self.string_to_tokens_impl(input)
     }

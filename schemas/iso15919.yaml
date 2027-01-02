@@ -82,7 +82,7 @@ mappings:
     # Visual-based tokens mapped to combining diacritics
     MarkVerticalLineAbove: ["́", "̍"]    # combining acute accent, combining vertical line above
     MarkLineBelow: ["̱", "̠"]           # combining macron below, combining minus sign below
-    MarkDoubleVerticalAbove: "́̀"       # combining acute + grave  
+    MarkDoubleVerticalAbove: ["́̀", "̎"]       # combining acute + grave  
     MarkTripleVerticalAbove: "́̀̀"      # combining acute + double grave
 
   digits:

@@ -58,6 +58,15 @@ mappings:
     ConsonantSs: ".s"
     ConsonantS: "s"
     ConsonantH: "h"
+    # Letters with a nukta
+    ConsonantQa: "q"
+    ConsonantKha: ".kh"
+    ConsonantGha: ".g"
+    ConsonantZa: "z"
+    ConsonantRra: "R"
+    ConsonantRrha: "Rh"
+    ConsonantFa: "f"
+    ConsonantYa: ".y"
 
   marks:
     MarkAnusvara: ".m"

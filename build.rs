@@ -320,7 +320,20 @@ fn generate_tokens_from_schemas() -> Result<(), Box<dyn std::error::Error>> {
         }
     }
 
+    // Every name once, for the numbers of the tokens
+    // In the order of the enums, so that the number of a token is its discriminant
+    let all_abugida: Vec<_> = (abugida_vowels.iter())
+        .chain(&abugida_vowel_signs)
+        .chain(&abugida_consonants)
+        .chain(&abugida_marks)
+        .chain(&abugida_special)
+        .chain(&abugida_vedic)
+        .chain(&abugida_digits)
+        .collect();
+
     let template_data = json!({
+        "all_abugida": all_abugida,
+        "all_alphabet": all_alphabet_tokens,
         "abugida_vowels": abugida_vowels.into_iter().collect::<Vec<_>>(),
         "abugida_vowel_signs": abugida_vowel_signs.into_iter().collect::<Vec<_>>(),
         "abugida_consonants": abugida_consonants.into_iter().collect::<Vec<_>>(),

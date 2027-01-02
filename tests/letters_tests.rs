@@ -61,9 +61,6 @@ fn scripts() -> Vec<Script> {
                 continue;
             }
             let spellings: Vec<&str> = cell.split(' ').collect();
-            let other = cell
-                .strip_prefix('(')
-                .and_then(|cell| cell.strip_suffix(')'));
             script.letters.push(Letter {
                 name,
                 token: token(name, script.is_alphabet)
@@ -196,51 +193,59 @@ fn every_token_is_written_as_its_letter() {
     report(&wrong);
 }
 
-/// Whether the two can run together in writing, or never stand in this order
-fn may_run_together(script: &Script, first: &str, second: &str) -> bool {
-    let is = |name: &str, prefix: &str| name.starts_with(prefix);
-    let accent = |name: &str| {
-        is(name, "Mark") && (name.contains("Line") || name.contains("Vertical"))
-            || name == "MarkSvarita"
-    };
-    if accent(first) && accent(second) {
-        return true;
-    }
-    if script.is_alphabet {
-        return match (script.name, first, second) {
-            // k and h, or kh; a and i, or ai
-            (_, _, "ConsonantH") => is(first, "Consonant"),
-            _ if is(first, "Vowel") && is(second, "Vowel") => true,
-            // The signs of these schemes that leave two readings
-            ("harvard_kyoto", "ConsonantL", "VowelR" | "VowelRr") => true, // lR is ऌ
-            ("velthuis", "VowelR", "ConsonantR") | ("velthuis", "VowelL", "ConsonantL") => true,
-            ("slp1", "VowelEe" | "VowelOo", "Digit1") => true, // e1 is a short e
-            ("itrans", "ConsonantN", "MarkSvarita") => true,   // N^ is ङ
-            // m~ is an anusvara
-            ("baraha", "ConsonantM", "VowelL" | "VowelLl") => true,
-            ("baraha", "ConsonantM", "ConsonantNg" | "ConsonantNy" | "MarkCandrabindu") => true,
-            _ => false,
-        };
-    }
-    let signs = is(second, "VowelSign") && !is(first, "Consonant");
-    // Thai writes some signs before their consonant; script_letters_tests.rs has these
-    let moved = script.name == "thai" && (is(first, "VowelSign") || is(second, "VowelSign"));
-    signs || moved || second == "MarkNukta" || (first == "MarkVirama" && is(second, "Vowel"))
+/// Whether the two never stand in this order, in any script
+fn is_no_sequence(script: &Script, first: &Letter, second: &Letter) -> bool {
+    // A vowel sign or virama stands after a consonant, and a nukta is part of the letter before it
+    !script.is_alphabet
+        && ((second.name.starts_with("VowelSign") || second.name == "MarkVirama")
+            && !first.token.is_consonant()
+            || second.name == "MarkNukta"
+            // Thai writes some signs before their consonant; script_letters_tests.rs has these
+            || script.name == "thai"
+                && (first.name.starts_with("VowelSign") || second.name.starts_with("VowelSign")))
 }
 
-/// A superscript that marks a consonant stands after its vowel sign or virama: க³ and ீ are கீ³,
-/// and க³ with ்ருʼ is க்³ருʼ
-fn joined(first: &Letter, second: &Letter) -> String {
+const SUPERSCRIPTS: [char; 3] = ['²', '³', '⁴'];
+
+/// The signs that tell sounds apart stand at the end of the syllable: க³ and ீ are கீ³, த³ and ஂ
+/// are தஂ³, and ருʼ and ஂ are ருஂʼ. But in க்³ருʼ the sign of க³ stands before ர, another letter.
+fn joined(script: &Script, first: &Letter, second: &Letter) -> String {
     let is_sign = second.name.starts_with("VowelSign") || second.name == "MarkVirama";
-    match first.written.strip_suffix(['²', '³', '⁴']) {
-        Some(consonant) if is_sign && first.name.starts_with("Consonant") => {
-            let superscript = &first.written[consonant.len()..];
-            let sign = second.written.chars().next().unwrap().len_utf8();
-            let (sign, rest) = second.written.split_at(sign);
-            format!("{consonant}{sign}{superscript}{rest}")
-        }
-        _ => format!("{}{}", first.written, second.written),
+    // The visarga of Tamil is a letter
+    let combines = second.name.starts_with("Mark")
+        && !matches!(
+            second.name,
+            "MarkAvagraha"
+                | "MarkJihvamuliya"
+                | "MarkUpadhmaniya"
+                | "MarkSiddham"
+                | "MarkSiddhamEnd"
+                | "MarkHeadstroke" | "MarkGap"
+                | "MarkPluta"
+                | "MarkRigPushpika"
+                | "MarkSamaAryamana"
+                | "MarkSamaVairaja"
+        )
+        && (script.name, second.name) != ("tamil", "MarkVisarga")
+        // Of two nasals, it must show which one has the sign
+        && !(first.name == "MarkCandrabindu" && second.token.is_yogavaha());
+    let of_letter =
+        first.token.is_consonant() || first.token.is_vowel() || first.token.is_vowel_sign();
+    let of_mark = first.name == "MarkCandrabindu" || first.token.is_vedic_accent();
+    let bare = first
+        .written
+        .trim_end_matches(|sign| sign == 'ʼ' || SUPERSCRIPTS.contains(&sign));
+    let signs = &first.written[bare.len()..];
+    if signs.is_empty() || !(is_sign || combines) || !(of_letter || of_mark) {
+        return format!("{}{}", first.written, second.written);
     }
+    let end = if is_sign {
+        second.written.chars().next().unwrap().len_utf8()
+    } else {
+        second.written.trim_end_matches('ʼ').len()
+    };
+    let (mark, rest) = second.written.split_at(end);
+    format!("{bare}{mark}{signs}{rest}")
 }
 
 #[test]
@@ -267,22 +272,36 @@ fn letters_next_to_each_other_keep_apart() {
     let converters = ScriptConverterRegistry::default();
     let mut wrong = Vec::new();
     for script in scripts() {
+        let separator = if script.is_alphabet { ":" } else { "\u{200C}" };
         for first in script.letters.iter() {
             for second in script.letters.iter() {
-                if may_run_together(&script, first.name, second.name) {
+                if is_no_sequence(&script, first, second) {
                     continue;
                 }
-                let pair = [first.token.clone(), second.token.clone()];
-                let text = joined(first, second);
+                let mut pair = vec![first.token.clone(), second.token.clone()];
+                let mut text = joined(&script, first, second);
+                if !script.is_alphabet && first.name.starts_with("VowelSign") {
+                    let consonant = (script.letters.iter())
+                        .find(|letter| letter.name == "ConsonantT")
+                        .unwrap();
+                    pair.insert(0, consonant.token.clone());
+                    text.insert_str(0, consonant.written);
+                }
+                // Only letters that would be read as others are kept apart
+                let apart = format!("{}{separator}{}", first.written, second.written);
+                let written = write(&converters, &script, &pair);
+                if written == apart && read(&converters, &script, &text) != pair {
+                    text = apart;
+                }
                 if read(&converters, &script, &text) != pair {
                     wrong.push(format!(
                         "{} {text}: {} {} read",
                         script.name, first.name, second.name
                     ));
                 }
-                if write(&converters, &script, &pair) != text {
+                if written != text {
                     wrong.push(format!(
-                        "{} {text}: {} {} written",
+                        "{} {text}: {} {} written {written}",
                         script.name, first.name, second.name
                     ));
                 }
@@ -358,4 +377,40 @@ fn tokens_of_indic_scripts_and_roman_schemes_correspond() {
         }
     }
     report(&wrong);
+}
+
+/// Letters that keep apart in pairs could still be read as another in threes
+#[test]
+fn three_letters_come_back_from_roman_schemes() {
+    let wrong: Vec<String> = std::thread::scope(|scope| {
+        let schemes: Vec<_> = (scripts().into_iter())
+            .filter(|script| script.is_alphabet)
+            .map(|script| scope.spawn(move || three_letters(&script)))
+            .collect();
+        (schemes.into_iter())
+            .flat_map(|scheme| scheme.join().unwrap())
+            .collect()
+    });
+    report(&wrong);
+}
+
+fn three_letters(script: &Script) -> Vec<String> {
+    let converters = ScriptConverterRegistry::default();
+    let tokens: Vec<&HubToken> = (script.letters.iter())
+        .filter(|letter| !letter.name.starts_with("Digit") || letter.name == "Digit1")
+        .map(|letter| &letter.token)
+        .collect();
+    let mut wrong = Vec::new();
+    for first in &tokens {
+        for second in &tokens {
+            for third in &tokens {
+                let three = [*first, *second, *third].map(HubToken::clone);
+                let text = write(&converters, script, &three);
+                if read(&converters, script, &text) != three {
+                    wrong.push(format!("{} {text}: {three:?}", script.name));
+                }
+            }
+        }
+    }
+    wrong
 }

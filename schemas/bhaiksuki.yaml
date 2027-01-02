@@ -93,6 +93,15 @@ mappings:
     ConsonantH: "𑰮"
     # Shares its letter with another sound; the sign tells them apart, as in Tamil
     ConsonantLl: "𑰩²"
+    # Letters with a nukta
+    ConsonantQa: "𑰎²"
+    ConsonantKha: "𑰏²"
+    ConsonantGha: "𑰐²"
+    ConsonantZa: "𑰕²"
+    ConsonantRra: "𑰚²"
+    ConsonantRrha: "𑰛²"
+    ConsonantFa: "𑰣²"
+    ConsonantYa: "𑰧²"
 
   marks:
     MarkAnusvara: "𑰽"

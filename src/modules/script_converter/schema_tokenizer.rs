@@ -1,5 +1,6 @@
 //! Converter for schemas loaded at run time: the counterpart of the generated converters.
 
+use super::separators::Separators;
 use super::spellings::Spellings;
 use super::BracketedNames;
 use crate::modules::hub::{
@@ -7,14 +8,18 @@ use crate::modules::hub::{
 };
 use crate::modules::registry::Schema;
 use rustc_hash::FxHashMap;
+use std::borrow::Cow;
+use std::sync::OnceLock;
 
 pub(crate) struct SchemaTokenizer {
     is_alphabet: bool,
     spellings: Spellings,
+    texts: Vec<String>,
     /// The token of each spelling
     tokens: Vec<HubToken>,
     /// The preferred spelling of each token
     written: FxHashMap<HubToken, String>,
+    separators: OnceLock<Separators>,
 }
 
 impl SchemaTokenizer {
@@ -37,6 +42,7 @@ impl SchemaTokenizer {
             .into_iter()
             .map(|(spelling, name)| (spelling, token(name, spelling, is_alphabet)))
             .unzip();
+        let texts = spellings.iter().map(|text| text.to_string()).collect();
         let spellings = Spellings::new(spellings);
         let written = (schema.mappings.iter().chain(&schema.output_only))
             .filter_map(|(name, spelling)| Some((named(name, is_alphabet)?, spelling.clone())))
@@ -45,8 +51,10 @@ impl SchemaTokenizer {
         Self {
             is_alphabet,
             spellings,
+            texts,
             tokens,
             written,
+            separators: OnceLock::new(),
         }
     }
 
@@ -60,7 +68,30 @@ impl SchemaTokenizer {
         found.is_some_and(|(_, length)| length == spelling.len())
     }
 
+    fn separators(&self) -> &Separators {
+        self.separators.get_or_init(|| {
+            Separators::new(
+                self.is_alphabet,
+                |token| self.written.get(token).cloned(),
+                &self.texts.iter().map(String::as_str).collect::<Vec<_>>(),
+                |text| {
+                    let found = self.spellings.longest_at_start(text);
+                    found.map(|(_, length)| length)
+                },
+            )
+        })
+    }
+
     pub(crate) fn tokenize(&self, input: &str) -> HubFormat {
+        let tokens = self.separators().remove(self.read(input), input);
+        if self.is_alphabet {
+            HubFormat::AlphabetTokens(tokens)
+        } else {
+            HubFormat::AbugidaTokens(tokens)
+        }
+    }
+
+    fn read(&self, input: &str) -> HubTokenSequence {
         let mut tokens = Vec::with_capacity(input.len() / if self.is_alphabet { 1 } else { 3 } + 1);
         let mut brackets = BracketedNames::new(input);
         let mut rest = input;
@@ -84,18 +115,14 @@ impl SchemaTokenizer {
             };
             rest = &rest[length..];
         }
-
-        if self.is_alphabet {
-            HubFormat::AlphabetTokens(tokens)
-        } else {
-            HubFormat::AbugidaTokens(tokens)
-        }
+        tokens
     }
 
     /// A token that the schema does not list is written as its name in brackets
     pub(crate) fn write(&self, tokens: &HubTokenSequence) -> String {
         let mut output = String::with_capacity(tokens.len() * if self.is_alphabet { 2 } else { 3 });
-        for token in tokens {
+        let tokens: Cow<HubTokenSequence> = self.separators().insert(tokens);
+        for token in tokens.iter() {
             match (self.written.get(token), token) {
                 (Some(spelling), _) => output.push_str(spelling),
                 (

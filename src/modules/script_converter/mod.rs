@@ -302,6 +302,20 @@ pub trait TokenConverter: Send + Sync {
     /// Convert tokens to string
     fn tokens_to_string(&self, tokens: &HubTokenSequence) -> String;
 
+    /// Whether the schema has this spelling
+    fn lists(&self, spelling: &str) -> bool {
+        let tokens = self.string_to_tokens(spelling);
+        !tokens.iter().any(HubToken::is_unknown)
+    }
+
+    /// What keeps letters apart that run together in this script. Converters made from schemas
+    /// have it.
+    #[doc(hidden)]
+    #[allow(private_interfaces)]
+    fn separators(&self) -> Option<&Separators> {
+        None
+    }
+
     /// Get the script name this converter handles
     fn script_name(&self) -> &'static str;
 
@@ -363,20 +377,25 @@ impl TokenConverterRegistry {
         // Try direct script name first
         if let Some(&converter_index) = self.script_to_converter.get(script) {
             let converter = &self.converters[converter_index];
-            let lists = |spelling: &str| {
-                let tokens = converter.string_to_tokens(spelling);
-                !tokens.iter().any(HubToken::is_unknown)
-            };
-            let tokens = if converter.is_alphabet() {
-                converter.string_to_tokens(&detach_accents(input, lists))
+            let lists = |spelling: &str| converter.lists(spelling);
+            let input = if converter.is_alphabet() {
+                detach_accents(input, lists)
             } else {
-                match converter.script_name() {
-                    "thai" => thai_signs_after_consonants(converter.string_to_tokens(input)),
-                    script if superscripts::has(script) => {
-                        converter.string_to_tokens(&superscripts::before_signs(input, lists))
-                    }
-                    script => converter.string_to_tokens(&split_ligatures(input, script)),
-                }
+                split_ligatures(input, converter.script_name())
+            };
+            let input = if superscripts::has(converter.script_name()) {
+                superscripts::to_their_letters(&input, lists)
+            } else {
+                input
+            };
+            let tokens = converter.string_to_tokens(&input);
+            let tokens = match converter.separators() {
+                Some(separators) => separators.remove(tokens, &input),
+                None => tokens,
+            };
+            let tokens = match converter.script_name() {
+                "thai" => thai_signs_after_consonants(tokens),
+                _ => tokens,
             };
             return Ok(tokens);
         }
@@ -395,12 +414,18 @@ impl TokenConverterRegistry {
         // Try direct script name first
         if let Some(&converter_index) = self.script_to_converter.get(script) {
             let converter = &self.converters[converter_index];
-            return Ok(match converter.script_name() {
-                "thai" => converter.tokens_to_string(&thai_signs_before_consonants(tokens)),
-                script if superscripts::has(script) => {
-                    superscripts::after_signs(converter.tokens_to_string(tokens))
-                }
-                _ => converter.tokens_to_string(tokens),
+            let tokens = match converter.separators() {
+                Some(separators) => separators.insert(tokens),
+                None => Cow::Borrowed(tokens),
+            };
+            let output = match converter.script_name() {
+                "thai" => converter.tokens_to_string(&thai_signs_before_consonants(&tokens)),
+                _ => converter.tokens_to_string(&tokens),
+            };
+            return Ok(if superscripts::has(converter.script_name()) {
+                superscripts::to_end_of_syllables(output)
+            } else {
+                output
             });
         }
 
@@ -509,7 +534,7 @@ impl ScriptConverterRegistry {
             return Ok(if schema.is_alphabet() {
                 schema.tokenize(&detach_accents(input, |accent| schema.lists(accent)))
             } else {
-                schema.tokenize(&superscripts::before_signs(input, |letter| {
+                schema.tokenize(&superscripts::to_their_letters(input, |letter| {
                     schema.lists(letter)
                 }))
             });
@@ -574,7 +599,7 @@ impl ScriptConverterRegistry {
             return Ok(if schema.is_alphabet() {
                 output
             } else {
-                superscripts::after_signs(output)
+                superscripts::to_end_of_syllables(output)
             });
         }
 
@@ -917,8 +942,10 @@ impl ScriptConverterRegistry {
 // Shared processing logic
 pub mod processors;
 pub(crate) mod schema_tokenizer;
+mod separators;
 mod spellings;
 mod superscripts;
+use separators::Separators;
 use spellings::Spellings;
 
 // Include generated schema-based converters

@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **Letters that would read as another are kept apart** (#62), by `:` in Roman schemes and a zero-width
+  non-joiner in Indic scripts: प्रउगम् in IAST is **`pra:ugam`**, where it was `praugam` and came back as
+  प्रौगम्; क्ह is `k:ha`, not `kha`, which is ख. Other text has no separator. Every pair of letters now comes
+  back from every script, and every three from Roman schemes. A `:` in Roman text is read as a separator
+  where the letters around it would otherwise run together (`a:i`), and as a colon elsewhere. A full stop
+  before a letter that it would be read with has one too: १.गणेश in Velthuis is `1.:ga.ne"sa`.
+- **`²` `³` `⁴` `ʼ` no longer cut off an anusvara, candrabindu, visarga or accent** (#63): विं in Bengali is
+  **বিং²**, not বি²ং, and दं in Tamil தஂ³. The order of 0.7.1 is still read.
+- IAST, ISO 15919 and Kolkata read the combining double line, U+030E (#45): viṣṇō̎ḥ is विष्णोः᳚.
+
+### Added
+- **क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़ are written with letters** (#64), not as names such as `[ConsonantQa]`. IAST and
+  Kolkata have `q ḵ ġ z r̤ r̤h f ẏ`, SLP1 `k0 K0 g0 j0 q0 Q0 P0 y0`, Velthuis `q .kh .g z R Rh f .y`,
+  Harvard-Kyoto `kx khx gx jx Dx Dhx phx yx`, WX `kZ KZ gZ jZ dZ DZ PZ yZ`, and ITRANS `Y` for य़. Tamil,
+  Malayalam, Sinhala, Modi, Nandinagari and Bhaiksuki write the letter without the dot, with a sign. The
+  names are still read.
+- IAST reads `ē ō r̥ r̥̄` (#49).
+
+### Changed
+- These Roman spellings were foreign text before and are letters now: `q`, `z` and `f` in IAST, for
+  example, and in SLP1 a consonant with the digit 0 after it (`k0`).
+- ँ in Dogra, Nandinagari and Takri is the anusvara with `ʼʼ`. One `ʼ` is still read, but not after a
+  vocalic ऋ ॠ ऌ ॡ or the syllables रि री लि ली, where it now belongs to the vowel.
+
 ## [0.7.1] - 2026-12-31
 
 ### Fixed

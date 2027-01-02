@@ -61,6 +61,15 @@ mappings:
     ConsonantS: "s"
     ConsonantH: "h"
     ConsonantLl: "ḷ"
+    # Letters with a nukta
+    ConsonantQa: "q"
+    ConsonantKha: "ḵ"
+    ConsonantGha: "ġ"
+    ConsonantZa: "z"
+    ConsonantRra: "r̤"
+    ConsonantRrha: "r̤h"
+    ConsonantFa: "f"
+    ConsonantYa: "ẏ"
 
   marks:
     MarkAnusvara: "ṃ"
@@ -73,7 +82,7 @@ mappings:
     MarkVerticalLineAbove: ["́", "̍"]    # combining acute accent, combining vertical line above
     MarkLineBelow: ["̱", "̠"]   # combining macron below, combining minus sign below
     MarkSvarita: "̀"    # combining grave accent
-    MarkDoubleVerticalAbove: "́̀"  # combining acute + grave
+    MarkDoubleVerticalAbove: ["́̀", "̎"]  # combining acute + grave
     MarkTripleVerticalAbove: "́̀̀" # combining acute + double grave
 
   special:
