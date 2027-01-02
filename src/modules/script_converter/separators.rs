@@ -208,12 +208,11 @@ impl Separators {
                         return true;
                     }
                 }
-                (_, None) => {
+                (_, None)
                     if matches!(token.as_unknown_string(), Some("" | ROMAN | INDIC))
-                        || self.is_read_with_foreign(token, &tokens[place + 1..])
-                    {
-                        return true;
-                    }
+                        || self.is_read_with_foreign(token, &tokens[place + 1..]) =>
+                {
+                    return true;
                 }
                 _ => {}
             }
