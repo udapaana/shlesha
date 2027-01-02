@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2027-01-01
+
+### Fixed
+- **Long rows of accents no longer take time quadratic in their length** when a Roman scheme is read into an
+  Indic script. `_` in ITRANS and Harvard-Kyoto or `/` in SLP1 is enough for one: 40,000 took 0.4 s, and take
+  under 1 ms.
+
+### Changed
+- ITRANS is written about 20% faster.
+- Python: a text of 4 KB or more is converted without the global interpreter lock, so that threads run in
+  parallel. A `Shlesha` object can be used from several threads; loading a schema into it while another
+  converts raises a `RuntimeError`.
+- npm: `transliterate()` and `getSupportedScripts()` share one transliterator and no longer make one for each
+  call.
+
+### Removed
+- **Breaking, Rust**: the unused modules `runtime` (`RuntimeCompiler`, `CacheManager`),
+  `script_converter::processors` and `core::todo_queue`. Schemas loaded at run time never used them and work
+  as before.
+- **Breaking, Python**: `benchmark_processor()`, which measured code that no conversion used.
+- Eight dependencies: `blake3`, `handlebars` (still used to build), `hex`, `tempfile`, `toml`,
+  `unicode-normalization`, `web-sys`, and `getrandom` in WASM builds.
+
 ## [0.7.2] - 2027-01-01
 
 ### Fixed

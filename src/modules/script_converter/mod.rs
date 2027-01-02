@@ -939,8 +939,6 @@ impl ScriptConverterRegistry {
 }
 
 // Submodules for specific script converters
-// Shared processing logic
-pub mod processors;
 pub(crate) mod schema_tokenizer;
 mod separators;
 mod spellings;

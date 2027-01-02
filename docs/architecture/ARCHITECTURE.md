@@ -61,32 +61,11 @@ pub fn token_to_string(&self, token: &AlphabetToken) -> &'static str {
 }
 ```
 
-### 4. Runtime Compilation System
+### 4. Schemas Loaded at Run Time
 
-**Dynamic Processor Generation**
-```rust
-pub struct RuntimeCompiler {
-    template_engine: Handlebars,    // Reuse build.rs templates
-    cache_dir: PathBuf,             // Compiled schema cache
-    build_tools: BuildTools,        // Same code generation
-}
-
-impl RuntimeCompiler {
-    pub fn compile_schema(&self, schema: &Schema) -> Result<CompiledProcessor, Error> {
-        // 1. Generate identical code to build.rs
-        let code = self.template_engine.render("token_based_converter", &schema)?;
-        
-        // 2. Create temporary crate
-        let crate_dir = self.create_temp_crate(&schema, &code)?;
-        
-        // 3. Cargo build --release
-        self.cargo_build(&crate_dir)?;
-        
-        // 4. Load compiled dylib
-        Ok(self.load_processor(&crate_dir)?)
-    }
-}
-```
+A schema loaded with `load_schema_from_file` or `load_schema_from_string` is not compiled. Its
+`SchemaTokenizer` (`script_converter/schema_tokenizer.rs`) makes the same lookup tables that the generated
+converters use, when the schema is first used.
 
 ## Token System Design
 
@@ -223,59 +202,6 @@ impl {{struct_name}} {
 }
 ```
 
-### 3. Dual Extensibility System
-
-**ProcessorSource** - Unified performance:
-```rust
-pub enum ProcessorSource {
-    // Compile-time generated (built-in scripts)
-    Static(&'static dyn TokenProcessor),
-    
-    // Runtime compiled
-    RuntimeCompiled(Box<dyn TokenProcessor>),
-    
-    // Fallback only (development/testing)
-    Dynamic(DynamicProcessor),
-}
-
-impl Shlesha {
-    pub fn add_runtime_schema(&mut self, schema: Schema) -> Result<(), Error> {
-        match self.runtime_compiler.compile_schema(&schema) {
-            Ok(compiled) => {
-                self.processors.insert(schema.name.clone(), ProcessorSource::RuntimeCompiled(compiled));
-            }
-            Err(_) => {
-                // Graceful fallback
-                let dynamic = DynamicProcessor::from_schema(schema)?;
-                self.processors.insert(schema.name.clone(), ProcessorSource::Dynamic(dynamic));
-            }
-        }
-        Ok(())
-    }
-}
-```
-
-### 4. Caching System
-
-**Persistent Compilation Cache**:
-```
-~/.cache/shlesha/
-├── compiled/
-│   ├── abc123def.dylib      # Compiled processor
-│   ├── abc123def.meta       # Schema metadata  
-│   └── xyz789abc.dylib      # Another compiled schema
-├── source/
-│   ├── abc123def.rs         # Generated source (debugging)
-│   └── xyz789abc.rs
-└── index.json               # Cache index
-```
-
-**Cache Strategy**:
-- **Cache Key**: Blake3 hash of schema content
-- **Versioning**: Automatic invalidation on schema changes
-- **Sharing**: Cache across processes/applications
-- **Cleanup**: LRU eviction for disk space management
-
 ## Performance Characteristics
 
 ### 1. Zero-Allocation Token Processing
@@ -290,13 +216,7 @@ Pattern matching    | HashMap lookup    | Match statement
 String output       | Concatenation     | Static &str refs
 ```
 
-### 2. Performance Comparison
-
-| Processor Type | First Load | Subsequent Use | Memory Overhead |
-|----------------|------------|----------------|-----------------|
-| **Static (Built-in)** | 0ms | Match statement | Minimal |
-| **Runtime Compiled** | ~100ms compile | Match statement | Minimal |
-| **Dynamic HashMap** | ~1ms load | Hash lookup | Higher |
+See [PERFORMANCE.md](PERFORMANCE.md) for measurements.
 
 ### 3. Optimization Techniques
 
@@ -316,16 +236,8 @@ String output       | Concatenation     | Static &str refs
 
 ### 1. Graceful Degradation
 
-**Compilation Fallbacks**:
-```rust
-// Try runtime compilation first
-if let Ok(compiled) = runtime_compiler.compile_schema(&schema) {
-    return ProcessorSource::RuntimeCompiled(compiled);
-}
-
-// Fallback to HashMap-based processing
-ProcessorSource::Dynamic(DynamicProcessor::from_schema(schema)?)
-```
+A token that a script has no letter for is written as its name in brackets, such as `[MarkAvagraha]`, and
+read back from it.
 
 ### 2. Unknown Token Handling
 
@@ -372,20 +284,6 @@ fn test_zero_allocation_conversion() {
     
     let final_allocs = get_allocation_count();
     assert_eq!(initial_allocs, final_allocs, "Token processing should not allocate");
-}
-```
-
-### 3. Schema Validation Testing
-
-**Runtime Compilation Testing**:
-```rust
-#[test]
-fn test_runtime_schema_compilation() {
-    let schema = load_test_schema("custom_script.yaml");
-    let compiled = runtime_compiler.compile_schema(&schema)?;
-    
-    // Runtime compiled processor should behave identically to static
-    assert_conversion_equivalence(&compiled, &expected_static_behavior);
 }
 ```
 

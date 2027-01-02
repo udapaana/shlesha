@@ -141,6 +141,10 @@ impl TraitBasedConverter {
         // Pre-allocate with estimated capacity (worst case: each consonant needs a virama)
         let mut result = Vec::with_capacity(tokens.len() * 2);
 
+        // The accents before this position have no yogavaha after them. Each of a long run would
+        // look for one to the end of the run otherwise.
+        let mut plain_accents_end = 0;
+
         let mut i = 0;
         while i < tokens.len() {
             match &tokens[i] {
@@ -221,11 +225,12 @@ impl TraitBasedConverter {
                             // In Indic scripts, yogavaha marks come before vedic accents
                             // If we're converting from Roman (where it's accent + yogavaha)
                             // to Indic (where it's yogavaha + accent), we need to check ahead
-                            if current_token.is_vedic_accent() {
+                            if current_token.is_vedic_accent() && i >= plain_accents_end {
                                 let accents = tokens[i..]
                                     .iter()
                                     .take_while(|token| token.is_vedic_accent())
                                     .count();
+                                plain_accents_end = i + accents;
                                 if let Some(HubToken::Alphabet(next_token)) =
                                     tokens.get(i + accents)
                                 {

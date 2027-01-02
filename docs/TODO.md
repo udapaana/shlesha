@@ -62,12 +62,6 @@ All new tasks should be added here rather than scattered across module files.
 - [ ] Add support for loading mappings from external files
 - [ ] Implement mapping data versioning
 
-### Processor Optimizations (`src/modules/script_converter/processors.rs`)
-- [ ] Re-enable Roman script processor optimizations after fixing logic
-- [ ] Implement proper Indic-specific logic for vowel marks
-- [ ] Add specialized processors for common patterns
-- [ ] Implement streaming processors for large texts
-
 ## Features & Functionality
 
 ### New Script Support
