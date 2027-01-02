@@ -19,7 +19,11 @@
 
 use crate::Shlesha;
 use js_sys::{Array, Object, Reflect};
+use once_cell::sync::Lazy;
 use wasm_bindgen::prelude::*;
+
+/// For the functions that take no transliterator
+static GLOBAL_TRANSLITERATOR: Lazy<Shlesha> = Lazy::new(Shlesha::new);
 
 // Import console.log for debugging
 #[wasm_bindgen]
@@ -508,8 +512,7 @@ pub fn create_transliterator() -> WasmShlesha {
 /// ```
 #[wasm_bindgen]
 pub fn transliterate(text: &str, from_script: &str, to_script: &str) -> Result<String, JsValue> {
-    let transliterator = Shlesha::new();
-    transliterator
+    GLOBAL_TRANSLITERATOR
         .transliterate(text, from_script, to_script)
         .map_err(|e| JsValue::from_str(&format!("Transliteration failed: {e}")))
 }
@@ -526,8 +529,7 @@ pub fn transliterate(text: &str, from_script: &str, to_script: &str) -> Result<S
 /// ```
 #[wasm_bindgen(js_name = getSupportedScripts)]
 pub fn get_supported_scripts() -> Array {
-    let transliterator = Shlesha::new();
-    let scripts = transliterator.list_supported_scripts();
+    let scripts = GLOBAL_TRANSLITERATOR.list_supported_scripts();
     let array = Array::new();
     for script in scripts {
         array.push(&JsValue::from_str(&script));

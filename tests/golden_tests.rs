@@ -171,6 +171,12 @@ fn unrecognized_text_takes_linear_time() {
         ("привет мир ", "iast", "devanagari"),
         ("[", "devanagari", "iast"),
         ("[Unknown(", "iast", "devanagari"),
+        // Accents, each of which looks for an anusvara after the last
+        ("_", "itrans", "devanagari"),
+        ("'", "itrans", "devanagari"),
+        ("/", "slp1", "devanagari"),
+        ("\u{301}\u{30d}", "iast", "devanagari"),
+        ("\u{951}", "devanagari", "iast"),
     ] {
         for ending in ["", "]"] {
             let text = unit.repeat(200_000 / unit.chars().count()) + ending;

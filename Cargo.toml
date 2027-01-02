@@ -1,6 +1,6 @@
 [package]
 name = "shlesha"
-version = "0.7.2"
+version = "0.8.0"
 edition = "2021"
 authors = ["udapaana"]
 description = "High-performance extensible transliteration library with hub-and-spoke architecture"
@@ -19,7 +19,6 @@ unexpected_cfgs = { level = "warn", check-cfg = ['cfg(tarpaulin)'] }
 [dependencies]
 # Core dependencies - keeping minimal for now
 thiserror = "2.0"
-unicode-normalization = "0.1"
 once_cell = "1.19"
 rustc-hash = "2.1"  # Fast HashMap implementation for performance optimization
 aho-corasick = "1.1"  # Aho-Corasick automaton for fast multiple pattern matching
@@ -28,13 +27,6 @@ aho-corasick = "1.1"  # Aho-Corasick automaton for fast multiple pattern matchin
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 serde_yaml = "0.9"
-toml = "0.9"
-
-# Runtime compilation dependencies
-handlebars = "6.0"
-tempfile = "3.8"
-blake3 = "1.5"
-hex = "0.4"
 
 # Optional features
 clap = { version = "4.5", features = ["derive"], optional = true }
@@ -45,17 +37,13 @@ pyo3 = { version = "0.25", features = ["extension-module"], optional = true }
 # WASM bindings
 wasm-bindgen = { version = "0.2", optional = true }
 js-sys = { version = "0.3", optional = true }
-web-sys = { version = "0.3", optional = true }
 console_error_panic_hook = { version = "0.1", optional = true }
-# Required for WASM builds - getrandom v0.2 uses "js" feature, v0.3+ uses "wasm_js"
-getrandom = { version = "0.2", features = ["js"], optional = true }
 
 
 [build-dependencies]
 serde = { version = "1.0", features = ["derive"] }
 serde_yaml = "0.9"
 serde_json = "1.0"
-toml = "0.9"
 handlebars = "6.0"
 rustc-hash = "2.1"
 
@@ -77,7 +65,7 @@ criterion = { version = "0.6", default-features = false, features = ["html_repor
 default = ["cli"]
 cli = ["dep:clap"]
 python = ["dep:pyo3"]
-wasm = ["dep:wasm-bindgen", "dep:js-sys", "dep:web-sys", "dep:console_error_panic_hook", "dep:getrandom"]
+wasm = ["dep:wasm-bindgen", "dep:js-sys", "dep:console_error_panic_hook"]
 native-examples = []
 
 [[bin]]

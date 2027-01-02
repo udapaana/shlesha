@@ -27,6 +27,8 @@ pub struct Separators {
     /// Three tokens that run together where the first two do not: L, L and i are ळ्ळि, but `LLi` is
     /// ऌ in ITRANS. The separator stands before the third.
     threes: Vec<[usize; 3]>,
+    /// For the index of each token, whether it is the third of any: few are, which saves the search
+    ends_three: Vec<bool>,
     /// The spellings that start with a character that is foreign text by itself, without it: in
     /// Velthuis, `.g` is a letter, so that a full stop before g needs a separator
     after_foreign: Vec<(char, String)>,
@@ -113,6 +115,10 @@ impl Separators {
                 (!rest.is_empty() && longest(alone).is_none()).then(|| (first, rest.to_string()))
             })
             .collect();
+        let mut ends_three = vec![false; rows.len()];
+        for [_, _, third] in &threes {
+            ends_three[*third] = true;
+        }
         let mut texts = vec![String::new(); rows.len()];
         for (index, _, text) in written {
             texts[index] = text;
@@ -124,6 +130,7 @@ impl Separators {
             is_needed: is_alphabet || rows.iter().flatten().any(|bits| *bits != 0),
             rows,
             threes,
+            ends_three,
         }
     }
 
@@ -166,7 +173,7 @@ impl Separators {
             return false;
         };
         self.run_together(last, next)
-            || !self.threes.is_empty()
+            || index(next).is_some_and(|third| self.ends_three[third])
                 && before.last().is_some_and(|first| {
                     match (index(first), index(last), index(next)) {
                         (Some(first), Some(second), Some(third)) => {
@@ -202,7 +209,7 @@ impl Separators {
                     let row: &[u64; 4] = &self.rows[row];
                     let together = row[column / 64] >> (column % 64) & 1 == 1;
                     if together
-                        || !self.threes.is_empty()
+                        || self.ends_three[column]
                             && self.is_read_otherwise(&tokens[..place], token)
                     {
                         return true;

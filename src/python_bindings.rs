@@ -15,8 +15,39 @@ use crate::Shlesha;
 // Global transliterator instance for convenience function
 static GLOBAL_TRANSLITERATOR: Lazy<Shlesha> = Lazy::new(Shlesha::new);
 
+/// Text of this many bytes takes long enough to let other Python threads run meanwhile.
+/// For a few words, releasing the lock and taking it again would cost more than it gives.
+const LONG_TEXT: usize = 4096;
+
+fn run<T: Send>(py: Python<'_>, text: &str, convert: impl FnOnce() -> T + Send) -> T {
+    if text.len() < LONG_TEXT {
+        convert()
+    } else {
+        py.allow_threads(convert)
+    }
+}
+
+fn convert(
+    py: Python<'_>,
+    shlesha: &Shlesha,
+    text: &str,
+    from_script: &str,
+    to_script: &str,
+) -> PyResult<String> {
+    run(py, text, || {
+        shlesha
+            .transliterate(text, from_script, to_script)
+            .map_err(|e| e.to_string())
+    })
+    .map_err(failed)
+}
+
+fn failed(error: String) -> PyErr {
+    PyErr::new::<pyo3::exceptions::PyRuntimeError, _>(format!("Transliteration failed: {error}"))
+}
+
 /// Python wrapper for the Shlesha transliterator
-#[pyclass(unsendable)]
+#[pyclass]
 pub struct PyShlesha {
     inner: Shlesha,
 }
@@ -87,14 +118,14 @@ impl PyShlesha {
     ///     >>> transliterator = Shlesha()
     ///     >>> result = transliterator.transliterate("धर्म", "devanagari", "iast")
     ///     >>> print(result)  # "dharma"
-    fn transliterate(&self, text: &str, from_script: &str, to_script: &str) -> PyResult<String> {
-        self.inner
-            .transliterate(text, from_script, to_script)
-            .map_err(|e| {
-                PyErr::new::<pyo3::exceptions::PyRuntimeError, _>(format!(
-                    "Transliteration failed: {e}"
-                ))
-            })
+    fn transliterate(
+        &self,
+        py: Python<'_>,
+        text: &str,
+        from_script: &str,
+        to_script: &str,
+    ) -> PyResult<String> {
+        convert(py, &self.inner, text, from_script, to_script)
     }
 
     /// Transliterate text with metadata collection for unknown tokens
@@ -117,18 +148,18 @@ impl PyShlesha {
     ///     >>> print(len(result.metadata.unknown_tokens))  # 2 (for 'k' and 'r')
     fn transliterate_with_metadata(
         &self,
+        py: Python<'_>,
         text: &str,
         from_script: &str,
         to_script: &str,
     ) -> PyResult<PyTransliterationResult> {
-        let result = self
-            .inner
-            .transliterate_with_metadata(text, from_script, to_script)
-            .map_err(|e| {
-                PyErr::new::<pyo3::exceptions::PyRuntimeError, _>(format!(
-                    "Transliteration failed: {e}"
-                ))
-            })?;
+        let shlesha = &self.inner;
+        let result = run(py, text, || {
+            shlesha
+                .transliterate_with_metadata(text, from_script, to_script)
+                .map_err(|e| e.to_string())
+        })
+        .map_err(failed)?;
 
         let py_metadata = result.metadata.map(|metadata| {
             let unknown_tokens = metadata
@@ -331,74 +362,6 @@ impl PyShlesha {
             self.inner.list_supported_scripts().len()
         )
     }
-
-    /// Benchmark different processor implementations
-    ///
-    /// This is for performance testing only - exposes internal processor methods
-    ///
-    /// Args:
-    ///     text (str): Text to process
-    ///     processor_type (str): "fx_hashmap", "aho_corasick", or "fast_lookup"
-    ///     mappings (Dict[str, str]): Mapping dictionary for conversion
-    ///
-    /// Returns:
-    ///     str: Processed text
-    fn benchmark_processor(
-        &self,
-        text: &str,
-        processor_type: &str,
-        mappings: HashMap<String, String>,
-    ) -> PyResult<String> {
-        use crate::modules::script_converter::processors::{
-            FastMappingBuilder, RomanScriptProcessor,
-        };
-        use rustc_hash::FxHashMap;
-
-        // Convert Python dict to appropriate format
-        let fx_mappings: FxHashMap<&str, &str> = mappings
-            .iter()
-            .map(|(k, v)| (k.as_str(), v.as_str()))
-            .collect();
-
-        let result = match processor_type {
-            "fx_hashmap" => RomanScriptProcessor::process_with_fx_hashmap(text, &fx_mappings),
-            "aho_corasick" => {
-                let mappings_vec: Vec<(&str, &str)> = mappings
-                    .iter()
-                    .map(|(k, v)| (k.as_str(), v.as_str()))
-                    .collect();
-
-                let (ac, replacements) =
-                    FastMappingBuilder::build_aho_corasick_mapping(&mappings_vec).map_err(|e| {
-                        PyErr::new::<pyo3::exceptions::PyRuntimeError, _>(format!(
-                            "Failed to build Aho-Corasick automaton: {e}"
-                        ))
-                    })?;
-
-                RomanScriptProcessor::process_with_aho_corasick(text, &ac, &replacements)
-            }
-            "fast_lookup" => {
-                let mappings_vec: Vec<(&str, &str)> = mappings
-                    .iter()
-                    .map(|(k, v)| (k.as_str(), v.as_str()))
-                    .collect();
-
-                let (mapping, by_first_char) =
-                    FastMappingBuilder::build_optimized_mapping(&mappings_vec);
-
-                RomanScriptProcessor::process_with_fast_lookup(text, &mapping, &by_first_char)
-            }
-            _ => {
-                return Err(PyErr::new::<pyo3::exceptions::PyValueError, _>(
-                    format!("Unknown processor type: {processor_type}. Use 'fx_hashmap', 'aho_corasick', or 'fast_lookup'")
-                ));
-            }
-        };
-
-        result.map_err(|e| {
-            PyErr::new::<pyo3::exceptions::PyRuntimeError, _>(format!("Processor failed: {e}"))
-        })
-    }
 }
 
 #[pymethods]
@@ -468,14 +431,13 @@ fn create_transliterator() -> PyShlesha {
 ///     >>> result = transliterate("धर्म", "devanagari", "iast")
 ///     >>> print(result)  # "dharma"
 #[pyfunction]
-fn transliterate(text: &str, from_script: &str, to_script: &str) -> PyResult<String> {
-    GLOBAL_TRANSLITERATOR
-        .transliterate(text, from_script, to_script)
-        .map_err(|e| {
-            PyErr::new::<pyo3::exceptions::PyRuntimeError, _>(format!(
-                "Transliteration failed: {e}"
-            ))
-        })
+fn transliterate(
+    py: Python<'_>,
+    text: &str,
+    from_script: &str,
+    to_script: &str,
+) -> PyResult<String> {
+    convert(py, &GLOBAL_TRANSLITERATOR, text, from_script, to_script)
 }
 
 /// Get list of all supported scripts
@@ -489,12 +451,7 @@ fn transliterate(text: &str, from_script: &str, to_script: &str) -> PyResult<Str
 ///     >>> print("devanagari" in scripts)  # True
 #[pyfunction]
 fn get_supported_scripts() -> Vec<String> {
-    let transliterator = Shlesha::new();
-    transliterator
-        .list_supported_scripts()
-        .into_iter()
-        .map(|s| s.to_string())
-        .collect()
+    GLOBAL_TRANSLITERATOR.list_supported_scripts()
 }
 
 /// Configure the Python module with all classes and functions
