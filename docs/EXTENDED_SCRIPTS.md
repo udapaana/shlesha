@@ -40,6 +40,9 @@ consonant, `ʼ` on a vowel or nasal.
 Without the signs, a letter is read as it usually sounds: ব is ब. The sign comes between the virama
 and the next consonant, so व्य in Bengali, ব্²য, does not form a conjunct.
 
+A `²`, `³`, `⁴` or `ʼ` that the text itself has after such a letter, as the number of a footnote, is taken
+for the sign.
+
 # Letters that would read as another
 
 Two letters next to each other can look like a third: क्ह and ख are both `kha` in IAST, अइ and ऐ both
@@ -53,6 +56,9 @@ Two letters next to each other can look like a third: क्ह and ख are both
 In Roman schemes it also stands between a consonant and a vowel that is a letter of its own (र्ऋ is
 `r:ṛ`, रृ is `rṛ`), and between an accent and a nasal in the order that is unusual in Indic scripts
 (अ॒ँ is `a̱:m̐`, अँ॒ is `a̱m̐`).
+
+It also stands between a full stop, or other text foreign to the source, and a letter that it would be
+read with: १.गणेश in Velthuis is `1.:ga.ne"sa`, since `.g` is ग़.
 
 A colon or non-joiner of the text itself is left as it is, and doubled where a separator could stand.
 So a colon in Roman text, between letters that would otherwise run together (`a:i`), is taken for a
