@@ -189,6 +189,7 @@ fn vedic_text_reads_back_from_every_script() {
         "नम॑स्ते रुद्र म॒न्यव॑ उ॒तोत॒ इष॑वे॒ नमः॑ । नम॑स्ते अस्तु॒ धन्व॑ने बा॒हुभ्या॑मु॒त ते॒ नमः॑ ॥",
         "ग॒णानां᳚ त्वा ग॒णप॑तिꣳ हवामहे क॒विं क॑वी॒नामु॑प॒मश्र॑वस्तमम्",
         "स॒हस्र॑शीर्षा॒ पुरु॑षः । स॒ह॒स्रा॒क्षः स॒हस्र॑पात् । स भूमिं॑ वि॒श्वतो॑ वृ॒त्वा",
+        "अहीꣴ॑श्च॒ सर्वा᳚ञ्ज॒म्भय॒न्थ्सर्वा᳚श्च यातुधा॒न्यः॑ । य॒ज्ञा॒ना॒ꣳ॒ रसः॑",
         "पि॒तॄन् कॢ॒प्तं सो॑ऽब्रवीत् अ॒हं दे॒वाँ अ॒प्स्व१॒॑न्तः क्व॑ स्यः॒॑ क्व",
     ]
     .join("\n");
@@ -208,6 +209,17 @@ fn vedic_text_reads_back_from_every_script() {
         assert_eq!(back.lines().count(), verses.lines().count(), "{script}");
     }
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+/// The anusvara of the Taittiriyas has two signs, and each stands on the line with an accent of its own
+#[test]
+fn the_anusvara_of_the_taittiriyas_keeps_its_two_signs() {
+    check(&[
+        ("अहीꣴ॑श्च॒", "devanagari", "baraha", "ahI(gg)#Scaq"),
+        ("ना॒ꣳ॒ रसः॑", "devanagari", "baraha", "nAq(gm)q rasa#H"),
+        ("अहीꣴ॑श्च॒", "devanagari", "telugu", "అహీꣴ॑శ్చ॒"),
+        ("देवाँ", "devanagari", "baraha", "dEvA~M"),
+    ]);
 }
 
 #[test]

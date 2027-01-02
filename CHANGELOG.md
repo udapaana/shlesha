@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **The two signs for the anusvara of the Taittiriyas**, ꣳ (`MarkCandrabinduVirama`) and ꣴ
+  (`MarkDoubleCandrabinduVirama`, before a conjunct). Indic scripts write the signs themselves, Roman
+  schemes `(gm)` and `(gg)`, as Baraha texts do. A run-time schema can map its own spellings to them.
+
 ### Fixed
 - **Letters that would read as another are kept apart** (#62), by `:` in Roman schemes and a zero-width
   non-joiner in Indic scripts: प्रउगम् in IAST is **`pra:ugam`**, where it was `praugam` and came back as

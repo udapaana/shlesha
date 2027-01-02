@@ -74,6 +74,8 @@ mappings:
     MarkVisarga: "H"
     MarkCandrabindu: ".N"
     MarkAvagraha: "'"
+    MarkCandrabinduVirama: "(gm)"  # ꣳ (U+A8F3): the anusvara of the Taittiriyas before a single ś, ṣ, s, h or r
+    MarkDoubleCandrabinduVirama: "(gg)"  # ꣴ (U+A8F4): the same before a conjunct
 
   vedic:
     # Vedic accent marks

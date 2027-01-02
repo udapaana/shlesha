@@ -122,6 +122,8 @@ Avoid using linguistic names like `MarkUdatta` or `MarkSvarita` in built-in sche
 - `MarkAnusvara` - Nasal mark (ṃ)
 - `MarkVisarga` - Aspiration mark (ḥ)
 - `MarkCandrabindu` - Nasalization (m̐)
+- `MarkCandrabinduVirama` - ꣳ, anusvara of the Taittiriyas before a single consonant
+- `MarkDoubleCandrabinduVirama` - ꣴ, the same before a conjunct
 - `MarkVirama` - Vowel cancellation
 
 ### Special Tokens

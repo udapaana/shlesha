@@ -108,6 +108,8 @@ mappings:
     MarkVirama: "𑍍"
     MarkNukta: "𑌼"
     MarkAvagraha: "𑌽"
+    MarkCandrabinduVirama: "ꣳ"  # ꣳ (U+A8F3): the anusvara of the Taittiriyas before a single ś, ṣ, s, h or r
+    MarkDoubleCandrabinduVirama: "ꣴ"  # ꣴ (U+A8F4): the same before a conjunct
 
   vedic:
     # Using Devanagari Vedic marks as Grantha uses them
