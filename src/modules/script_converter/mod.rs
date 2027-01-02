@@ -302,6 +302,12 @@ pub trait TokenConverter: Send + Sync {
     /// Convert tokens to string
     fn tokens_to_string(&self, tokens: &HubTokenSequence) -> String;
 
+    /// Add some of the tokens of a text to the output
+    #[doc(hidden)]
+    fn write_tokens(&self, tokens: &[HubToken], output: &mut String) {
+        output.push_str(&self.tokens_to_string(&tokens.to_vec()));
+    }
+
     /// Whether the schema has this spelling
     fn lists(&self, spelling: &str) -> bool {
         let tokens = self.string_to_tokens(spelling);
@@ -414,13 +420,21 @@ impl TokenConverterRegistry {
         // Try direct script name first
         if let Some(&converter_index) = self.script_to_converter.get(script) {
             let converter = &self.converters[converter_index];
-            let tokens = match converter.separators() {
-                Some(separators) => separators.insert(tokens),
-                None => Cow::Borrowed(tokens),
-            };
-            let output = match converter.script_name() {
-                "thai" => converter.tokens_to_string(&thai_signs_before_consonants(&tokens)),
-                _ => converter.tokens_to_string(&tokens),
+            let output = match converter.separators() {
+                Some(separators) if converter.script_name() == "thai" => {
+                    let tokens = separators.insert(tokens);
+                    converter.tokens_to_string(&thai_signs_before_consonants(&tokens))
+                }
+                Some(separators) => {
+                    // Most tokens are written with one letter, of up to three bytes in Indic scripts
+                    let bytes = if converter.is_alphabet() { 2 } else { 3 };
+                    let mut output = String::with_capacity(tokens.len() * bytes);
+                    separators.write(tokens, &mut output, |tokens, output| {
+                        converter.write_tokens(tokens, output)
+                    });
+                    output
+                }
+                None => converter.tokens_to_string(tokens),
             };
             return Ok(if superscripts::has(converter.script_name()) {
                 superscripts::to_end_of_syllables(output)
